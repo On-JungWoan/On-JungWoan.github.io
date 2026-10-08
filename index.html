@@ -144,6 +144,7 @@ header:
 
     #work,
     #awards,
+    #service,
     #posts {
       background: #f5f7fa !important;
     }
@@ -660,6 +661,7 @@ header:
       grid-template-areas: "rank body year";
       column-gap: 20px;
       align-items: start;
+      margin: 0;
       padding: 22px 24px;
       border-bottom: 1px solid #e7edf3;
     }
@@ -779,7 +781,7 @@ header:
       grid-template-columns: minmax(0, 1fr) auto;
       grid-template-areas: "text year";
       align-items: baseline;
-      padding: 11px 24px 11px 116px;
+      padding: 12px 24px 12px 116px;
     }
 
     .award-text {
@@ -796,6 +798,261 @@ header:
 
     .award-list--minor .award-row:last-child {
       border-bottom: 0;
+    }
+
+    .award-more {
+      margin: 0;
+    }
+
+    .award-more > summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      border-bottom: 0;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .award-more > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .award-more > summary:hover {
+      background: #f1f5f9;
+      color: #2b587f;
+    }
+
+    .award-more > summary:focus-visible {
+      outline: 2px solid #2b64a0;
+      outline-offset: -2px;
+    }
+
+    .award-more > summary i {
+      margin-left: auto;
+      font-size: 0.8rem;
+      transition: transform 0.2s ease;
+    }
+
+    .award-more[open] > summary {
+      border-bottom: 1px solid #e7edf3;
+    }
+
+    .award-more[open] > summary i {
+      transform: rotate(180deg);
+    }
+
+    .award-more-count {
+      display: inline-flex;
+      justify-content: center;
+      min-width: 22px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #e7edf3;
+      color: #526072;
+      font-size: 0.75rem;
+      line-height: 1.5;
+    }
+
+    .press-list {
+      overflow: hidden;
+      margin: 0;
+      padding-left: 0;
+      border: 1px solid #dfe6ee;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: 0 8px 24px rgba(30, 45, 62, 0.05);
+      list-style: none;
+    }
+
+    .press-row {
+      display: grid;
+      grid-template-columns: 104px minmax(0, 1fr);
+      column-gap: 20px;
+      margin: 0;
+      padding: 22px 24px;
+      border-bottom: 1px solid #e7edf3;
+    }
+
+    .press-row:last-child {
+      border-bottom: 0;
+    }
+
+    .press-when {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .press-date {
+      color: #697789;
+      font-family: "Roboto Mono", monospace;
+      font-size: 0.82rem;
+      font-weight: 500;
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+
+    .press-body {
+      min-width: 0;
+    }
+
+    .press-title {
+      margin: 0;
+      color: #182433;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .press-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .press-title a:hover {
+      color: #2b64a0;
+      text-decoration: underline;
+    }
+
+    .press-summary {
+      margin: 6px 0 0;
+      color: #526072;
+      line-height: 1.5;
+    }
+
+    .press-outlets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 0;
+    }
+
+    .press-outlets a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 30px;
+      padding: 4px 10px;
+      border: 1px solid #d9e3ef;
+      border-radius: 6px;
+      background: #f8fafc;
+      color: #2b587f;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .press-outlets a:hover {
+      border-color: #93b6d8;
+      background: #eef5fb;
+      color: #2b64a0;
+      text-decoration: none;
+    }
+
+    .press-lang {
+      color: #697789;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .gallery-card {
+      min-width: 0;
+      margin: 0;
+    }
+
+    .gallery-cover {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      background: #e9eef3;
+      box-shadow: 0 8px 24px rgba(30, 45, 62, 0.08);
+    }
+
+    .gallery-cover img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-cover:hover img {
+      opacity: 0.92;
+    }
+
+    .gallery-cover:focus-visible {
+      outline: 3px solid #2b64a0;
+      outline-offset: 3px;
+    }
+
+    .gallery-count {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(24, 36, 51, 0.72);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .gallery-caption {
+      padding: 12px 2px 0;
+    }
+
+    .gallery-title {
+      margin: 0;
+      color: #182433;
+      font-size: 1.02rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .gallery-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2px 10px;
+      margin: 4px 0 0;
+      color: #697789;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .gallery-meta time {
+      font-family: "Roboto Mono", monospace;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .gallery-note {
+      margin: 6px 0 0;
+      color: #3f4b59;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .award-more > summary i {
+        transition: none;
+      }
     }
 
     .experience-list {
@@ -943,6 +1200,7 @@ header:
       grid-template-columns: 64px minmax(0, 1fr) auto;
       column-gap: 16px;
       align-items: baseline;
+      margin: 0;
       padding: 16px 0;
       border-bottom: 1px solid #e7edf3;
     }
@@ -979,6 +1237,10 @@ header:
     
       .profile-card {
         position: static;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
     
@@ -1109,6 +1371,29 @@ header:
         grid-template-areas: "text year";
         column-gap: 12px;
         padding: 10px 16px;
+      }
+
+      .press-row {
+        grid-template-columns: 1fr;
+        padding: 18px 16px;
+      }
+
+      .press-when {
+        flex-direction: row;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+
+      .gallery-grid {
+        gap: 16px;
+      }
+
+      .gallery-meta {
+        display: block;
+      }
+
+      .gallery-meta time {
+        display: block;
       }
     }
     
@@ -1368,16 +1653,47 @@ header:
         </li>
       </ul>
 
-      <h3 class="award-subhead">Other honors</h3>
-      <ul class="award-list award-list--minor">
+      <details class="award-more">
+        <summary class="award-subhead">Other honors <span class="award-more-count">6</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
+        <ul class="award-list award-list--minor">
         <li class="award-row award-row--minor"><p class="award-text"><strong>2nd Prize</strong>, UNIST AI Challenger Program (AICP), UNIST</p><time class="award-year" datetime="2024">2024</time></li>
         <li class="award-row award-row--minor"><p class="award-text"><strong>Best Undergraduate Paper Award</strong>, Chonnam National University</p><time class="award-year" datetime="2023">2023</time></li>
         <li class="award-row award-row--minor"><p class="award-text"><strong>2nd Prize</strong>, AI Idea Contest, Gwangju Information &amp; Culture Industry Promotion Agency (GICON)</p><time class="award-year" datetime="2023">2023</time></li>
         <li class="award-row award-row--minor"><p class="award-text"><strong>Outstanding Intern Award</strong>, ICT Academic Project, Euclidsoft Co., Ltd.</p><time class="award-year" datetime="2022">2022</time></li>
         <li class="award-row award-row--minor"><p class="award-text"><strong>1st Prize</strong>, Bigdata Competition, Chonnam National University</p><time class="award-year" datetime="2022">2022</time></li>
         <li class="award-row award-row--minor"><p class="award-text"><strong>3rd Prize</strong>, Bigdata Competition, Chonnam National University</p><time class="award-year" datetime="2021">2021</time></li>
-      </ul>
+        </ul>
+      </details>
     </div>
+  </div>
+</section>
+
+<section id="press" class="home-section wg-blank">
+  <div class="container">
+    <div class="section-header">
+      <h1>Media Coverage</h1>
+      <p>News stories about our research. Most articles are in Korean.</p>
+    </div>
+
+    <ul class="press-list">
+      {% for story in site.data.press %}
+      <li class="press-row">
+        <div class="press-when">
+          <time class="press-date" datetime="{{ story.date | date: '%Y-%m-%d' }}">{{ story.date | date: '%b %Y' }}</time>
+          {% if story.topic %}<span class="meta-badge meta-badge-conference">{{ story.topic }}</span>{% endif %}
+        </div>
+        <div class="press-body">
+          <h3 class="press-title"><a href="{{ story.links[0].url | escape }}" target="_blank" rel="noopener">{{ story.title | escape }}</a></h3>
+          {% if story.summary %}<p class="press-summary">{{ story.summary | escape }}</p>{% endif %}
+          <p class="press-outlets">
+            {% for link in story.links %}
+            <a href="{{ link.url | escape }}" target="_blank" rel="noopener">{{ link.outlet }}{% if link.lang %} <span class="press-lang">{{ link.lang }}</span>{% endif %}</a>
+            {% endfor %}
+          </p>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
   </div>
 </section>
 
@@ -1407,6 +1723,36 @@ header:
   </div>
 </section>
 
+
+<section id="gallery" class="home-section wg-blank">
+  <div class="container">
+    <div class="section-header">
+      <h1>Gallery</h1>
+      <p>Conferences and research visits.</p>
+    </div>
+
+    <ul class="gallery-grid">
+      {% for event in site.data.gallery %}
+      {% assign group = 'gallery-' | append: forloop.index %}
+      {% assign cover = event.photos[0] %}
+      <li class="gallery-card">
+        <a class="gallery-cover" href="{{ cover.src | relative_url }}" data-fancybox="{{ group }}" data-caption="{{ cover.caption | escape }}">
+          <img src="{{ cover.thumb | default: cover.src | relative_url }}" alt="{{ cover.alt | default: cover.caption | escape }}" loading="lazy"{% if cover.position %} style="object-position: {{ cover.position }};"{% endif %}>
+          {% if event.photos.size > 1 %}<span class="gallery-count"><i class="far fa-images" aria-hidden="true"></i> {{ event.photos.size }}</span>{% endif %}
+        </a>
+        {% for photo in event.photos offset: 1 %}
+        <a href="{{ photo.src | relative_url }}" data-fancybox="{{ group }}" data-caption="{{ photo.caption | escape }}" aria-label="{{ photo.alt | default: photo.caption | escape }}" hidden></a>
+        {% endfor %}
+        <div class="gallery-caption">
+          <h3 class="gallery-title">{{ event.title }}</h3>
+          <p class="gallery-meta"><span>{{ event.place }}</span><time datetime="{{ event.date | date: '%Y-%m' }}">{{ event.date | date: '%b %Y' }}</time></p>
+          {% if event.note %}<p class="gallery-note">{{ event.note }}</p>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
 
 <section id="posts" class="home-section wg-blank">
   <div class="container">

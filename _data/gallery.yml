@@ -1,0 +1,162 @@
+# 메인 페이지(index.html) "Gallery" 섹션 데이터. 최신 이벤트가 위(화면 왼쪽)로 오게 쓴다.
+# 이벤트 카드 하나 = photos 목록. 첫 사진이 카드 표지(정사각형으로 잘림)이고, 클릭하면 photos 순서대로 라이트박스에서 넘겨 본다.
+#   src      : 라이트박스용 큰 이미지 (긴 변 1600px webp)
+#   thumb    : 카드 표지용 작은 이미지 (짧은 변 600px webp). 표지 사진에만 있으면 되고, 없으면 src를 쓴다
+#   position : 표지 자르기 기준점 (CSS object-position, 생략하면 가운데)
+#   caption  : 라이트박스 아래 설명, alt: 대체 텍스트(생략하면 caption)
+# 사진은 assets/images/gallery/<이벤트>/에 webp로 넣고, 위치정보가 남지 않도록 EXIF를 지운다.
+
+- title: ECCV 2026
+  place: Malmö, Sweden
+  date: 2026-09-09
+  note: Poster presentation of Multi-THuMBS
+  photos:
+    - src: /assets/images/gallery/eccv2026/img-3414.webp
+      thumb: /assets/images/gallery/eccv2026/img-3414-thumb.webp
+      caption: "Presenting Multi-THuMBS at ECCV 2026"
+      alt: "Jeongwan On in front of the Multi-THuMBS poster at ECCV 2026"
+    - src: /assets/images/gallery/eccv2026/img-3406.webp
+      caption: "Visitors at the Multi-THuMBS poster"
+    - src: /assets/images/gallery/eccv2026/img-3207.webp
+      caption: "At the ECCV 2026 poster session"
+      alt: "Selfie of Jeongwan On with a visitor at the Multi-THuMBS poster"
+    - src: /assets/images/gallery/eccv2026/055.webp
+      caption: "Malmö Arena, the ECCV 2026 venue"
+    - src: /assets/images/gallery/eccv2026/027.webp
+      caption: "Malmö City Hall"
+    - src: /assets/images/gallery/eccv2026/041.webp
+      caption: "Canal boat tour, Malmö"
+    - src: /assets/images/gallery/eccv2026/047.webp
+      caption: "Turning Torso, Malmö"
+    - src: /assets/images/gallery/eccv2026/070.webp
+      caption: "IKEA, Malmö"
+    - src: /assets/images/gallery/eccv2026/076.webp
+      caption: "Tree-lined path, Malmö"
+    - src: /assets/images/gallery/eccv2026/135.webp
+      caption: "Church interior, Helsingør"
+    - src: /assets/images/gallery/eccv2026/145.webp
+      caption: "Helsingør harbour front"
+    - src: /assets/images/gallery/eccv2026/167.webp
+      caption: "Inside Kronborg Castle"
+    - src: /assets/images/gallery/eccv2026/185.webp
+      caption: "Kronborg Castle, looking across the Øresund"
+    - src: /assets/images/gallery/eccv2026/190.webp
+      caption: "Holger Danske, Kronborg Castle"
+    - src: /assets/images/gallery/eccv2026/204.webp
+      caption: "Kronborg Castle"
+    - src: /assets/images/gallery/eccv2026/206.webp
+      caption: "Helsingør from Kronborg Castle"
+    - src: /assets/images/gallery/eccv2026/221.webp
+      caption: "Helsingør station"
+    - src: /assets/images/gallery/eccv2026/230.webp
+      caption: "Frederik's Church, Copenhagen"
+    - src: /assets/images/gallery/eccv2026/267.webp
+      caption: "Canal in central Malmö"
+    - src: /assets/images/gallery/eccv2026/272.webp
+      caption: "Central Malmö"
+
+- title: University of Oxford
+  place: Oxford, UK
+  date: 2026-09-02
+  note: Visiting researcher, Sep to Dec 2026
+  photos:
+    - src: /assets/images/gallery/oxford2026/021.webp
+      thumb: /assets/images/gallery/oxford2026/021-thumb.webp
+      position: 50% 40%
+      caption: "Central Oxford"
+    - src: /assets/images/gallery/oxford2026/030.webp
+      caption: "Bodleian Library"
+    - src: /assets/images/gallery/oxford2026/033.webp
+      caption: "Radcliffe Square"
+    - src: /assets/images/gallery/oxford2026/041.webp
+      caption: "Divinity School, Bodleian Library"
+    - src: /assets/images/gallery/oxford2026/059.webp
+      caption: "Sheldonian Theatre"
+    - src: /assets/images/gallery/oxford2026/068.webp
+      caption: "University Parks"
+    - src: /assets/images/gallery/oxford2026/070.webp
+      caption: "Keble College"
+    - src: /assets/images/gallery/oxford2026/078.webp
+      caption: "Christ Church Meadow Building"
+    - src: /assets/images/gallery/oxford2026/086.webp
+      caption: "Christ Church dining hall"
+    - src: /assets/images/gallery/oxford2026/110.webp
+      caption: "Cloister window, Christ Church"
+    - src: /assets/images/gallery/oxford2026/113.webp
+      caption: "Christ Church Cathedral"
+    - src: /assets/images/gallery/oxford2026/132.webp
+      caption: "Port Meadow at sunset"
+    - src: /assets/images/gallery/oxford2026/163.webp
+      caption: "River Thames by Port Meadow"
+    - src: /assets/images/gallery/oxford2026/181.webp
+      caption: "VGG Day at the Department of Engineering Science"
+    - src: /assets/images/gallery/oxford2026/198.webp
+      caption: "Pitt Rivers Museum"
+    - src: /assets/images/gallery/oxford2026/201.webp
+      caption: "Brazilian jiu-jitsu training in Oxford"
+
+- title: CVPR 2025
+  place: Nashville, USA
+  date: 2025-06-13
+  note: Poster presentation of BIGS
+  photos:
+    - src: /assets/images/gallery/cvpr2025/021.webp
+      thumb: /assets/images/gallery/cvpr2025/021-thumb.webp
+      caption: "Music City Center, CVPR 2025"
+      alt: "Jeongwan On in front of the Welcome to CVPR Nashville wall"
+    - src: /assets/images/gallery/cvpr2025/019.webp
+      caption: "CVPR 2025 sponsor board"
+      alt: "Two attendees beside the CVPR 2025 sponsor board"
+    - src: /assets/images/gallery/cvpr2025/020.webp
+      caption: "Program guide and author badge, CVPR 2025"
+    - src: /assets/images/gallery/cvpr2025/030.webp
+      caption: "The Parthenon in Centennial Park, Nashville"
+    - src: /assets/images/gallery/cvpr2025/106.webp
+      caption: "Presenting BIGS at the CVPR 2025 poster session"
+      alt: "Jeongwan On presenting the BIGS poster at CVPR 2025"
+    - src: /assets/images/gallery/cvpr2025/101.webp
+      caption: "CVPR 2025 exhibition hall"
+    - src: /assets/images/gallery/cvpr2025/024.webp
+      caption: "Lower Broadway, Nashville"
+    - src: /assets/images/gallery/cvpr2025/116.webp
+      caption: "Downtown Nashville"
+    - src: /assets/images/gallery/cvpr2025/139.webp
+      caption: "Tennessee State Capitol from the Bicentennial Mall"
+    - src: /assets/images/gallery/cvpr2025/140.webp
+      caption: "Customs House, Nashville"
+    - src: /assets/images/gallery/cvpr2025/171.webp
+      caption: "Saint Joseph's Oratory, Montreal"
+
+- title: ECCV 2024
+  place: Milan, Italy
+  date: 2024-09-30
+  note: Poster and oral talk for our 1st-place HANDS Challenge solution
+  photos:
+    - src: /assets/images/gallery/eccv2024/102.webp
+      thumb: /assets/images/gallery/eccv2024/102-thumb.webp
+      caption: "With our 1st-place ARCTIC Track solution poster, ECCV 2024"
+      alt: "Jeongwan On next to the ARCTIC Track solution poster at ECCV 2024"
+    - src: /assets/images/gallery/eccv2024/110.webp
+      caption: "Oral talk at the HANDS Workshop, ECCV 2024"
+      alt: "Jeongwan On giving an oral talk at the ECCV 2024 HANDS Workshop"
+    - src: /assets/images/gallery/eccv2024/099.webp
+      caption: "At the ECCV 2024 venue, MiCo Milano"
+      alt: "Group photo in front of the ECCV 2024 floor plan board"
+    - src: /assets/images/gallery/eccv2024/019.webp
+      caption: "Eiffel Tower at night, Paris"
+    - src: /assets/images/gallery/eccv2024/035.webp
+      caption: "Milan Cathedral"
+    - src: /assets/images/gallery/eccv2024/133.webp
+      caption: "Colosseum, Rome"
+    - src: /assets/images/gallery/eccv2024/150.webp
+      caption: "Inside the Colosseum, Rome"
+    - src: /assets/images/gallery/eccv2024/176.webp
+      caption: "Roman Forum, Rome"
+    - src: /assets/images/gallery/eccv2024/197.webp
+      caption: "View from the Vittoriano over Piazza Venezia, Rome"
+    - src: /assets/images/gallery/eccv2024/294.webp
+      caption: "Pisa Cathedral and the Leaning Tower"
+    - src: /assets/images/gallery/eccv2024/308.webp
+      caption: "Florence Cathedral"
+    - src: /assets/images/gallery/eccv2024/338.webp
+      caption: "Florence from Giotto's Campanile"

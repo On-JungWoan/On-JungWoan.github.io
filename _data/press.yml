@@ -1,0 +1,60 @@
+# 메인 페이지(index.html) "Media Coverage" 섹션 데이터. 최신 이야기가 위로 오게 쓴다.
+# 한 이야기(story) = 한 성과에 대한 보도 묶음.
+#   date    : 첫 보도일 (YYYY-MM-DD, 화면에는 "Jun 2025"처럼 표시)
+#   topic   : 오른쪽 배지 (학회명 등)
+#   title   : 화면에 보이는 영문 제목. 보통 UNIST 영문 보도자료 제목을 그대로 쓴다
+#   summary : 한 줄 설명 (영문)
+#   links   : 기사 링크. 첫 번째 링크가 제목 링크가 된다. lang은 영문 기사 등 표시가 필요할 때만 쓴다
+#
+# ECCV 2026(Multi-THuMBS) 보도가 나오면 아래 주석을 풀어 맨 위에 두고 URL·제목을 채운다.
+# - date: 2026-10-
+#   topic: ECCV 2026
+#   title: "(UNIST 영문 보도자료 제목)"
+#   summary: "Coverage of Multi-THuMBS, my first-author ECCV 2026 paper on tracking multiple people's 3D meshes across video shots."
+#   links:
+#     - outlet: UNIST News
+#       lang: EN
+#       url: https://www.unist.ac.kr/unist/center/...
+#     - outlet: UNIST News
+#       lang: KR
+#       url: https://www.unist.ac.kr/unist/center/...
+
+- date: 2025-06-09
+  topic: CVPR 2025
+  title: "\"More Realistic Surgical Simulations\" — AI Innovation for Reconstructing 3D Hand-Object Interactions"
+  summary: "Coverage of BIGS, my first-author CVPR 2025 paper on reconstructing two hands and an unseen object in 3D from a single video."
+  links:
+    - outlet: UNIST News
+      lang: EN
+      url: https://www.unist.ac.kr/unist/center/resualt-en.do?mode=view&articleNo=251328
+    - outlet: UNIST News
+      lang: KR
+      url: https://www.unist.ac.kr/unist/center/resualt.do?mode=view&articleNo=247600
+    - outlet: Seoul Economic Daily
+      url: https://www.sedaily.com/article/14076070
+    - outlet: Money Today
+      url: https://www.mt.co.kr/tech/2025/06/09/2025060908244124411
+    - outlet: Herald Business
+      url: https://biz.heraldcorp.com/article/10504674
+    - outlet: Nocut News
+      url: https://www.nocutnews.co.kr/news/6351735
+    - outlet: YTN Science
+      url: https://science.ytn.co.kr/program/view.php?mcd=0082&key=202506091640053127
+
+- date: 2024-10-20
+  topic: ECCV 2024
+  title: "Professor Seungryul Baek's Team Takes First Place at ECCV 2024 HANDS Workshop Challenge!"
+  summary: "Our 1st place in the ARCTIC Track of the ECCV 2024 HANDS Workshop Challenge."
+  links:
+    - outlet: UNIST News
+      lang: EN
+      url: https://www.unist.ac.kr/unist/center/community-en.do?mode=view&articleNo=234274
+    - outlet: UNIST News
+      lang: KR
+      url: https://www.unist.ac.kr/unist/center/community.do?mode=view&articleNo=246232
+    - outlet: Edaily
+      url: https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01197206639054888
+    - outlet: Herald Business
+      url: https://biz.heraldcorp.com/article/3827624
+    - outlet: HelloDD
+      url: https://www.hellodd.com/news/articleView.html?idxno=105766
