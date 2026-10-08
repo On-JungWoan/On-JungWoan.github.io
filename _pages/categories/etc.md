@@ -1,4 +1,5 @@
 ---
+sitemap: false
 layout: blog-collection
 blog: true
 title: 기타 기록

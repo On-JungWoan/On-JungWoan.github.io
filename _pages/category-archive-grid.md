@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: "Categories"
 blog: true
 layout: categories

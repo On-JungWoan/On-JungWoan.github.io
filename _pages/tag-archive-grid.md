@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: "태그별 글"
 blog: true
 permalink: /tags-grid/

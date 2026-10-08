@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: 글 검색
 blog: true
 layout: search

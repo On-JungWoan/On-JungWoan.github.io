@@ -18,7 +18,7 @@ description: 이 저장소의 Jekyll 개발 블로그에서 새 글을 작성하
 
 - 사용자가 제공하지 않은 개인 이력, 연구 성과, 논문 게재 상태, 수치, 링크를 만들지 않는다.
 - 대상 페이지의 언어와 문체를 유지하되 사용자의 명시적 요청을 우선한다.
-- 새 글은 `_posts/<분류>/YYYY-MM-DD-slug.md`에 만들고 유사한 최신 글의 frontmatter를 복제해 필요한 값만 갱신한다.
+- 새 글은 `_posts/<분류>/YYYY-MM-DD-slug.md`에 만들고 유사한 최신 글의 frontmatter를 복제해 필요한 값만 갱신한다. 전체 절차는 `new-blog-post` skill을 따른다.
 - `date`와 `last_modified_at`을 실제 변경일에 맞추고, 수식이 있을 때만 `use_math: true`를 사용한다.
 - 새 이미지는 의미가 드러나는 파일명으로 저장하고 본문에 대체 텍스트를 작성한다.
 
@@ -33,7 +33,7 @@ description: 이 저장소의 Jekyll 개발 블로그에서 새 글을 작성하
 
 ## 4. 결과를 확인한다
 
-1. 변경한 링크, 이미지 경로, Liquid 표현식, frontmatter를 다시 확인한다.
+1. 변경한 링크, 이미지 경로, Liquid 표현식, frontmatter를 다시 확인한다. `make check`로 분류 key·permalink·에셋 경로를 점검하고, 가능하면 `make build`로 빌드한다.
 2. 화면 변경이면 가능한 환경에서 데스크톱과 모바일 미리보기를 확인한다.
 3. `git diff --check`와 `git status --short`로 요청 밖의 변경이 없는지 확인한다.
 

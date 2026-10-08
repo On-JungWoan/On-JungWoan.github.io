@@ -7,6 +7,8 @@
 - `projects/<slug>/`에는 독립형 연구 프로젝트 페이지가 있다.
 - 글·포트폴리오·프로젝트 페이지의 일상적인 수정에는 `$maintain-development-blog`를 사용한다.
 - 구조 진단, 중복·미사용 코드 정리, 파일 분리와 같은 리팩터링에는 `$refactor-development-blog`를 사용한다.
+- 새 글 작성(분류, frontmatter, 이미지·영상 처리 포함)에는 `$new-blog-post`를 사용한다.
+- 글 분류 규칙은 `_docs/blog-taxonomy.md`, 알려진 기술 부채와 리팩터링 우선순위는 `_docs/refactoring-backlog.md`를 기준으로 한다.
 
 ## 변경 원칙
 
@@ -30,6 +32,8 @@
 ## 검증
 
 - 기본 검증은 코드와 빌드 오류 확인으로 진행한다. 브라우저를 열어 데스크톱·모바일 화면을 직접 확인하는 검증은 사용자가 명시적으로 요청한 경우에만 수행한다.
+- 로컬 환경은 `make setup`으로 준비하고, 빌드 확인은 `make build`(`bundle exec jekyll build`)로 한다.
+- Jekyll을 쓸 수 없는 환경에서도 `make check`(글 frontmatter·데이터·에셋 경로 정적 점검 + `git diff --check`)는 실행한다.
 - `git diff --check`와 `git status --short`로 불필요한 변경 및 생성 파일 포함 여부를 확인한다.
 
 검증을 실행하지 못했거나 기존 오류가 있으면 결과에 그 이유를 명시한다.

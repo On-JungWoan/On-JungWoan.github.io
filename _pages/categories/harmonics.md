@@ -1,4 +1,5 @@
 ---
+sitemap: false
 layout: blog-collection
 blog: true
 title: 화성학

@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: Markup (grid view)
 layout: tag
 permalink: /tags/markup-grid/

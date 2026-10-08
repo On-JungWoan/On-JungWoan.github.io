@@ -161,6 +161,10 @@ include:
 exclude:
   - AGENTS.md
   - .agents
+  - CLAUDE.md
+  - README.md
+  - Makefile
+  - scripts
   - projects/japan_trip/plan.md
   - "*.sublime-project"
   - "*.sublime-workspace"
@@ -223,8 +227,6 @@ sass:
 
 # Outputting
 permalink: /:categories/:title/
-paginate: 8 # amount of posts to show
-paginate_path: /page:num/
 timezone: # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 
@@ -303,5 +305,15 @@ defaults:
       type: pages
     values:
       blog: true
+
+  # 사이트맵(jekyll-sitemap)에서 뺄 경로. 개별 페이지는 frontmatter에 `sitemap: false`를 둔다.
+  - { scope: { path: "old" }, values: { sitemap: false } }
+  - { scope: { path: "_pages/TIL.md" }, values: { sitemap: false } }
+  - { scope: { path: "privacy-policy.md" }, values: { sitemap: false } }
+  - { scope: { path: "google68d0eec5853f59b3.html" }, values: { sitemap: false } }
+  - { scope: { path: "assets/fonts" }, values: { sitemap: false } }
+  - { scope: { path: "assets/institutions" }, values: { sitemap: false } }
+  - { scope: { path: "projects/japan_trip/docs" }, values: { sitemap: false } }
+  - { scope: { path: "projects/multi-thumbs/viewer" }, values: { sitemap: false } }
 
 github: [metadata]

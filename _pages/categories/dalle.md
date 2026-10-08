@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: "DALL-E"
 layout: archive
 permalink: categories/dalle

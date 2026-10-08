@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(make check)",
+      "Bash(make build)",
+      "Bash(ruby scripts/check_content.rb)",
+      "Bash(bundle exec jekyll build:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)"
+    ],
+    "deny": [
+      "Bash(python auto_indexing.py:*)",
+      "Bash(python3 auto_indexing.py:*)",
+      "Edit(/_site/**)",
+      "Edit(/assets/js/main.min.js)",
+      "Edit(/projects/multi-thumbs/viewer/viser-client/assets/**)"
+    ]
+  }
+}

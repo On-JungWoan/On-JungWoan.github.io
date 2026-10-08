@@ -15,7 +15,7 @@ description: 이 저장소의 오래된 Jekyll 개발 블로그를 진단하고 
 ## 2. 변경 전 기준선을 만든다
 
 1. `git status --short`로 기존 변경을 확인하고 사용자 작업을 덮어쓰지 않는다.
-2. `bundle exec jekyll build`를 실행해 기존 오류와 경고를 기록한다.
+2. `bundle exec jekyll build`(`make build`)와 `make check`를 실행해 기존 오류와 경고를 기록한다. `_docs/refactoring-backlog.md`에서 관련 항목과 기존 진단을 확인한다.
 3. `/`, `/blog`, 게시물, `projects/*` 등 영향받는 공개 경로와 소스 파일을 연결한다.
 4. `rg --files`, `rg`, 파일 크기와 참조 관계로 중복·결합·미사용 후보를 찾는다.
 5. 화면이 바뀔 수 있으면 가능한 환경에서 데스크톱과 모바일 기준 화면을 확인한다.
@@ -64,3 +64,4 @@ JavaScript 원본을 바꾼 경우에만 `npm run build:js`를 실행한다. 기
 - 실행한 검증과 결과를 적는다.
 - 보류한 기술 부채와 다음으로 안전한 작업을 우선순위대로 남긴다.
 - 제거한 항목은 미사용이라고 판단한 근거를 함께 남긴다.
+- `_docs/refactoring-backlog.md`에서 처리한 항목의 상태를 갱신하고, 새로 발견한 부채는 근거와 함께 추가한다.

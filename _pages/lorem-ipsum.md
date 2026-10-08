@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: "Lorem Ipsum"
 permalink: /lorem-ipsum/
 ---

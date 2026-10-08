@@ -1,1 +1,16 @@
+# Jekyll 빌드 결과·캐시
 _site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# 로컬 의존성 (make setup)
+vendor/
+.bundle/
+node_modules/
+
+# OS·에디터
+.DS_Store
+
+# Claude Code 개인 설정
+.claude/settings.local.json

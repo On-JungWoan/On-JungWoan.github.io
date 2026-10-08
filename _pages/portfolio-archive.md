@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: Portfolio
 layout: collection
 permalink: /portfolio/

@@ -1,4 +1,5 @@
 ---
+sitemap: false
 layout: blog-collection
 blog: true
 title: 개발 도구
