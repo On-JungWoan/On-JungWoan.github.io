@@ -18,6 +18,7 @@ til: 'true'
 permalink: "/cctv/modify_json/"
 legacy_category: cctv
 series: cctv
+blog_archive: undergrad
 ---
 
 ## 1. 기존 객체검출 Confusion Matrix 문제점

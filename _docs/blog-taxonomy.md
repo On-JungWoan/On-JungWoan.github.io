@@ -39,6 +39,16 @@ tags:
   - TensorRT
 ```
 
+## 따로 모은 글 (blog_archive)
+
+- 2022년 학부 시절 개발 기록 68편은 `blog_archive: undergrad`로 지정해 `/blog/undergrad/`에 모은다.
+  같은 시기의 `ai-study`·`model-optimization` 글과 `experiences`(ICT Internship 시리즈) 글은 지정하지 않고 본문 흐름에 둔다.
+- 모아 보기 페이지의 카테고리 순서는 `_data/blog_archives.yml`의 `sections`, 시리즈 순서는 `_data/blog_series.yml`의 순서를 따른다.
+- 묶음 정의(이름·기간·설명·주소)는 `_data/blog_archives.yml`에 있고, 값은 그 파일의 `key` 중 하나여야 한다.
+- 지정한 글은 블로그 홈의 최근 글과 사이드바 카테고리 수에서 빠지고, 카테고리 페이지에서는 아래쪽 별도 묶음으로 보인다.
+- 글 주소·카테고리·시리즈·본문은 그대로이며, 전체 글(`/year-archive/`)과 검색에는 계속 나온다.
+- 새 글에는 붙이지 않는다. 숨기려면 `blog_archive`가 아니라 `hidden: true`를 쓴다.
+
 ## 기존 링크 유지
 
 2026-09-06 재분류한 공개 글 120개는 기존 주소를 `permalink`에 고정했다.

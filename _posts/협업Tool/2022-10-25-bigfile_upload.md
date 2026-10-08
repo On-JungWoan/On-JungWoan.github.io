@@ -17,6 +17,7 @@ last_modified_at: 2022-10-25
 til: 'true'
 permalink: "/tools/bigfile_upload/"
 legacy_category: tools
+blog_archive: undergrad
 ---
 
 ## 1. 문제상황

@@ -16,6 +16,7 @@ til: 'true'
 permalink: "/canvas/setting_proj/"
 legacy_category: canvas
 series: canvas
+blog_archive: undergrad
 ---
 
 ## 프로젝트 개요

@@ -18,6 +18,7 @@ last_modified_at: 2022-11-04
 til: 'true'
 permalink: "/blog/edit_navibar/"
 legacy_category: Blog
+blog_archive: undergrad
 ---
 
 ## navigation.yaml 수정

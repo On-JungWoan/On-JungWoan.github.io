@@ -18,6 +18,7 @@ til: 'true'
 permalink: "/toy_project/apartpred/"
 legacy_category: toy_project
 series: apartment-price
+blog_archive: undergrad
 ---
 
 ## 1. Make Train/Test Data

@@ -15,6 +15,7 @@ last_modified_at: 2022-11-09
 til: 'true'
 permalink: "/web/inspectdb/"
 legacy_category: web
+blog_archive: undergrad
 ---
 
 ## 1. DB 불러오기

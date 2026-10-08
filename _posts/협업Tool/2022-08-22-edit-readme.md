@@ -16,6 +16,7 @@ date: 2022-08-22
 last_modified_at: 2022-08-22
 permalink: "/tools/edit-readme/"
 legacy_category: tools
+blog_archive: undergrad
 ---
 
 ## 기존 리드미

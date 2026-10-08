@@ -18,6 +18,7 @@ last_modified_at: 2022-10-22
 til: 'true'
 permalink: "/blog/debug_jekyll/"
 legacy_category: Blog
+blog_archive: undergrad
 ---
 
 ## 1. Git Clone

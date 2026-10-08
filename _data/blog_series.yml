@@ -1,3 +1,5 @@
+# 이 순서는 학부 개발일지 모아 보기 페이지(/blog/undergrad/)의 시리즈 순서로 쓰인다.
+# 카테고리 페이지의 시리즈 카드는 최근 글 순으로 따로 정렬된다.
 - key: bbeojung
   category: projects
   label: 뻐정
@@ -8,6 +10,11 @@
   label: 쓰레기 무단투기 탐지
   description: 영상 데이터 가공부터 탐지 모델 개선과 추론 최적화까지의 기록입니다.
   url: /series/cctv/
+- key: apartment-price
+  category: projects
+  label: 아파트 실거래가 예측
+  description: 머신러닝을 활용한 아파트 실거래가 예측 실습입니다.
+  url: /series/apartment-price/
 - key: canvas
   category: projects
   label: Canvas
@@ -18,11 +25,6 @@
   label: Press It!
   description: API 연동부터 백엔드와 화면 구현까지의 개발 기록입니다.
   url: /series/press-it/
-- key: apartment-price
-  category: projects
-  label: 아파트 실거래가 예측
-  description: 머신러닝을 활용한 아파트 실거래가 예측 실습입니다.
-  url: /series/apartment-price/
 - key: ict-internship
   category: experiences
   label: ICT Internship

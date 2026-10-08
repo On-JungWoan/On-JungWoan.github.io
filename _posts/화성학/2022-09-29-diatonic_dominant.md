@@ -14,6 +14,7 @@ date: 2022-09-29
 last_modified_at: 2022-09-29
 permalink: "/harmonics/diatonic_dominant/"
 legacy_category: harmonics
+blog_archive: undergrad
 ---
 
 ## 0. 다이어토닉의 기능

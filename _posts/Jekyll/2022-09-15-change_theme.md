@@ -17,6 +17,7 @@ last_modified_at: 2022-09-15
 til: 'true'
 permalink: "/blog/change_theme/"
 legacy_category: Blog
+blog_archive: undergrad
 ---
 
 ## 테마 변경

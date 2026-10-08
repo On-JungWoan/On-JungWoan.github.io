@@ -49,6 +49,7 @@ Dir.glob("_data/**/*.{yml,yaml}").sort.each { |f| load_yaml(f) }
 categories = (load_yaml("_data/blog_categories.yml") || []).flat_map { |g| (g["items"] || []).map { |i| i["key"] } }.to_set
 series     = (load_yaml("_data/blog_series.yml") || []).map { |s| s["key"] }.to_set
 topics     = (load_yaml("_data/blog_topics.yml") || []).map { |t| t["key"] }.to_set
+archives   = (load_yaml("_data/blog_archives.yml") || []).to_h { |a| [a["key"], (a["sections"] || []).to_set] }
 
 # 2. 글 -------------------------------------------------------------------
 permalinks = Hash.new { |h, k| h[k] = [] }
@@ -81,6 +82,14 @@ published_count = 0
 
   if fm["series"] && !series.include?(fm["series"])
     error(path, "_data/blog_series.yml에 없는 series '#{fm['series']}'")
+  end
+
+  if fm["blog_archive"]
+    if !archives.key?(fm["blog_archive"])
+      error(path, "_data/blog_archives.yml에 없는 blog_archive '#{fm['blog_archive']}'")
+    elsif cats.size == 1 && !archives[fm["blog_archive"]].include?(cats.first)
+      error(path, "_data/blog_archives.yml의 #{fm['blog_archive']} sections에 카테고리 '#{cats.first}'가 없어 모아 보기 페이지에 나오지 않는다")
+    end
   end
 
   if fm["date"]

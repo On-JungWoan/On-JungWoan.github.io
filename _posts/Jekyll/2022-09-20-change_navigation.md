@@ -18,6 +18,7 @@ last_modified_at: 2022-09-20
 til: 'true'
 permalink: "/blog/change_navigation/"
 legacy_category: Blog
+blog_archive: undergrad
 ---
 
 ## 1. 홈 외의 다른 page에 사이드바 추가

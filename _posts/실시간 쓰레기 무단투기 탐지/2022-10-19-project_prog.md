@@ -18,6 +18,7 @@ til: true
 permalink: "/cctv/project_prog/"
 legacy_category: cctv
 series: cctv
+blog_archive: undergrad
 ---
 
 프로젝트가 마무리 단계에 들어섰다. 

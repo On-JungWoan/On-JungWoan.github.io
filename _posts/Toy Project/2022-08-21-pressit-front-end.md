@@ -17,6 +17,7 @@ last_modified_at: 2022-08-21
 permalink: "/toy_project/pressit-front-end/"
 legacy_category: toy_project
 series: press-it
+blog_archive: undergrad
 ---
 
 ## 0. 메인 페이지 구성

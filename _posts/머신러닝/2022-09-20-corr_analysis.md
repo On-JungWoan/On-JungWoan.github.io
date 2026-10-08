@@ -17,6 +17,7 @@ last_modified_at: 2022-09-20
 til: true
 permalink: "/ml/corr_analysis/"
 legacy_category: ML
+blog_archive: undergrad
 ---
 
 주변 지인이 논문에 사용할 상관분석을 부탁해서 해드렸다.

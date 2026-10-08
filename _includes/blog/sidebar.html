@@ -1,3 +1,11 @@
+{% assign sidebar_posts = site.posts | where_exp: 'post', 'post.hidden != true' %}
+{% comment %}A category page whose posts are all archived highlights the archive shortcut, since the category is not listed below.{% endcomment %}
+{% assign sidebar_archive_location = nil %}
+{% if page.taxonomy %}
+  {% assign taxonomy_posts = site.categories[page.taxonomy] | where_exp: 'post', 'post.hidden != true' %}
+  {% assign taxonomy_main_posts = taxonomy_posts | where_exp: 'post', 'post.blog_archive == nil' %}
+  {% if taxonomy_main_posts.size == 0 and taxonomy_posts.size > 0 %}{% assign sidebar_archive_location = taxonomy_posts.first.blog_archive %}{% endif %}
+{% endif %}
 <aside class="blog-sidebar" aria-label="블로그 탐색">
   <a class="blog-profile" href="{{ '/' | relative_url }}">
     <img src="{{ '/assets/images/profile_img.png' | relative_url }}" alt="" width="48" height="48">
@@ -5,25 +13,32 @@
   </a>
   <nav class="blog-shortcuts" aria-label="글 모아보기">
     <a href="{{ '/blog/' | relative_url }}"{% if page.blog_home %} aria-current="page"{% endif %}>최근 글 <span aria-hidden="true">↗</span></a>
-    <a href="{{ '/year-archive/' | relative_url }}"{% if page.layout == 'posts' %} aria-current="page"{% endif %}>전체 글 <span>{{ site.posts | where_exp: 'post', 'post.hidden != true' | size }}</span></a>
+    {% for archive in site.data.blog_archives %}
+      {% assign archive_posts = sidebar_posts | where: 'blog_archive', archive.key %}
+      {% if archive_posts.size > 0 %}<a href="{{ archive.url | relative_url }}"{% if page.archive_key == archive.key %} aria-current="page"{% elsif sidebar_archive_location == archive.key %} aria-current="location"{% endif %}>{{ archive.label }} <span>{{ archive_posts.size }}</span></a>{% endif %}
+    {% endfor %}
+    <a href="{{ '/year-archive/' | relative_url }}"{% if page.layout == 'posts' %} aria-current="page"{% endif %}>전체 글 <span>{{ sidebar_posts.size }}</span></a>
   </nav>
   <details class="blog-categories blog-disclosure" open data-blog-collapse="(max-width: 800px)">
     <summary>Categories <span class="blog-disclosure__icon" aria-hidden="true">+</span></summary>
     <nav aria-label="Categories">
       {% assign current_category_url = page.url | remove: '/' %}
       {% for group in site.data.blog_categories %}
-        <div class="blog-category-group">
-          <p>{{ group.title }}</p>
-          <ul>
-            {% for item in group.items %}
-              {% assign category_posts = site.categories[item.key] | where_exp: 'post', 'post.hidden != true' %}
-              {% if category_posts.size > 0 %}
-                {% assign item_url = item.url | remove: '/' %}
-                <li><a href="{{ item.url | relative_url }}"{% if current_category_url == item_url %} aria-current="page"{% elsif page.taxonomy == item.key %} aria-current="location"{% endif %}><span>{{ item.label }}</span><span class="blog-category-count">{{ category_posts.size }}</span></a></li>
-              {% endif %}
-            {% endfor %}
-          </ul>
-        </div>
+        {% capture group_items %}
+          {% for item in group.items %}
+            {% assign category_posts = site.categories[item.key] | where_exp: 'post', 'post.hidden != true' | where_exp: 'post', 'post.blog_archive == nil' %}
+            {% if category_posts.size > 0 %}
+              {% assign item_url = item.url | remove: '/' %}
+              <li><a href="{{ item.url | relative_url }}"{% if current_category_url == item_url %} aria-current="page"{% elsif page.taxonomy == item.key %} aria-current="location"{% endif %}><span>{{ item.label }}</span><span class="blog-category-count">{{ category_posts.size }}</span></a></li>
+            {% endif %}
+          {% endfor %}
+        {% endcapture %}
+        {% if group_items contains '<li' %}
+          <div class="blog-category-group">
+            <p>{{ group.title }}</p>
+            <ul>{{ group_items }}</ul>
+          </div>
+        {% endif %}
       {% endfor %}
       <a class="blog-all-topics" href="{{ '/categories/' | relative_url }}">All Categories <span aria-hidden="true">→</span></a>
     </nav>

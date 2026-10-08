@@ -1,0 +1,53 @@
+---
+layout: archive
+blog: true
+title: 학부 개발일지
+permalink: /blog/undergrad/
+archive_key: undergrad
+# _data/blog_archives.yml의 description과 같게 유지한다.
+description: 학부 시절 ICT 인턴십과 개인 프로젝트를 하며 남긴 개발·공부 기록입니다. 웹·블로그 개발, 프로젝트 진행 과정, Python·SQL 등을 다룹니다.
+---
+{% assign archive_info = site.data.blog_archives | where: 'key', page.archive_key | first %}
+{% assign archive_posts = site.posts | where_exp: 'post', 'post.hidden != true' | where: 'blog_archive', page.archive_key | reverse %}
+<nav class="blog-collection-filters" aria-label="카테고리로 이동">
+  <p class="blog-filter-label">{{ archive_info.period }}년 · {{ archive_posts.size }}편 · 카테고리마다 작성 순서</p>
+  <div class="blog-filter-links">
+    {% for key in archive_info.sections %}
+      {% assign section_count = archive_posts | where_exp: 'post', 'post.categories contains key' | size %}
+      {% if section_count > 0 %}<a href="#{{ key }}">{% include blog/category-label.html key=key %} <span>{{ section_count }}</span></a>{% endif %}
+    {% endfor %}
+  </div>
+</nav>
+
+{% for key in archive_info.sections %}
+  {% assign section_posts = archive_posts | where_exp: 'post', 'post.categories contains key' %}
+  {% if section_posts.size > 0 %}
+    <section id="{{ key }}" class="blog-archive-group" aria-labelledby="{{ key }}-title">
+      <div class="blog-section-heading">
+        <h2 id="{{ key }}-title">{% include blog/category-label.html key=key %}</h2>
+        <span>{{ section_posts.size }}편</span>
+      </div>
+      {% assign section_series_keys = section_posts | map: 'series' | compact | uniq %}
+      {% comment %}Series follow the order of _data/blog_series.yml.{% endcomment %}
+      {% for series_info in site.data.blog_series %}
+        {% assign series_posts = section_posts | where: 'series', series_info.key %}
+        {% if series_posts.size == 0 %}{% continue %}{% endif %}
+        <div class="blog-archive-series">
+          <h3><a href="{{ series_info.url | relative_url }}">{{ series_info.label }}</a> <span>{{ series_posts.size }}편</span></h3>
+          <ol class="blog-post-lines">
+            {% for post in series_posts %}{% include blog/post-line.html post=post %}{% endfor %}
+          </ol>
+        </div>
+      {% endfor %}
+      {% assign loose_posts = section_posts | where_exp: 'post', 'post.series == nil' %}
+      {% if loose_posts.size > 0 %}
+        <div class="blog-archive-series">
+          {% if section_series_keys.size > 0 %}<h3>그 밖의 글 <span>{{ loose_posts.size }}편</span></h3>{% endif %}
+          <ol class="blog-post-lines">
+            {% for post in loose_posts %}{% include blog/post-line.html post=post %}{% endfor %}
+          </ol>
+        </div>
+      {% endif %}
+    </section>
+  {% endif %}
+{% endfor %}

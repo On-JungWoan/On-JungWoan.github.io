@@ -11,7 +11,26 @@ layout: archive
 {% if page.topic %}{% assign collection_posts = collection_posts | where_exp: 'post', 'post.tags contains page.topic' %}{% endif %}
 {% if page.series %}{% assign collection_posts = collection_posts | where: 'series', page.series | reverse %}{% endif %}
 
+{% comment %}
+  Posts with blog_archive (see _data/blog_archives.yml) stay listed here.
+  On category pages that also have newer posts they move to a compact section below the main list.
+{% endcomment %}
+{% assign collection_main = collection_posts | where_exp: 'post', 'post.blog_archive == nil' %}
+{% assign collection_archived = collection_posts | where_exp: 'post', 'post.blog_archive != nil' %}
+{% assign split_archive = false %}
+{% if collection_archived.size > 0 %}
+  {% assign collection_archive = site.data.blog_archives | where: 'key', collection_archived.first.blog_archive | first %}
+  {% if collection_main.size > 0 %}{% unless page.series or page.legacy_category %}{% assign split_archive = true %}{% endunless %}{% endif %}
+{% endif %}
+{% if split_archive %}{% assign collection_posts = collection_main %}{% endif %}
+
 {{ content }}
+{% if collection_archived.size > 0 and collection_main.size == 0 %}
+  <p class="blog-archive-note">
+    <span>{% if page.series %}이 시리즈{% else %}이 페이지{% endif %}의 글은 모두 {{ collection_archive.period }}년 {{ collection_archive.label }}에 속합니다.</span>
+    <a href="{{ collection_archive.url | relative_url }}{% if page.taxonomy and page.series == nil %}#{{ page.taxonomy }}{% endif %}">{{ collection_archive.label }} 모아 보기 <span aria-hidden="true">→</span></a>
+  </p>
+{% endif %}
 {% if page.legacy_category %}
   <p class="blog-collection-note"><a href="{{ '/categories/' | relative_url }}">주제별 카테고리 둘러보기 <span aria-hidden="true">→</span></a></p>
 {% else %}
@@ -19,7 +38,7 @@ layout: archive
 {% endif %}
 <section aria-labelledby="collection-posts-title">
   <div class="blog-section-heading">
-    <h2 id="collection-posts-title">{% if page.series %}시리즈 글{% elsif page.topic %}이 주제의 논문{% else %}전체 기록{% endif %}</h2>
+    <h2 id="collection-posts-title">{% if page.series %}시리즈 글{% elsif page.topic %}이 주제의 논문{% elsif split_archive %}최근 기록{% else %}전체 기록{% endif %}</h2>
     <span>{{ collection_posts.size }}개의 글{% if page.series %} · 작성 순서{% else %} · 최신순{% endif %}</span>
   </div>
   <div class="blog-post-list">
@@ -30,3 +49,14 @@ layout: archive
     {% endfor %}
   </div>
 </section>
+{% if split_archive %}
+  <section class="blog-archived" aria-labelledby="collection-archived-title">
+    <div class="blog-section-heading">
+      <h2 id="collection-archived-title">{{ collection_archive.label }} <span>{{ collection_archive.period }}</span></h2>
+      <a href="{{ collection_archive.url | relative_url }}#{{ page.taxonomy }}">{{ collection_archived.size }}편 · 모아 보기 <span aria-hidden="true">→</span></a>
+    </div>
+    <ol class="blog-post-lines">
+      {% for post in collection_archived %}{% include blog/post-line.html post=post show_series=true %}{% endfor %}
+    </ol>
+  </section>
+{% endif %}

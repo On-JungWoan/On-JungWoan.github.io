@@ -15,6 +15,7 @@ last_modified_at: 2022-10-21
 til: 'true'
 permalink: "/tools/install_docker/"
 legacy_category: tools
+blog_archive: undergrad
 ---
 
 ## 1. 환경설정

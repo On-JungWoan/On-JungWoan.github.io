@@ -23,6 +23,7 @@ til: true
 permalink: "/cctv/engine_output/"
 legacy_category: cctv
 series: cctv
+blog_archive: undergrad
 ---
 
 ## 1. 진행상황

@@ -1,3 +1,7 @@
+{% if page.blog_archive %}
+  {% assign article_archive = site.data.blog_archives | where: 'key', page.blog_archive | first %}
+  <p class="blog-article-archive"><span>{{ article_archive.period }} · {{ article_archive.label }}</span><a href="{{ article_archive.url | relative_url }}{% if page.categories.first %}#{{ page.categories.first }}{% endif %}">모아 보기 <span aria-hidden="true">→</span></a></p>
+{% endif %}
 {% if page.series %}
   {% assign article_series = site.data.blog_series | where: 'key', page.series | first %}
   {% assign series_entries = site.posts | where: 'series', page.series | where_exp: 'post', 'post.hidden != true' | reverse %}

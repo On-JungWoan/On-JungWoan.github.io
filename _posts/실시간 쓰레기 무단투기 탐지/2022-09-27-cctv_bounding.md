@@ -22,6 +22,7 @@ til: 'true'
 permalink: "/cctv/cctv_bounding/"
 legacy_category: cctv
 series: cctv
+blog_archive: undergrad
 ---
 
 ## 1. 객체/행위 탐지 알고리즘 흐름

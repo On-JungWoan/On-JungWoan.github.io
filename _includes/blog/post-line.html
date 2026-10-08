@@ -1,0 +1,6 @@
+{% assign line_post = include.post %}
+<li class="blog-post-line">
+  <time datetime="{{ line_post.date | date_to_xmlschema }}">{{ line_post.date | date: '%Y.%m.%d' }}</time>
+  <a href="{{ line_post.url | relative_url }}">{{ line_post.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</a>
+  {% if include.show_series and line_post.series %}{% assign line_series = site.data.blog_series | where: 'key', line_post.series | first %}<span class="blog-post-line__series">{{ line_series.label }}</span>{% endif %}
+</li>

@@ -18,6 +18,7 @@ til: 'true'
 permalink: "/cctv/cctv_detect/"
 legacy_category: cctv
 series: cctv
+blog_archive: undergrad
 ---
 
 ## 투기 행위 검출이 잘 안됨

@@ -17,6 +17,7 @@ last_modified_at: 2022-09-19
 til: 'true'
 permalink: "/blog/edit_navigation/"
 legacy_category: Blog
+blog_archive: undergrad
 ---
 
 ## 1. 상단 네비게이션 바 목록 수정

@@ -22,6 +22,7 @@ til: 'true'
 permalink: "/cctv/tensorrt_engine/"
 legacy_category: cctv
 series: cctv
+blog_archive: undergrad
 ---
 
 ## 1. Make TensorRT Engine
