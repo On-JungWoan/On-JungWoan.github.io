@@ -396,6 +396,7 @@
     section > .placeholder,
     section > .feasibility,
     section > pre,
+    section > .bibtex-block,
     section > .ack {
       width: min(930px, calc(100% - 32px));
       margin-left: auto;
@@ -845,6 +846,75 @@
       line-height: 1.55;
     }
 
+    .bibtex-block {
+      position: relative;
+    }
+
+    .bibtex-copy {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 32px;
+      padding: 5px 12px;
+      border: 1px solid rgba(237, 244, 255, 0.2);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #c9d4e3;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .bibtex-copy:hover {
+      border-color: rgba(237, 244, 255, 0.36);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .bibtex-copy:focus-visible {
+      outline: 2px solid #79c0ff;
+      outline-offset: 2px;
+    }
+
+    .bibtex-copy.is-copied {
+      border-color: rgba(126, 226, 168, 0.5);
+      color: #7ee2a8;
+    }
+
+    .bibtex-copy.is-failed {
+      border-color: rgba(255, 123, 114, 0.5);
+      color: #ff9b94;
+    }
+
+    /* BibTeX colors, applied by the script at the end of the page. */
+    .bib-type { color: #ff7b72; }
+    .bib-key { color: #ffa657; }
+    .bib-field { color: #d2a8ff; }
+    .bib-value { color: #a5d6ff; }
+    .bib-punct { color: #8b949e; }
+
+    @media (max-width: 760px) {
+      /* Icon-only on phones so the button stays clear of the first BibTeX line. */
+      .bibtex-copy {
+        padding: 5px 10px;
+      }
+
+      .bibtex-copy [data-bibtex-copy-label] {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+    }
+
     .ack {
       color: var(--muted);
       text-align: center;
@@ -1078,7 +1148,11 @@
 
     <section id="bibtex">
       <h2 class="section-title">BibTeX</h2>
-      <pre><code>@inproceedings{on2026multi,
+      <div class="bibtex-block" data-bibtex>
+        <button class="bibtex-copy" type="button" data-bibtex-copy>
+          <i class="far fa-copy" aria-hidden="true"></i><span data-bibtex-copy-label aria-live="polite">Copy</span>
+        </button>
+        <pre><code>@inproceedings{on2026multi,
   title={Multi-THuMBS: Multi-person Tracking of 3D Human Meshes Beyond Video Shots},
   author={On, Jeongwan and Ali, Muhammad Salman and Khan, Muneeb A and Park, Sunwoo and Moon, Inwoong and Chang, Hyung Jin and Kim, Jaekwang and Ha, Seong Jong and Baek, Seungryul},
   booktitle={European Conference on Computer Vision},
@@ -1086,6 +1160,7 @@
   year={2026},
   organization={Springer}
 }</code></pre>
+      </div>
     </section>
   </main>
 
@@ -1345,6 +1420,84 @@
           });
           label.textContent = "Export a .viser sample first";
         }
+      });
+    })();
+  </script>
+  <script>
+    (() => {
+      const block = document.querySelector("[data-bibtex]");
+      const code = block && block.querySelector("code");
+      const button = block && block.querySelector("[data-bibtex-copy]");
+      if (!code || !button) {
+        return;
+      }
+
+      const source = code.textContent;
+      const span = (className, text) => {
+        const element = document.createElement("span");
+        element.className = className;
+        element.textContent = text;
+        return element;
+      };
+
+      // Color the entry type, citation key, field names and values. Plain text stays in `source`.
+      const fragment = document.createDocumentFragment();
+      const lines = source.split("\n");
+      lines.forEach((line, index) => {
+        const entry = line.match(/^(\s*)(@\w+)(\{)([^,]*)(,?)(.*)$/);
+        const field = line.match(/^(\s*)([\w-]+)(\s*=\s*)(.*?)(,?)(\s*)$/);
+        if (entry) {
+          fragment.append(entry[1], span("bib-type", entry[2]), span("bib-punct", entry[3]), span("bib-key", entry[4]), span("bib-punct", entry[5]), entry[6]);
+        } else if (field) {
+          fragment.append(field[1], span("bib-field", field[2]), span("bib-punct", field[3]), span("bib-value", field[4]), span("bib-punct", field[5]), field[6]);
+        } else {
+          fragment.append(span("bib-punct", line));
+        }
+        if (index < lines.length - 1) {
+          fragment.append("\n");
+        }
+      });
+      code.replaceChildren(fragment);
+
+      const icon = button.querySelector("i");
+      const label = button.querySelector("[data-bibtex-copy-label]");
+      let resetTimer = 0;
+
+      const setState = (state) => {
+        button.classList.toggle("is-copied", state === "copied");
+        button.classList.toggle("is-failed", state === "failed");
+        icon.className = state === "copied" ? "fas fa-check" : state === "failed" ? "fas fa-times" : "far fa-copy";
+        label.textContent = state === "copied" ? "Copied!" : state === "failed" ? "Copy failed" : "Copy";
+      };
+
+      const copyWithSelection = () => {
+        const textarea = document.createElement("textarea");
+        textarea.value = source;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.append(textarea);
+        textarea.select();
+        const copied = document.execCommand("copy");
+        textarea.remove();
+        if (!copied) {
+          throw new Error("copy command failed");
+        }
+      };
+
+      button.addEventListener("click", async () => {
+        window.clearTimeout(resetTimer);
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(source);
+          } else {
+            copyWithSelection();
+          }
+          setState("copied");
+        } catch (error) {
+          setState("failed");
+        }
+        resetTimer = window.setTimeout(() => setState("idle"), 2000);
       });
     })();
   </script>
