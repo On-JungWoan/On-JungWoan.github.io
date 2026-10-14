@@ -1,4 +1,5 @@
 # main links
+# new_tab: true 를 넣으면 그 링크는 새 창(탭)에서 열린다.
 main:
   - title: "About me"
     url: /
@@ -6,8 +7,9 @@ main:
   # - title: "News"
   #   url: /#news
 
-  - title: "CV"    
+  - title: "CV"
     url: /assets/cv.pdf
+    new_tab: true   # 새 창(탭)에서 연다
 
   - title: "Blog"    
     url: /blog

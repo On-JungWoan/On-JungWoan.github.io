@@ -46,14 +46,14 @@
                                   </ul>
                                 </li>
                               {% else %}
-                                <li><a class="nav-dropdown__item" href="{{ sublink.url | relative_url }}">{{ sublink.title }}</a></li>
+                                <li><a class="nav-dropdown__item" href="{{ sublink.url | relative_url }}"{% if sublink.new_tab %} target="_blank" rel="noopener"{% endif %}>{{ sublink.title }}</a></li>
                               {% endif %}
                             {% endfor %}
                         </ul>
                     </li>
                {% else %}
                    <li class="masthead__menu-item">
-                       <a href="{{ site.baseurl }}{{ link.url }}"{% if include.blog and link.url == '/blog' %} aria-current="location"{% endif %}>{{ link.title }}</a>
+                       <a href="{{ site.baseurl }}{{ link.url }}"{% if link.new_tab %} target="_blank" rel="noopener"{% endif %}{% if include.blog and link.url == '/blog' %} aria-current="location"{% endif %}>{{ link.title }}</a>
                    </li>
                {% endif %}
            {% endfor %}
