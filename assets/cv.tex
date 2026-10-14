@@ -60,6 +60,8 @@
 \newcommand{\me}{\strongcustom{Jeongwan On}}
 \newcommand{\daterange}[2]{#1 --\par #2}
 
+\newcommand{\ProjectNeuripsInstantHand}{https://coolho1129.github.io/InstantHand-page/}
+\newcommand{\CodeNeuripsInstantHand}{https://github.com/coolho1129/InstantHand}
 \newcommand{\PaperEccvMultiThumbs}{https://arxiv.org/abs/2607.01626}
 \newcommand{\ProjectEccvMultiThumbs}{https://on-jungwoan.github.io/projects/multi-thumbs/}
 \newcommand{\PaperCvprBigs}{https://arxiv.org/abs/2504.09097}
@@ -111,7 +113,7 @@
   \cvrow{\pubcolwidth}
     {\textbf{#1}\par{\small\textcolor{muted}{#2}}}
     {\cvstrong{#3}\par
-    {\small #4}\par
+    {\hyphenpenalty=10000\exhyphenpenalty=10000 {\small #4}\par}% no hyphenation inside author names
     {\small\textcolor{muted}{#5}}}\vspace{\entrymargin}\vspace{1pt}
 }
 
@@ -183,6 +185,12 @@
   {Development Team Intern}{Model optimization with TensorRT and CUDA Stream; object detection}
 
 \cvsection{International Publications}
+\pubitem{NeurIPS}{2026}
+  {InstantHand: Feed-Forward 3D Gaussian Splatting for Animatable Hand Avatar Reconstruction from a Single Image}
+  {\cvmuted{Chanho Kim, Muhammad Salman Ali, Kyeonghwan Gwak, Muhammad Shaheryar, Incheol Park,} \me, \cvmuted{Seungryul Baek.}}
+  {Conference on Neural Information Processing Systems (\strongcustom{NeurIPS}), Sydney, Australia, 2026.
+   \link{\ProjectNeuripsInstantHand}{[project]} \link{\CodeNeuripsInstantHand}{[code]}}
+
 \pubitem{ECCV}{2026}
   {Multi-THuMBS: Multi-person Tracking of 3D Human Meshes Beyond Video Shots}
   {\me, \cvmuted{Muhammad Salman Ali, Muneeb A. Khan, Sunwoo Park, Inwoong Moon, Hyung Jin Chang, Jaekwang Kim, Seong Jong Ha, Seungryul Baek.}}
@@ -261,7 +269,7 @@
 
 \vfill
 \begin{flushright}
-  {\textbf{\textcolor{muted}{Last updated: Aug. 29, 2026}}}
+  {\textbf{\textcolor{muted}{Last updated: Oct. 14, 2026}}}
 \end{flushright}
 
 \end{document}

@@ -38,6 +38,82 @@ header:
 
 <body id="top" data-spy="scroll" data-offset="70" data-target="#navbar-main" style="margin-top: 0px;">
   <span class="js-widget-page d-none"></span>
+
+  <!-- 스크롤 등장 효과. 아래 스크립트가 <html>에 js-reveal을 붙였을 때만 요소를 숨겼다가 화면에 들어오면 보여 준다.
+       스크립트가 없거나, 움직임 줄이기 설정이 켜져 있거나, 3초 안에 준비되지 않으면 모두 그대로 보인다.
+       대상 목록을 바꾸면 페이지 끝의 REVEAL_TARGETS도 같이 바꾼다. -->
+  <style>
+    .js-reveal :is(
+    .home-section .section-header,
+    .profile-card,
+    .profile-main,
+    .news-list > li,
+    .experience-list > li,
+    ul.ul-papers > li.paper-item,
+    .award-board,
+    .press-row,
+    .service-board,
+    .gallery-card,
+    .posts > .grid__item
+    ):not(.reveal-done) {
+      opacity: 0;
+      translate: 0 18px;
+      transition:
+        opacity 0.6s ease var(--reveal-delay, 0ms),
+        translate 0.6s cubic-bezier(0.2, 0.65, 0.25, 1) var(--reveal-delay, 0ms);
+    }
+
+    .js-reveal :is(
+    .home-section .section-header,
+    .profile-card,
+    .profile-main,
+    .news-list > li,
+    .experience-list > li,
+    ul.ul-papers > li.paper-item,
+    .award-board,
+    .press-row,
+    .service-board,
+    .gallery-card,
+    .posts > .grid__item
+    ).is-revealed:not(.reveal-done) {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    @media print {
+      .js-reveal :is(
+      .home-section .section-header,
+    .profile-card,
+    .profile-main,
+    .news-list > li,
+    .experience-list > li,
+    ul.ul-papers > li.paper-item,
+    .award-board,
+    .press-row,
+    .service-board,
+    .gallery-card,
+    .posts > .grid__item
+      ) {
+        opacity: 1 !important;
+        translate: none !important;
+      }
+    }
+  </style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!("IntersectionObserver" in window) || reduceMotion) {
+        return;
+      }
+      root.classList.add("js-reveal");
+      window.setTimeout(function () {
+        if (!window.__revealReady) {
+          root.classList.remove("js-reveal");
+        }
+      }, 3000);
+    })();
+  </script>
   
     <section id="about" class="home-section wg-about profile-section">
       <div class="container">
@@ -441,11 +517,6 @@ header:
       margin: auto;
     }
     
-    .paper-item.featured-paper {
-      border-color: #c7dcec;
-      background: #fbfdff;
-    }
-    
     ul.ul-papers .paper-media {
       display: flex;
       align-items: center;
@@ -517,9 +588,31 @@ header:
       font-weight: 800;
     }
 
-    ul.ul-papers li .description p.venue,
+    /* Venue row sits above the title: badge(s), then the host city in plain text. */
+    ul.ul-papers li .description p.venue {
+      margin-bottom: 8px !important;
+    }
+
     ul.ul-papers li .description p.resources {
       margin-top: 10px !important;
+    }
+
+    .ul-papers .venue {
+      gap: 8px 10px;
+    }
+
+    .ul-papers .venue-place {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #697789;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .ul-papers .venue-place i {
+      color: #9aa6b4;
+      font-size: 0.78rem;
     }
     
     .ul-papers hr {
@@ -1407,12 +1500,106 @@ header:
       }
     }
 
+
+    /* Hover feedback. Lifts and zooms only on devices with a real pointer; colors change everywhere. */
+    .profile-links a,
+    .resources a,
+    .press-outlets a,
+    .award-actions a {
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    ul.ul-papers li.paper-item,
+    .posts .archive__item,
+    .gallery-cover {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    ul.ul-papers .paper-media img,
+    .posts .archive__item-teaser img,
+    .gallery-cover img {
+      transition: transform 0.45s ease, opacity 0.2s ease;
+    }
+
+    .posts .archive__item-teaser {
+      overflow: hidden;
+      border-radius: 6px;
+    }
+
+    .experience-list li,
+    .press-row {
+      transition: background-color 0.2s ease;
+    }
+
+    .news-list li::before {
+      transition: transform 0.2s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      ul.ul-papers li.paper-item:hover,
+      .posts .archive__item:hover {
+        transform: translateY(-3px);
+        border-color: #c9d8e6;
+        box-shadow: 0 14px 32px rgba(30, 45, 62, 0.11);
+      }
+
+      ul.ul-papers li.paper-item:hover .paper-media img {
+        transform: scale(1.03);
+      }
+
+      .posts .archive__item:hover .archive__item-teaser img {
+        transform: scale(1.05);
+      }
+
+      .gallery-cover:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 32px rgba(30, 45, 62, 0.15);
+      }
+
+      .gallery-cover:hover img {
+        transform: scale(1.05);
+      }
+
+      .profile-links a:hover,
+      .resources a:hover,
+      .press-outlets a:hover,
+      .award-actions a:hover {
+        transform: translateY(-1px);
+      }
+
+      .experience-list li:hover,
+      .press-row:hover {
+        background-color: #f9fbfd;
+      }
+
+      .news-list li:hover::before {
+        transform: scale(1.3);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      ul.ul-papers li.paper-item,
+      .posts .archive__item,
+      .gallery-cover,
+      ul.ul-papers .paper-media img,
+      .posts .archive__item-teaser img,
+      .gallery-cover img,
+      .profile-links a,
+      .resources a,
+      .press-outlets a,
+      .award-actions a,
+      .news-list li::before {
+        transition: none;
+        transform: none !important;
+      }
+    }
 </style>
 
 <section id="news" class="home-section wg-blank">
   <div class="container">
     <div class="section-header">
       <h1>News</h1>
+      <p>Recent papers, awards, and research visits.</p>
     </div>
 
     <ul class="news-list">
@@ -1457,6 +1644,7 @@ header:
   <div class="container">
     <div class="section-header">
       <h1>Work Experience</h1>
+      <p>Research positions and internships.</p>
     </div>
 
     <ul class="experience-list">
@@ -1522,21 +1710,40 @@ header:
   <div class="container">
     <div class="section-header">
       <h1>Publications</h1>
+      <p>Conference papers and workshop challenge reports.</p>
     </div>
 
         <ul class="ul-papers">
           <!-- * Full publication list (including domestic publications) is available in my <a href="resources/cv.pdf">CV</a>. -->
 
-          <li class="paper-item featured-paper">
+          <li class="paper-item">
+            <div class="paper-content">
+              <div class="paper-media">
+                <img src="{{ '/assets/paper/InstantHand.webp' | relative_url }}" class="img-responsive" alt="InstantHand reconstructing an animatable hand avatar from a single image in one forward pass" loading="lazy">
+              </div>
+              <div class="description">
+                <p class="venue"><span class="meta-badge meta-badge-conference">NeurIPS 2026</span><span class="venue-place"><i class="fas fa-map-marker-alt" aria-hidden="true"></i>Sydney, Australia</span></p>
+                <p class="title">InstantHand: Feed-Forward 3D Gaussian Splatting for Animatable Hand Avatar Reconstruction from a Single Image</p>
+                <hr>
+                <p class="authors">Chanho Kim, Muhammad Salman Ali, Kyeonghwan Gwak, Muhammad Shaheryar, Incheol Park, <b>Jeongwan On</b>, Seungryul Baek.<br/></p>
+                <p class="resources">
+                  <a href="https://coolho1129.github.io/InstantHand-page/" target="_blank" rel="noopener"><i class="fas fa-globe"></i> Project</a>
+                  <a href="https://github.com/coolho1129/InstantHand" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
+                </p>
+              </div>
+            </div>
+          </li>
+
+          <li class="paper-item">
             <div class="paper-content">
               <div class="paper-media">
                 <img src="{{ '/assets/paper/Multi_THuMBS.png' | relative_url }}" class="img-responsive" alt="Multi-THuMBS method and tracking results" loading="lazy">
               </div>            
               <div class="description">
+                <p class="venue"><span class="meta-badge meta-badge-conference">ECCV 2026</span><span class="venue-place"><i class="fas fa-map-marker-alt" aria-hidden="true"></i>Malmö, Sweden</span></p>
                 <p class="title">Multi-THuMBS: Multi-person Tracking of 3D Human Meshes Beyond Video Shots</p>
                 <hr>
                 <p class="authors"><b>Jeongwan On</b>, Muhammad Salman Ali, Muneeb A. Khan, Sunwoo Park, Inwoong Moon, Hyung Jin Chang, Jaekwang Kim, Seong Jong Ha, Seungryul Baek.<br/></p>
-                <p class="venue"><span class="meta-badge meta-badge-conference">ECCV 2026</span></p>
                 <p class="resources">
                   <a href="https://arxiv.org/abs/2607.01626" target="_blank" rel="noopener"><i class="far fa-file-alt"></i> Paper</a>
                   <a href="/projects/multi-thumbs/" target="_blank" rel="noopener"><i class="fas fa-globe"></i> Project</a>
@@ -1551,10 +1758,10 @@ header:
                 <img src="{{ '/assets/paper/BIGS.png' | relative_url }}" class="img-responsive" alt="BIGS bimanual interaction reconstruction results" loading="lazy">
               </div>
               <div class="description">
+                <p class="venue"><span class="meta-badge meta-badge-conference">CVPR 2025</span><span class="venue-place"><i class="fas fa-map-marker-alt" aria-hidden="true"></i>Nashville, USA</span></p>
                 <p class="title">BIGS: Bimanual Category-agnostic Interaction Reconstruction from Monocular Videos via 3D Gaussian Splatting</p>
                 <hr>
                 <p class="authors"><b>Jeongwan On</b>, Kyeonghwan Gwak, Gunyoung Kang, Junuk Cha, Soohyun Hwang, Hyein Hwang, Seungryul Baek.<br/></p>
-                <p class="venue"><span class="meta-badge meta-badge-conference">CVPR 2025</span></p>
                 <p class="resources">
                   <a href="https://arxiv.org/abs/2504.09097" target="_blank" rel="noopener"><i class="far fa-file-alt"></i> Paper</a>
                   <a href="https://github.com/On-JungWoan/BIGS" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
@@ -1570,10 +1777,10 @@ header:
                 <img src="{{ '/assets/paper/1st.png' | relative_url }}" class="img-responsive" alt="HANDS Workshop ARCTIC Track solution overview" loading="lazy">
               </div>
               <div class="description">
+                <p class="venue"><span class="meta-badge meta-badge-conference">ECCVW 2024</span><span class="meta-badge meta-badge-presentation">Oral presentation</span><span class="venue-place"><i class="fas fa-map-marker-alt" aria-hidden="true"></i>Milan, Italy</span></p>
                 <p class="title">1st Place Solution to the 8th HANDS Workshop Challenge - ARCTIC Track: 3DGS-based Bimanual Category-agnostic Interaction Reconstruction</p>
                 <hr>
                 <p class="authors"><b>Jeongwan On</b>, Kyeonghwan Gwak, Gunyoung Kang, Hyein Hwang, Soohyun Hwang, Junuk Cha, Jaewook Han, Seungryul Baek.<br/></p>
-                <p class="venue"><span class="meta-badge meta-badge-conference">ECCVW 2024</span><span class="meta-badge meta-badge-presentation">Oral presentation</span></p>
                 <p class="resources">
                   <a href="https://arxiv.org/abs/2409.19215" target="_blank" rel="noopener"><i class="far fa-file-alt"></i> Paper</a>
                 </p>
@@ -1587,10 +1794,10 @@ header:
                 <img src="{{ '/assets/paper/benchmark.png' | relative_url }}" class="img-responsive" alt="Egocentric hand interaction pose estimation benchmark results" loading="lazy">
               </div>
               <div class="description">
+                <p class="venue"><span class="meta-badge meta-badge-conference">ECCV 2024</span><span class="venue-place"><i class="fas fa-map-marker-alt" aria-hidden="true"></i>Milan, Italy</span></p>
                 <p class="title">Benchmarks and Challenges in Pose Estimation for Egocentric Hand Interactions with Objects</p>
                 <hr>
                 <p class="authors">Zicong Fan, Takehiko Ohkawa, Linlin Yang, Nie Lin, Zhishan Zhou, Shihao Zhou, Jiajun Liang, Zhong Gao, Xuanyang Zhang, Xue Zhang, Fei Li, Liu Zheng, Feng Lu, Karim Abou Zeid, Bastian Leibe, <b>Jeongwan On</b>, Seungryul Baek, Aditya Prakash, Saurabh Gupta, Kun He, Yoichi Sato, Otmar Hilliges, Hyung Jin Chang, Angela Yao.<br/></p>
-                <p class="venue"><span class="meta-badge meta-badge-conference">ECCV 2024</span></p>
                 <p class="resources">
                   <a href="https://arxiv.org/abs/2403.16428" target="_blank" rel="noopener"><i class="far fa-file-alt"></i> Paper</a>
                 </p>
@@ -1604,10 +1811,10 @@ header:
                 <img src="{{ '/assets/paper/class.png' | relative_url }}" class="img-responsive" alt="Class-wise buffer management experiment results" loading="lazy">
               </div>
               <div class="description">
+                <p class="venue"><span class="meta-badge meta-badge-conference">ICASSP 2024</span><span class="venue-place"><i class="fas fa-map-marker-alt" aria-hidden="true"></i>Seoul, Korea</span></p>
                 <p class="title">Class-Wise Buffer Management for Incremental Object Detection: An Effective Buffer Training Strategy</p>
                 <hr>
                 <p class="authors">Junsu Kim, Sumin Hong, Chanwoo Kim, Jihyeon Kim, Yihalem Yimolal Tiruneh, <b>Jeongwan On</b>, Jihyun Song, Sunhwa Choi, Seungryul Baek.<br/></p>
-                <p class="venue"><span class="meta-badge meta-badge-conference">ICASSP 2024</span></p>
                 <p class="resources">
                   <a href="https://arxiv.org/abs/2312.09139" target="_blank" rel="noopener"><i class="far fa-file-alt"></i> Paper</a>
                 </p>
@@ -1623,6 +1830,7 @@ header:
   <div class="container">
     <div class="section-header">
       <h1>Awards and Honors</h1>
+      <p>Workshop challenge results and other honors.</p>
     </div>
 
     <div class="award-board">
@@ -1683,7 +1891,7 @@ header:
           {% if story.topic %}<span class="meta-badge meta-badge-conference">{{ story.topic }}</span>{% endif %}
         </div>
         <div class="press-body">
-          <h3 class="press-title"><a href="{{ story.links[0].url | escape }}" target="_blank" rel="noopener">{{ story.title | escape }}</a></h3>
+          <h3 class="press-title"><a href="{{ story.url | default: story.links[0].url | escape }}" target="_blank" rel="noopener">{{ story.title | escape }}</a></h3>
           {% if story.summary %}<p class="press-summary">{{ story.summary | escape }}</p>{% endif %}
           <p class="press-outlets">
             {% for link in story.links %}
@@ -1701,6 +1909,7 @@ header:
   <div class="container">
     <div class="section-header">
       <h1>Academic Service</h1>
+      <p>Peer review for conferences.</p>
     </div>
 
     <div class="service-board">
@@ -1768,6 +1977,46 @@ header:
     </div>
   </div>
 </section>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    if (!root.classList.contains("js-reveal")) {
+      return;
+    }
+    var REVEAL_TARGETS = ".home-section .section-header, .profile-card, .profile-main, .news-list > li, .experience-list > li, ul.ul-papers > li.paper-item, .award-board, .press-row, .service-board, .gallery-card, .posts > .grid__item";
+    var STEP = 80;
+    var MAX_DELAY = 400;
+
+    var finish = function (element) {
+      element.classList.add("reveal-done");
+      element.classList.remove("is-revealed");
+      element.style.removeProperty("--reveal-delay");
+    };
+
+    var observer = new IntersectionObserver(function (entries) {
+      var shown = 0;
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) {
+          return;
+        }
+        var element = entry.target;
+        observer.unobserve(element);
+        var delay = Math.min(shown * STEP, MAX_DELAY);
+        shown += 1;
+        element.style.setProperty("--reveal-delay", delay + "ms");
+        element.classList.add("is-revealed");
+        // Hand control back to the normal hover transitions once the entrance is over.
+        window.setTimeout(function () { finish(element); }, delay + 700);
+      });
+    }, { rootMargin: "0px 0px -60px 0px", threshold: 0 });
+
+    document.querySelectorAll(REVEAL_TARGETS).forEach(function (element) {
+      observer.observe(element);
+    });
+    window.__revealReady = true;
+  })();
+</script>
 
 
 <!-- <section id="patents" class="home-section wg-blank   " style="padding: 20px 0 20px 0;" >
