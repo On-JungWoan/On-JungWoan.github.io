@@ -6,23 +6,38 @@
 #   url     : 제목 링크. 보통 UNIST 영문 보도자료 주소 (없으면 links의 첫 링크를 쓴다)
 #   summary : 한 줄 설명 (영문)
 #   links   : 기사 링크. 언론사 기사를 먼저 쓰고 UNIST News는 맨 뒤에 EN → KR 순서로 둔다.
+#             언론사 기사 중에서는 내 사진이 실린 기사를 먼저 쓴다.
 #             lang은 영문 기사 등 표시가 필요할 때만 쓴다
-#
-# ECCV 2026(Multi-THuMBS) 보도가 나오면 아래 주석을 풀어 맨 위에 두고 URL·제목을 채운다.
-# - date: 2026-10-
-#   topic: ECCV 2026
-#   title: "(UNIST 영문 보도자료 제목)"
-#   url: https://www.unist.ac.kr/unist/center/...   (UNIST 영문 보도자료)
-#   summary: "Coverage of Multi-THuMBS, my first-author ECCV 2026 paper on tracking multiple people's 3D meshes across video shots."
-#   links:
-#     - outlet: (언론사)
-#       url: https://...
-#     - outlet: UNIST News
-#       lang: EN
-#       url: https://www.unist.ac.kr/unist/center/...
-#     - outlet: UNIST News
-#       lang: KR
-#       url: https://www.unist.ac.kr/unist/center/...
+
+# UNIST 보도자료(영문·국문)가 올라오면 UNIST News EN → KR을 links 맨 뒤에 넣고,
+# title·url을 UNIST 영문 보도자료로 바꾼다. 지금 title·url은 서울경제 영문판 기사다.
+- date: 2026-10-15
+  topic: ECCV 2026
+  title: "UNIST AI Tracks Multiple People in 3D Across Scene Cuts"
+  url: https://en.sedaily.com/technology/2026/10/15/unist-ai-tracks-multiple-people-in-3d-across-scene-cuts
+  summary: "Coverage of Multi-THuMBS, my first-author ECCV 2026 paper on tracking multiple people's 3D meshes across video shots."
+  links:
+    # 내 사진이 실린 기사
+    - outlet: News1
+      url: https://www.news1.kr/local/ulsan/6321036
+    - outlet: Herald Business
+      url: https://biz.heraldcorp.com/article/10903564
+    - outlet: Asia Economy
+      url: https://view.asiae.co.kr/article/2026101513531264510
+    - outlet: Bridge Economy
+      url: https://www.viva100.com/article/20261015501196
+    - outlet: AITimes.kr
+      url: https://www.aitimes.kr/news/articleView.html?idxno=42308
+    - outlet: Kyeongsang Ilbo
+      url: https://www.ksilbo.co.kr/news/articleView.html?idxno=1069716
+    # 사진 없는 기사
+    - outlet: Seoul Economic Daily
+      url: https://www.sedaily.com/article/20101920
+    - outlet: Seoul Economic Daily
+      lang: EN
+      url: https://en.sedaily.com/technology/2026/10/15/unist-ai-tracks-multiple-people-in-3d-across-scene-cuts
+    - outlet: Seoul Shinmun
+      url: https://www.seoul.co.kr/news/society/science-news/2026/10/15/20261015500166
 
 - date: 2025-06-09
   topic: CVPR 2025
