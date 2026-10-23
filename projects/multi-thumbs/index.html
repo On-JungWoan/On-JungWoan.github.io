@@ -1689,6 +1689,37 @@
       const frameLoadDelay = isMobile ? 450 : 50;
       const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
+      // The 3D viewer's UI library (Floating UI, inside the iframe) adds scroll and
+      // resize listeners to this page's window, visualViewport and scroll containers,
+      // and never removes them when the iframe is unloaded. Each leftover listener keeps
+      // the whole previous viewer (WebGL renderer, meshes, textures) in memory, so on
+      // phones a few sample switches exceed the tab memory limit and the browser reloads
+      // the page. Remember listeners that come from another realm (the viewer iframe)
+      // and remove them, and drop the WebGL context, before the next sample loads.
+      const viewerListeners = [];
+      const nativeAddEventListener = EventTarget.prototype.addEventListener;
+      EventTarget.prototype.addEventListener = function (type, listener, options) {
+        if (typeof listener === "function" && !(listener instanceof Function)) {
+          viewerListeners.push([this, type, listener, options]);
+        }
+        return nativeAddEventListener.call(this, type, listener, options);
+      };
+
+      const releaseViewer = (target) => {
+        while (viewerListeners.length) {
+          const [eventTarget, type, listener, options] = viewerListeners.pop();
+          try {
+            eventTarget.removeEventListener(type, listener, options);
+          } catch (_) {}
+        }
+        try {
+          target.contentDocument?.querySelectorAll("canvas[data-engine]").forEach((canvas) => {
+            const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
+            gl?.getExtension("WEBGL_lose_context")?.loseContext();
+          });
+        } catch (_) {}
+      };
+
       const createDemoFrame = () => {
         const nextFrame = document.createElement("iframe");
         nextFrame.className = "demo-frame";
@@ -1747,6 +1778,7 @@
         if (!src || frame.getAttribute("src") === src) return;
 
         clearTimeout(frameLoadTimer);
+        releaseViewer(frame);
         if (isMobile) {
           const oldFrame = frame;
           const nextFrame = createDemoFrame();
