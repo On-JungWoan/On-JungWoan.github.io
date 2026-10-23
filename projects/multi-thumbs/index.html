@@ -8,21 +8,34 @@
   <meta property="og:title" content="Multi-THuMBS">
   <meta property="og:description" content="Multi-person Tracking of 3D Human Meshes Beyond Video Shots.">
   <meta property="og:image" content="/assets/paper/Multi_THuMBS.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
   <style>
+    /* Three text levels: strong (titles, key phrases, venue), normal (authors, body),
+       quiet (affiliations, captions, acknowledgements). Sections alternate white and grey bands. */
     :root {
       --bg: #ffffff;
-      --paper: #f7f8fb;
-      --text: #151922;
-      --muted: #5d6675;
-      --rule: #dfe5ee;
-      --accent: #266399;
-      --accent-dark: #173c5e;
-      --button: #f2f5f9;
-      --button-hover: #e8f0f8;
-      --shadow: 0 18px 44px rgba(25, 34, 52, 0.1);
-      --radius: 8px;
+      --band: #f5f7fa;
+      --band-rule: #e6eaf0;
+      --ink: #0f172a;
+      --text: #374151;
+      --quiet: #6b7280;
+      --rule: #e5e7eb;
+      --accent: #1f5f99;
+      --accent-soft: #eef4fb;
+      --acronym: #b76f12;
+      --button: #1f2937;
+      --button-hover: #111827;
+      --container: 960px;
+      --column: 768px;
+      --gutter: 24px;
+      --font-display: "Google Sans", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-body: "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      color-scheme: light;
     }
 
     * {
@@ -30,16 +43,28 @@
     }
 
     html {
-      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
     }
 
     body {
       margin: 0;
       color: var(--text);
       background: var(--bg);
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      line-height: 1.55;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
     }
 
     a {
@@ -49,42 +74,58 @@
 
     a:hover {
       text-decoration: underline;
+      text-underline-offset: 0.16em;
     }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Navigation */
 
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      border-bottom: 1px solid rgba(223, 229, 238, 0.9);
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-    }
-
-    .topbar-inner {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      width: min(1080px, calc(100% - 32px));
-      min-height: 56px;
-      margin: 0 auto;
-      gap: 18px;
+      justify-content: center;
+      gap: 4px;
+      min-height: 52px;
+      padding: 0 var(--gutter);
+      border-bottom: 1px solid #eef1f4;
+      font-family: var(--font-display);
     }
 
-    .home-link {
+    .nav-link,
+    .research-menu summary {
       display: inline-flex;
       align-items: center;
-      min-height: 34px;
+      gap: 8px;
+      min-height: 36px;
       padding: 6px 12px;
-      border: 1px solid var(--rule);
-      border-radius: 7px;
-      background: var(--button);
-      color: var(--accent-dark);
-      font-size: 0.94rem;
-      font-weight: 800;
+      border-radius: 6px;
+      color: #4b5563;
+      font-size: 0.92rem;
+      line-height: 1;
+      cursor: pointer;
     }
 
-    .home-link:hover {
-      background: var(--button-hover);
+    .nav-link {
+      font-size: 1rem;
+    }
+
+    .research-menu summary {
+      list-style: none;
+    }
+
+    .research-menu summary i {
+      font-size: 0.7rem;
+    }
+
+    .nav-link:hover,
+    .research-menu summary:hover,
+    .research-menu[open] summary {
+      background: var(--band);
+      color: var(--ink);
       text-decoration: none;
     }
 
@@ -92,158 +133,176 @@
       position: relative;
     }
 
-    .research-menu summary {
-      display: inline-flex;
-      align-items: center;
-      min-height: 34px;
-      padding: 6px 12px;
-      border: 1px solid var(--rule);
-      border-radius: 7px;
-      background: var(--button);
-      color: var(--accent-dark);
-      font-size: 0.94rem;
-      font-weight: 800;
-      cursor: pointer;
-      list-style: none;
-    }
-
     .research-menu summary::-webkit-details-marker {
       display: none;
     }
 
-    .research-menu summary::after {
-      content: "v";
-      margin-left: 8px;
-      color: var(--muted);
-      font-size: 0.72rem;
+    .research-menu summary .fa-chevron-down {
+      transition: transform 0.15s ease;
     }
 
-    .research-menu[open] summary,
-    .research-menu summary:hover {
-      background: var(--button-hover);
+    .research-menu[open] summary .fa-chevron-down {
+      transform: rotate(180deg);
     }
 
     .research-list {
       position: absolute;
-      right: 0;
-      top: calc(100% + 8px);
-      width: 280px;
-      padding: 8px;
+      left: 50%;
+      top: calc(100% + 6px);
+      z-index: 20;
+      width: min(260px, calc(100vw - 2 * var(--gutter)));
+      padding: 6px;
       border: 1px solid var(--rule);
-      border-radius: var(--radius);
+      border-radius: 8px;
       background: #ffffff;
-      box-shadow: var(--shadow);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+      transform: translateX(-50%);
     }
 
     .research-list a {
-      display: block;
-      padding: 10px 11px;
-      border-radius: 6px;
-      color: var(--text);
-      font-weight: 750;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: 5px;
+      color: var(--ink);
+      font-size: 0.92rem;
     }
 
-    .research-list a:hover {
-      background: var(--button-hover);
+    .research-list a small {
+      color: var(--quiet);
+      font-size: 0.8rem;
+    }
+
+    .research-list a:hover,
+    .research-list a[aria-current="page"] {
+      background: var(--band);
       text-decoration: none;
     }
 
-    .research-list span {
-      display: block;
-      color: var(--muted);
-      font-size: 0.84rem;
-      font-weight: 500;
-    }
-
-    main {
-      width: min(1060px, calc(100% - 32px));
-      margin: 0 auto;
-    }
+    /* Title block: title > authors > affiliations, then venue and links. */
 
     .hero {
-      padding: 54px 0 54px;
+      padding: 56px 0 0;
       text-align: center;
     }
 
+    .hero > *,
+    main > .tldr {
+      width: min(var(--container), calc(100% - 2 * var(--gutter)));
+      margin-left: auto;
+      margin-right: auto;
+    }
+
     .paper-title {
-      max-width: 1040px;
-      margin: 0 auto 20px;
-      color: #101827;
-      font-size: clamp(1rem, 5vw, 2.7rem);
-      line-height: 1.04;
-      letter-spacing: 0;
-      font-weight: 850;
+      margin-top: 0;
+      margin-bottom: 22px;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 2.75rem;
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
     }
 
     .title-emoji {
       display: inline-block;
-      margin-right: 0.16em;
-      font-size: 0.88em;
+      margin-right: 0.12em;
+      font-size: 0.86em;
       vertical-align: 0.03em;
     }
 
-    .title-acronym {
-      color: #b76f12;
-      font-weight: 900;
-      text-decoration-line: underline;
-      text-decoration-color: rgba(236, 158, 48, 0.7);
-      text-decoration-thickness: 0.13em;
-      text-decoration-skip-ink: none;
-      text-underline-offset: 0.08em;
-    }
-
+    .title-acronym,
     .abbr-mark {
-      color: #b76f12;
-      font-weight: 900;
-      text-decoration-line: underline;
-      text-decoration-color: rgba(236, 158, 48, 0.7);
-      text-decoration-thickness: 0.13em;
-      text-decoration-skip-ink: none;
-      text-underline-offset: 0.08em;
-    }
-
-    .abstract-text strong {
-      color: inherit;
-      font-weight: 900;
+      color: var(--acronym);
     }
 
     .author-list {
-      max-width: 960px;
-      margin: 0 auto 10px;
-      color: #2a3443;
-      font-size: clamp(1rem, 1.5vw, 1.3rem);
-      line-height: 1.85;
+      max-width: 880px;
+      margin-top: 0;
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      line-height: 1.6;
+      text-wrap: balance;
     }
 
-    .author-list a {
-      color: var(--accent);
-      border-bottom: 1px solid rgba(38, 99, 153, 0.28);
+    .author {
+      white-space: nowrap;
     }
 
-    .author-list a:hover {
-      border-bottom-color: var(--accent);
-      text-decoration: none;
-    }
-
-    sup {
-      color: var(--muted);
-      font-size: 0.68em;
-      font-weight: 700;
+    .author-list sup {
+      color: var(--quiet);
     }
 
     .affiliations {
-      max-width: 860px;
-      margin: 0 auto 12px;
-      color: var(--muted);
-      font-size: clamp(0.78rem, 1.5vw, 0.98rem);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0 18px;
+      margin-top: 0;
+      margin-bottom: 22px;
+      color: var(--quiet);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
       line-height: 1.6;
     }
 
+    .affiliation {
+      white-space: nowrap;
+    }
+
+    sup {
+      margin-left: 1px;
+      font-size: 0.66em;
+      line-height: 0;
+    }
+
+    .affiliation sup {
+      margin: 0 1px 0 0;
+    }
+
+    /* Institution logos. Heights are tuned by eye so the wordmark, shield and CJ mark look equally heavy. */
+    .logo-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px 40px;
+      margin-top: 0;
+      margin-bottom: 26px;
+    }
+
+    .logo-strip img {
+      display: block;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .logo-unist {
+      height: 17px;
+    }
+
+    .logo-uob {
+      height: 38px;
+    }
+
+    .logo-cj {
+      height: 34px;
+    }
+
     .venue {
-      margin: 12px 0 22px;
-      color: var(--accent-dark);
-      font-size: clamp(1.08rem, 1.6vw, 1.28rem);
-      font-weight: 850;
+      margin-top: 0;
+      margin-bottom: 16px;
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
     }
 
     .resource-row {
@@ -251,262 +310,213 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      margin: 0 auto;
     }
 
     .resource {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-width: 112px;
-      min-height: 40px;
-      padding: 8px 16px;
-      border: 1px solid #cfd9e5;
-      border-radius: 7px;
+      gap: 0.5em;
+      min-height: 42px;
+      padding: 8px 22px;
+      border-radius: 999px;
       background: var(--button);
-      color: #1f2933;
+      color: #ffffff;
       font-size: 0.95rem;
-      font-weight: 850;
+      font-weight: 600;
+      line-height: 1.5;
+      transition: background-color 0.15s ease;
+    }
+
+    .resource:hover {
+      background: var(--button-hover);
+      color: #ffffff;
+      text-decoration: none;
     }
 
     .resource-icon {
       flex: none;
-      color: currentColor;
-      font-size: 1.08rem;
+      font-size: 1rem;
       line-height: 1;
-    }
-
-    .resource-icon.ai {
-      font-size: 1.16rem;
     }
 
     .resource.disabled {
-      color: #7a8492;
+      background: var(--band);
+      color: var(--quiet);
       cursor: default;
     }
 
-    .resource:not(.disabled):hover {
-      background: var(--button-hover);
-      text-decoration: none;
-    }
+    /* TL;DR: the one sentence to remember, so it gets its own tinted panel. */
 
-    .tldr {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      width: min(930px, calc(100% - 32px));
-      margin: -14px auto 42px;
-      padding: 18px 22px;
-      border: 1px solid #d6e2ee;
+    main > .tldr {
+      max-width: var(--column);
+      margin-top: 40px;
+      margin-bottom: 64px;
+      padding: 18px 24px;
       border-left: 4px solid var(--accent);
-      border-radius: var(--radius);
-      background: linear-gradient(135deg, #ffffff 0%, #f6f9fd 100%);
-      box-shadow: var(--shadow);
-      color: #273344;
-      font-size: clamp(1rem, 1.25vw, 1.08rem);
-      line-height: 1.65;
+      border-radius: 0 8px 8px 0;
+      background: var(--accent-soft);
+      color: #1f2937;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      line-height: 1.6;
       text-align: left;
     }
 
-    .tldr-text,
-    .body-copy,
-    .method-copy p,
-    .teaser figcaption,
-    .method-figure figcaption,
-    .abstract-figure figcaption,
-    .feasibility-card p {
-      overflow-wrap: normal;
-      word-break: normal;
-      hyphens: auto;
-      -webkit-hyphens: auto;
-      hyphenate-character: "-";
-    }
-
-    .tldr-text,
-    .body-copy,
-    .method-copy p {
-      text-align: justify;
-      text-justify: inter-word;
-    }
-
     .tldr-badge {
-      display: inline-flex;
-      flex: none;
-      align-items: center;
-      justify-content: center;
-      min-height: 34px;
-      padding: 6px 14px;
-      border-radius: 6px;
-      background: #1f2933;
-      color: #ffffff;
-      font-size: 0.9rem;
-      font-weight: 900;
-      letter-spacing: 0;
-      line-height: 1;
-      white-space: nowrap;
+      margin-right: 6px;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.02em;
     }
 
     .tldr strong {
-      color: var(--accent-dark);
-      font-weight: 850;
+      color: var(--ink);
+      font-weight: 700;
     }
 
-    .teaser {
-      max-width: 100%;
-      margin: 34px auto 44px;
-      overflow: hidden;
-      border: 1px solid var(--rule);
-      border-radius: var(--radius);
-      background: #ffffff;
-      box-shadow: var(--shadow);
-    }
-
-    .teaser img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .teaser figcaption {
-      padding: 13px 18px 15px;
-      color: var(--muted);
-      font-size: 0.96rem;
-      text-align: center;
-    }
+    /* Sections: white and grey bands alternate, each opened by a title with an accent rule. */
 
     section {
-      width: 100vw;
-      margin: 0 calc(50% - 50vw);
-      padding: 34px 0 54px;
+      padding: 72px 0;
     }
 
-    section:nth-of-type(even) {
-      background: #ffffff;
+    .band {
+      border-top: 1px solid var(--band-rule);
+      border-bottom: 1px solid var(--band-rule);
+      background: var(--band);
     }
 
-    section:nth-of-type(odd) {
-      background: var(--paper);
-    }
-
-    section > .section-title,
-    section > .body-copy,
-    section > .method-grid,
-    section > .demo-shell,
-    section > .placeholder,
-    section > .feasibility,
-    section > pre,
-    section > .bibtex-block,
-    section > .ack {
-      width: min(930px, calc(100% - 32px));
+    section > * {
+      width: min(var(--container), calc(100% - 2 * var(--gutter)));
       margin-left: auto;
       margin-right: auto;
     }
 
+    section > .body-copy,
+    section > .section-lead,
+    section > .bibtex-block {
+      width: min(var(--column), calc(100% - 2 * var(--gutter)));
+    }
+
     .section-title {
-      margin: 0 0 14px;
-      color: #101827;
-      font-size: clamp(1rem, 2vw, 1.7rem);
+      margin-top: 0;
+      margin-bottom: 32px;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 1.9rem;
       line-height: 1.2;
-      font-weight: 850;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 40px;
+      height: 3px;
+      margin: 14px auto 0;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .section-lead {
+      margin-top: -14px;
+      margin-bottom: 28px;
+      color: var(--quiet);
+      font-size: 0.95rem;
       text-align: center;
     }
 
     .body-copy {
-      margin: 0;
-      color: #273344;
-      font-size: clamp(1rem, 1vw, 1rem);
+      margin-top: 0;
+      margin-bottom: 0;
+      color: var(--text);
+      font-size: 1.0625rem;
+      line-height: 1.75;
       text-align: justify;
-      text-justify: inter-word;
-      width: min(1024px, calc(100% - 74px));
-      margin-left: auto;
-      margin-right: auto;
+      hyphens: manual;
     }
 
     .body-copy + .body-copy {
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
-    .abstract-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0 0 8px;
-      padding: 4px 10px;
-      border: 1px solid rgba(38, 99, 153, 0.14);
-      border-radius: 999px;
-      background: #eef4fa;
-      color: var(--accent-dark);
-      font-size: 0.74rem;
-      font-weight: 900;
-      line-height: 1.2;
-      white-space: nowrap;
-    }
-
-    .abstract-tag::before {
-      content: "";
-      flex: none;
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--accent);
-      box-shadow: 0 0 0 3px rgba(38, 99, 153, 0.12);
+    .body-copy strong,
+    .abstract-text strong {
+      color: var(--ink);
+      font-weight: 600;
     }
 
     .abstract-text {
       display: block;
       min-width: 0;
+    }
+
+    .ack-copy {
+      color: var(--quiet);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    /* Figures: plain on white sections, on a white card inside grey bands. Captions sit under the image, like table notes. */
+
+    .figure {
+      margin-top: 0;
+      margin-bottom: 0;
+      padding: 0;
+    }
+
+    .band .figure > img {
+      padding: clamp(10px, 2vw, 20px);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    .figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .figure figcaption {
+      margin-top: 10px;
+      color: var(--quiet);
+      font-size: 0.86rem;
+      line-height: 1.6;
       text-align: left;
     }
 
-    #abstract .body-copy {
-      display: block;
-      box-sizing: border-box;
-      padding-top: 18px;
-      border-top: 1px solid #e4ebf3;
-      line-height: 1.72;
+    .figure figcaption strong {
+      color: var(--text);
+      font-weight: 600;
     }
 
-    #abstract .body-copy:first-of-type {
-      padding-top: 0;
-      border-top: 0;
+    section > .abstract-figure {
+      margin-bottom: 36px;
     }
 
-    #abstract .body-copy + .body-copy {
-      margin-top: 18px;
+    section > .method-figure {
+      margin-top: 32px;
     }
 
-    /* #abstract .body-copy,
-    #method .body-copy {
-      width: min(1024px, calc(100% - 74px));
-      margin-left: auto;
-      margin-right: auto;
-      font-size: 1rem;
-      line-height: 1.68;
-    } */
-
-    .step-token {
-      display: inline-block;
-      margin: 0 0.08em;
-      color: var(--accent-dark);
-      font-weight: 850;
-      white-space: nowrap;
-    }
+    /* Pipeline steps in the overview text */
 
     .pipeline-step {
-      --step-color: var(--accent-dark);
+      --step-color: var(--ink);
       display: inline-flex;
       align-items: baseline;
       gap: 0.24em;
       margin: 0 0.08em;
-      color: #273344;
-      font-weight: 850;
+      color: var(--ink);
+      font-weight: 600;
       text-decoration-line: underline;
       text-decoration-color: var(--step-color);
-      text-decoration-color: color-mix(in srgb, var(--step-color) 68%, transparent);
+      text-decoration-color: color-mix(in srgb, var(--step-color) 60%, transparent);
       text-decoration-thickness: 0.12em;
       text-decoration-skip-ink: none;
-      text-underline-offset: 0.16em;
+      text-underline-offset: 0.18em;
       white-space: nowrap;
     }
 
@@ -520,10 +530,9 @@
       background: var(--step-color);
       color: #ffffff;
       font-size: 0.76em;
-      font-weight: 900;
+      font-weight: 700;
       line-height: 1;
       vertical-align: 0.08em;
-      box-shadow: 0 0 0 0.12em rgba(255, 255, 255, 0.96);
     }
 
     .step-a {
@@ -546,32 +555,14 @@
       --step-color: #b59a00;
     }
 
-    .placeholder {
-      display: grid;
-      place-items: center;
-      min-height: 230px;
-      padding: 28px;
-      border: 1px dashed #b9c7d8;
-      border-radius: var(--radius);
-      background: var(--paper);
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .placeholder strong {
-      display: block;
-      margin-bottom: 7px;
-      color: var(--accent-dark);
-      font-size: 1.08rem;
-    }
+    /* Interactive results */
 
     .demo-stage {
       position: relative;
       overflow: hidden;
-      border: 1px solid var(--rule);
-      border-radius: var(--radius);
+      border-radius: 10px;
       background: #0d1420;
-      box-shadow: var(--shadow);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 8px 24px rgba(15, 23, 42, 0.08);
       aspect-ratio: 16 / 9;
     }
 
@@ -582,14 +573,16 @@
       place-items: center;
       padding: 28px;
       color: #b7c2d0;
+      font-size: 0.92rem;
       text-align: center;
     }
 
     .demo-stage-placeholder strong {
       display: block;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       color: #edf4ff;
-      font-size: 1.02rem;
+      font-size: 1rem;
+      font-weight: 600;
     }
 
     .demo-frame {
@@ -604,68 +597,83 @@
 
     .demo-stage-caption {
       position: absolute;
-      left: 14px;
-      bottom: 14px;
+      left: 12px;
+      bottom: 12px;
       z-index: 2;
-      max-width: calc(100% - 28px);
-      padding: 7px 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 6px;
-      background: rgba(13, 20, 32, 0.76);
+      max-width: calc(100% - 24px);
+      padding: 4px 10px;
+      border-radius: 5px;
+      background: rgba(10, 10, 10, 0.6);
       color: #ffffff;
-      font-size: 0.9rem;
-      font-weight: 850;
-      line-height: 1.2;
-      backdrop-filter: blur(8px);
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.4;
+      pointer-events: none;
     }
 
     .demo-picker {
       display: flex;
-      align-items: stretch;
-      gap: 10px;
-      margin-top: 14px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
     }
 
     .demo-arrow {
+      display: grid;
       flex: none;
-      width: 38px;
-      border: 1px solid var(--rule);
-      border-radius: 7px;
-      background: var(--button);
-      color: var(--accent-dark);
-      font-size: 1.65rem;
-      font-weight: 850;
-      line-height: 1;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 1px solid #d1d5db;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 0.85rem;
       cursor: pointer;
+      transition: border-color 0.15s ease;
     }
 
     .demo-arrow:hover {
-      background: var(--button-hover);
+      border-color: #9ca3af;
     }
 
     .demo-thumb-row {
+      position: relative;
       display: flex;
-      flex: 1;
-      gap: 10px;
-      justify-content: center;
+      flex: 0 1 auto;
+      gap: 14px;
       min-width: 0;
       overflow-x: auto;
-      padding: 2px 2px 8px;
-      scroll-behavior: smooth;
-      scrollbar-width: thin;
+      padding: 4px;
+      scrollbar-width: none;
+    }
+
+    .demo-thumb-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Centre the thumbnails while they fit, and keep the first one reachable when they overflow. */
+    .demo-thumb:first-child {
+      margin-left: auto;
+    }
+
+    .demo-thumb:last-child {
+      margin-right: auto;
     }
 
     .demo-thumb {
-      flex: 0 0 150px;
-      padding: 8px;
-      border: 1px solid #d6e0eb;
-      border-radius: var(--radius);
-      background: #ffffff;
-      color: #1f2933;
+      flex: 0 0 160px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
       cursor: pointer;
-      opacity: 0.68;
-      text-align: left;
-      transition: border-color 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+      opacity: 0.75;
+      text-align: center;
+      transition: opacity 0.16s ease;
     }
 
     .demo-thumb:hover,
@@ -673,9 +681,12 @@
       opacity: 1;
     }
 
-    .demo-thumb.is-active {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(38, 99, 153, 0.12);
+    .demo-thumb.is-active .demo-thumb-media {
+      box-shadow: 0 0 0 3px var(--accent);
+    }
+
+    .demo-thumb:disabled {
+      cursor: default;
     }
 
     .demo-thumb-media {
@@ -686,7 +697,7 @@
       width: 100%;
       aspect-ratio: 16 / 9;
       border-radius: 6px;
-      background: #e9eef5;
+      background: #e5e7eb;
     }
 
     .demo-thumb-img {
@@ -720,134 +731,361 @@
     .demo-thumb-placeholder {
       position: relative;
       z-index: 0;
-      color: #718096;
+      color: var(--quiet);
       font-size: 0.72rem;
-      font-weight: 850;
       line-height: 1;
     }
 
     .demo-thumb-label {
       display: block;
-      margin-top: 7px;
+      margin-top: 8px;
       overflow: hidden;
-      color: #1f2933;
-      font-size: 0.9rem;
-      font-weight: 850;
-      line-height: 1.2;
+      color: #4b5563;
+      font-size: 0.88rem;
+      line-height: 1.3;
       text-overflow: ellipsis;
       white-space: nowrap;
-      text-align: center;
     }
 
-    .method-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 22px;
-      align-items: stretch;
+    .demo-thumb.is-active .demo-thumb-label {
+      color: var(--ink);
+      font-weight: 600;
     }
 
-    .method-copy {
-      padding: 22px;
-      border: 1px solid var(--rule);
-      border-radius: var(--radius);
-      background: #ffffff;
+    /* Content blocks added from the paper: sub-titles, cards, method steps, tables, video, more results. */
+
+    .sub-title {
+      margin-top: 44px;
+      margin-bottom: 14px;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.3;
     }
 
-    .method-copy p {
-      margin: 0;
-      color: #273344;
+    section > .section-lead + .sub-title,
+    section > .section-title + .sub-title {
+      margin-top: 0;
     }
 
-    .method-copy p + p {
-      margin-top: 13px;
-    }
-
-    .method-figure {
-      width: min(820px, calc(100% - 32px));
-      margin: 24px auto 0;
-      overflow: hidden;
-      border: 1px solid var(--rule);
-      border-radius: var(--radius);
-      background: #ffffff;
-      box-shadow: var(--shadow);
-    }
-
-    .method-figure img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .method-figure figcaption {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.5;
-      text-align: center;
-    }
-
-    .abstract-figure {
-      width: min(850px, calc(100% - 34px));
-      margin: 0 auto 24px;
-      overflow: hidden;
-      /* border: 1px solid var(--rule);
-      border-radius: var(--radius); */
-      background: #ffffff;
-      box-shadow: var(--shadow);
-    }
-
-    .abstract-figure img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .feasibility {
+    .card-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 16px;
+      gap: 16px;
+      margin-top: 0;
+      margin-bottom: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: card;
     }
 
-    .feasibility-card {
-      min-height: 126px;
-      padding: 16px;
+    .card {
+      position: relative;
+      padding: 20px 20px 22px;
       border: 1px solid var(--rule);
-      border-radius: var(--radius);
+      border-top: 3px solid var(--accent);
+      border-radius: 10px;
       background: #ffffff;
+      counter-increment: card;
     }
 
-    .feasibility-card h3 {
-      margin: 0 0 7px;
-      color: var(--accent-dark);
-      font-size: 1rem;
+    .card::before {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
     }
 
-    .feasibility-card p {
+    .contrib-list .card::before {
+      content: "0" counter(card);
+    }
+
+    .challenge-list .card {
+      border-top-color: #c2410c;
+    }
+
+    .challenge-list .card::before {
+      content: "(" counter(card, lower-roman) ")";
+      color: #c2410c;
+    }
+
+    .card h4 {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .card p {
       margin: 0;
-      color: var(--muted);
-      font-size: 0.94rem;
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.65;
     }
 
-    .table-placeholder {
-      min-height: 260px;
+    section > .challenge-figure {
+      margin-top: 32px;
+      margin-bottom: 28px;
+    }
+
+    section > .note,
+    section > .finding-list {
+      width: min(var(--column), calc(100% - 2 * var(--gutter)));
+    }
+
+    .note {
+      margin-top: 18px;
+      margin-bottom: 0;
+      color: var(--quiet);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .video-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #000000;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 8px 24px rgba(15, 23, 42, 0.08);
+      aspect-ratio: 16 / 9;
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      background: #ffffff;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .result-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.4;
+    }
+
+    .result-table th,
+    .result-table td {
+      padding: 9px 14px;
+      border-bottom: 1px solid #eef1f4;
+      white-space: nowrap;
+    }
+
+    .result-table thead th {
+      background: #f8fafc;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: center;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* Same first-column widths in every table, so the tables line up down the section. */
+    .result-table .col-group {
+      width: 130px;
+    }
+
+    .result-table .col-method {
+      width: 150px;
+    }
+
+    .result-table thead tr + tr th {
+      font-weight: 600;
+    }
+
+    .result-table .group-head {
+      color: var(--accent);
+    }
+
+    .result-table .group-start {
+      border-left: 1px solid var(--rule);
+    }
+
+    .result-table td.na {
+      color: #b6bcc6;
+    }
+
+    .result-table thead tr:first-child th:first-child,
+    .result-table th[scope="row"],
+    .result-table .group-name {
+      text-align: left;
+    }
+
+    .result-table--grouped thead tr:first-child th:nth-child(2) {
+      text-align: left;
+    }
+
+    .result-table tbody + tbody tr:first-child > * {
+      border-top: 2px solid var(--rule);
+    }
+
+    .result-table tbody tr:last-child > * {
+      border-bottom: 0;
+    }
+
+    .result-table tbody + tbody tr:last-child > *,
+    .result-table tbody:not(:last-child) tr:last-child > * {
+      border-bottom: 0;
+    }
+
+    .result-table th[scope="row"] {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .result-table .group-name {
+      border-right: 1px solid #eef1f4;
+      background: #fbfcfe;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    .result-table td.num {
+      color: var(--text);
+      text-align: center;
+    }
+
+    .result-table td.is-best {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .result-table tr.is-ours > th[scope="row"],
+    .result-table tr.is-ours > td {
+      background: var(--accent-soft);
+    }
+
+    .result-table tr.is-ours > th[scope="row"] {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .table-note {
+      margin-top: 10px;
+      margin-bottom: 0;
+      color: var(--quiet);
+      font-size: 0.86rem;
+      line-height: 1.6;
+    }
+
+    section > .figure + .figure,
+    .more-results-body > .figure + .figure {
+      margin-top: 28px;
+    }
+
+    .more-results {
+      margin-top: 28px;
+    }
+
+    .more-results summary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: max-content;
+      margin: 0 auto;
+      padding: 9px 20px;
+      border: 1px solid #d1d5db;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .more-results summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .more-results summary::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: translateY(-2px) rotate(45deg);
+      transition: transform 0.15s ease;
+    }
+
+    .more-results[open] summary::after {
+      transform: translateY(2px) rotate(225deg);
+    }
+
+    .more-results summary:hover {
+      border-color: #9ca3af;
+    }
+
+    .more-results-body {
+      margin-top: 24px;
+    }
+
+    .finding-list {
+      margin-top: 22px;
+      margin-bottom: 0;
+      padding-left: 1.2em;
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .finding-list li + li {
+      margin-top: 6px;
+    }
+
+    .finding-list strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* BibTeX */
+
+    .bibtex-block {
+      position: relative;
     }
 
     pre {
       margin: 0;
-      padding: 18px;
+      padding: 20px 22px;
       overflow-x: auto;
-      border-radius: var(--radius);
-      background: #111827;
-      color: #edf4ff;
-      font-size: 0.92rem;
-      line-height: 1.55;
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
 
-    .bibtex-block {
-      position: relative;
+    /* One block per BibTeX line, so a wrapped line hangs under its field instead of starting at the margin. */
+    .bib-line {
+      display: block;
+      padding-left: 4ch;
+      text-indent: -4ch;
     }
 
     .bibtex-copy {
@@ -856,53 +1094,211 @@
       right: 10px;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      min-height: 32px;
-      padding: 5px 12px;
-      border: 1px solid rgba(237, 244, 255, 0.2);
+      gap: 6px;
+      min-height: 30px;
+      padding: 4px 11px;
+      border: 1px solid #d1d5db;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.06);
-      color: #c9d4e3;
+      background: #ffffff;
+      color: var(--text);
       font: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 0.82rem;
+      font-weight: 600;
       line-height: 1;
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      transition: border-color 0.15s ease, color 0.15s ease;
     }
 
     .bibtex-copy:hover {
-      border-color: rgba(237, 244, 255, 0.36);
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-    }
-
-    .bibtex-copy:focus-visible {
-      outline: 2px solid #79c0ff;
-      outline-offset: 2px;
+      border-color: #9ca3af;
+      color: var(--ink);
     }
 
     .bibtex-copy.is-copied {
-      border-color: rgba(126, 226, 168, 0.5);
-      color: #7ee2a8;
+      border-color: #48c78e;
+      color: #257953;
     }
 
     .bibtex-copy.is-failed {
-      border-color: rgba(255, 123, 114, 0.5);
-      color: #ff9b94;
+      border-color: #f14668;
+      color: #cc0f35;
     }
 
     /* BibTeX colors, applied by the script at the end of the page. */
-    .bib-type { color: #ff7b72; }
-    .bib-key { color: #ffa657; }
-    .bib-field { color: #d2a8ff; }
-    .bib-value { color: #a5d6ff; }
-    .bib-punct { color: #8b949e; }
+    .bib-type { color: #cf222e; }
+    .bib-key { color: #953800; }
+    .bib-field { color: #8250df; }
+    .bib-value { color: #0a3069; }
+    .bib-punct { color: #6e7781; }
 
-    @media (max-width: 760px) {
+    footer {
+      padding: 36px var(--gutter) 48px;
+      border-top: 1px solid var(--band-rule);
+      color: var(--quiet);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --gutter: 16px;
+      }
+
+      .hero {
+        padding-top: 32px;
+      }
+
+      .paper-title {
+        margin-bottom: 16px;
+        font-size: 1.8rem;
+      }
+
+      .author-list {
+        font-size: 1.02rem;
+      }
+
+      .affiliations {
+        gap: 0 12px;
+        margin-bottom: 18px;
+        font-size: 0.86rem;
+      }
+
+      .logo-strip {
+        gap: 12px 28px;
+        margin-bottom: 20px;
+      }
+
+      .logo-unist {
+        height: 14px;
+      }
+
+      .logo-uob {
+        height: 32px;
+      }
+
+      .logo-cj {
+        height: 28px;
+      }
+
+      .venue {
+        font-size: 1rem;
+      }
+
+      main > .tldr {
+        margin-top: 28px;
+        margin-bottom: 44px;
+        padding: 14px 16px;
+        font-size: 1rem;
+      }
+
+      section {
+        padding: 48px 0;
+      }
+
+      .section-title {
+        margin-bottom: 24px;
+        font-size: 1.5rem;
+      }
+
+      .section-title::after {
+        margin-top: 10px;
+      }
+
+      .section-lead {
+        margin-top: -8px;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+      }
+
+      .card-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .sub-title {
+        margin-top: 34px;
+      }
+
+      .result-table {
+        min-width: 620px;
+        font-size: 0.84rem;
+      }
+
+      .result-table--compact {
+        min-width: 0;
+      }
+
+      .result-table .col-group {
+        width: 104px;
+      }
+
+      .result-table .col-method {
+        width: 118px;
+      }
+
+      .result-table th,
+      .result-table td {
+        padding: 8px 10px;
+      }
+
+      /* Justified text leaves wide gaps on a narrow column. */
+      .body-copy {
+        font-size: 1rem;
+        line-height: 1.7;
+        text-align: left;
+      }
+
+      .ack-copy {
+        font-size: 0.88rem;
+      }
+
+      .demo-stage {
+        aspect-ratio: 4 / 3;
+      }
+
+      .demo-picker {
+        gap: 8px;
+      }
+
+      .demo-arrow {
+        width: 32px;
+        height: 32px;
+        font-size: 0.78rem;
+      }
+
+      .demo-thumb-row {
+        flex: 1 1 auto;
+        gap: 10px;
+        padding: 4px;
+      }
+
+      .demo-thumb {
+        flex-basis: calc((100% - 20px) / 3);
+        min-width: 84px;
+      }
+
+      .demo-thumb-label {
+        margin-top: 6px;
+        font-size: 0.8rem;
+      }
+
+      .demo-stage-caption {
+        left: 8px;
+        bottom: 8px;
+        font-size: 0.78rem;
+      }
+
+      pre {
+        padding: 16px;
+        font-size: 0.78rem;
+      }
+
       /* Icon-only on phones so the button stays clear of the first BibTeX line. */
       .bibtex-copy {
-        padding: 5px 10px;
+        padding: 4px 9px;
       }
 
       .bibtex-copy [data-bibtex-copy-label] {
@@ -915,106 +1311,26 @@
       }
     }
 
-    .ack {
-      color: var(--muted);
-      text-align: center;
-    }
-
-    footer {
-      width: min(1060px, calc(100% - 32px));
-      margin: 48px auto 0;
-      padding: 26px 0 42px;
-      border-top: 1px solid var(--rule);
-      color: var(--muted);
-      font-size: 0.9rem;
-      text-align: center;
-    }
-
-    @media (max-width: 760px) {
-      .topbar-inner {
-        width: min(100% - 22px, 1080px);
-      }
-
-      main {
-        width: min(100% - 22px, 1060px);
-      }
-
-      .hero {
-        padding-top: 38px;
-      }
-
-      .tldr {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-        width: min(100% - 22px, 930px);
-        margin: -10px auto 30px;
-        padding: 16px;
-      }
-
-      .paper-title {
-        font-size: clamp(1rem, 6vw, 2.5rem);
-      }
-
-      .section-title {
-        font-size: clamp(1rem, 6vw, 2.5rem);
-      }
-
-      #abstract .body-copy {
-        padding-top: 16px;
-      }
-
-      .abstract-tag {
-        margin-bottom: 7px;
-      }
-
-      .demo-picker {
-        gap: 7px;
-      }
-
-      .demo-arrow {
-        width: 32px;
-        font-size: 1.35rem;
-      }
-
-      .demo-thumb {
-        flex-basis: clamp(66px, 22vw, 124px);
-        padding: 7px;
-      }
-
-      .demo-stage-caption {
-        left: 10px;
-        bottom: 10px;
-        max-width: calc(100% - 20px);
-        font-size: 0.82rem;
-      }
-
-      .method-grid,
-      .feasibility {
-        grid-template-columns: 1fr;
-      }
-
-      .research-list {
-        right: 0;
-        width: min(280px, calc(100vw - 28px));
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
       }
     }
   </style>
 </head>
 <body>
   <nav class="topbar" aria-label="Project navigation">
-    <div class="topbar-inner">
-      <a class="home-link" href="/">Home</a>
-      <details class="research-menu">
-        <summary>More Research</summary>
-        <div class="research-list">
-          <a href="/projects/multi-thumbs/">
-            Multi-THuMBS (ECCV, 2026)
-            <!-- <span>ECCV 2026 - 3D human mesh tracking</span> -->
-          </a>
-        </div>
-      </details>
-    </div>
+    <a class="nav-link" href="/" aria-label="Home" title="Home"><i class="fas fa-home" aria-hidden="true"></i></a>
+    <details class="research-menu" data-research-menu>
+      <summary>More Research <i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
+      <div class="research-list">
+        <a href="/projects/multi-thumbs/" aria-current="page">
+          Multi-THuMBS <small>ECCV 2026</small>
+        </a>
+      </div>
+    </details>
   </nav>
 
   <main>
@@ -1024,22 +1340,27 @@
         <span class="abbr-mark">Multi</span>-person <span class="abbr-mark">T</span>racking of 3D <span class="abbr-mark">Hu</span>man <span class="abbr-mark">M</span>eshes <span class="abbr-mark">B</span>eyond Video <span class="abbr-mark">S</span>hots
       </h1>
       <p class="author-list">
-        <a href="https://on-jungwoan.github.io/">Jeongwan On</a><sup>1</sup>,
-        <a href="https://salmanali96.github.io/">Muhammad Salman Ali</a><sup>1</sup>,
-        <a href="https://muneebkhan46.github.io/">Muneeb A. Khan</a><sup>1</sup>,
-        <a href="https://github.com/psw1023">Sunwoo Park</a><sup>1</sup>,
-        <a href="https://sites.google.com/view/inwoongmoon">Inwoong Moon</a><sup>1</sup>,
-        <a href="https://cvlab-uob.github.io/">Hyung Jin Chang</a><sup>2</sup>,
-        Jaekwang Kim<sup>3</sup>,
-        Seong Jong Ha<sup>3</sup>,
-        <a href="https://sites.google.com/site/bsrvision00/">Seungryul Baek</a><sup>1</sup>
+        <span class="author"><a href="https://on-jungwoan.github.io/">Jeongwan On</a><sup>1</sup></span>,
+        <span class="author"><a href="https://salmanali96.github.io/">Muhammad Salman Ali</a><sup>1</sup></span>,
+        <span class="author"><a href="https://muneebkhan46.github.io/">Muneeb A. Khan</a><sup>1</sup></span>,
+        <span class="author"><a href="https://github.com/psw1023">Sunwoo Park</a><sup>1</sup></span>,
+        <span class="author"><a href="https://sites.google.com/view/inwoongmoon">Inwoong Moon</a><sup>1</sup></span>,
+        <span class="author"><a href="https://cvlab-uob.github.io/">Hyung Jin Chang</a><sup>2</sup></span>,
+        <span class="author">Jaekwang Kim<sup>3</sup></span>,
+        <span class="author">Seong Jong Ha<sup>3</sup></span>,
+        <span class="author"><a href="https://sites.google.com/site/bsrvision00/">Seungryul Baek</a><sup>1</sup></span>
       </p>
       <p class="affiliations">
-        <sup>1</sup>UNIST Vision and Learning Lab, UNIST &nbsp;&nbsp;
-        <sup>2</sup>University of Birmingham &nbsp;&nbsp;
-        <sup>3</sup>CJ Corporation
+        <span class="affiliation"><sup>1</sup>UNIST Vision and Learning Lab, UNIST</span>
+        <span class="affiliation"><sup>2</sup>University of Birmingham</span>
+        <span class="affiliation"><sup>3</sup>CJ Corporation</span>
       </p>
-      <p class="venue">ECCV 2026 (accepted)</p>
+      <div class="logo-strip">
+        <img class="logo-unist" src="/assets/institutions/unist-wordmark.svg" alt="UNIST" width="365" height="63">
+        <img class="logo-uob" src="/assets/institutions/university-of-birmingham-shield.webp" alt="University of Birmingham" width="123" height="144">
+        <img class="logo-cj" src="/assets/institutions/cj-group.svg" alt="CJ Corporation" width="321" height="275">
+      </div>
+      <p class="venue">ECCV 2026</p>
       <div class="resource-row" aria-label="Project resources">
         <a class="resource" href="https://arxiv.org/abs/2607.01626" target="_blank" rel="noopener noreferrer">
           <i class="ai ai-arxiv resource-icon" aria-hidden="true"></i>
@@ -1052,10 +1373,10 @@
       </div>
     </header>
 
-    <div class="tldr">
+    <p class="tldr">
       <span class="tldr-badge">TL;DR</span>
       <span class="tldr-text"><strong>Multi-THuMBS</strong> preserves identity-consistent multi-person 3D human mesh tracks across abrupt shot changes by aligning boundary frames in a shared 3D space.</span>
-    </div>
+    </p>
 
     <!-- <figure class="teaser">
       <img src="/projects/multi-thumbs/assets/teaser.png">
@@ -1064,14 +1385,15 @@
       </figcaption>
     </figure> -->
 
-    <section id="visualization">
+    <section id="visualization" class="band">
       <h2 class="section-title">Interactive Results</h2>
+      <p class="section-lead">Drag to rotate, scroll or pinch to zoom, and pick a sequence below.</p>
       <div class="demo-shell">
         <div class="demo-stage" data-demo-stage>
           <div class="demo-stage-placeholder">
             <div>
-              <strong>Interactive viewer</strong>
-              Add the Viser client and recording files for each sample.
+              <strong>Loading the 3D viewer…</strong>
+              Large 3D recordings can take a moment to load.
             </div>
           </div>
 
@@ -1081,25 +1403,41 @@
         </div>
 
         <div class="demo-picker" aria-label="Interactive result samples">
-          <button class="demo-arrow" type="button" data-demo-prev aria-label="Previous sample">&#8249;</button>
+          <button class="demo-arrow" type="button" data-demo-prev aria-label="Previous sample"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
           <div class="demo-thumb-row" data-demo-thumbs></div>
-          <button class="demo-arrow" type="button" data-demo-next aria-label="Next sample">&#8250;</button>
+          <button class="demo-arrow" type="button" data-demo-next aria-label="Next sample"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
         </div>
       </div>
     </section>
 
     <section id="abstract">
       <h2 class="section-title">Abstract</h2>
-      <figure class="abstract-figure">
-        <img src="/projects/multi-thumbs/assets/teaser_v1.png">
+      <figure class="figure abstract-figure">
+        <img src="/projects/multi-thumbs/assets/teaser_v1.png" alt="A monocular video with a shot change goes in; identity-consistent 3D human mesh trajectories in a shared 3D space come out." width="2290" height="1119">
         <!-- <figcaption>
           Overview of the Multi-THuMBS pipeline for <b style="text-decoration : underline;">(A-C) shared-space alignment</b>, <b style="text-decoration : underline;">(D) identity linking</b>, and <b style="text-decoration : underline;">(E) trajectory smoothing</b>.
         </figcaption> -->
       </figure>
       <p class="body-copy">
         <span class="abstract-text">
-          Tracking multi-person 3D human meshes from in-the-wild videos is challenging due to complex interactions, frequent occlusions, and severe truncation in unconstrained environments. While recent approaches have improved robustness against these issues, they largely overlook the critical challenge prevalent in real-world footage: frequent shot changes. Abrupt viewpoint transitions can break identity tracking and temporal trajectory consistency, and existing shot-aware mesh tracking methods remain largely limited to single-person scenarios. To address this gap, Multi-THuMBS reconstructs the boundary frames around each shot change in a shared 3D space using a 3D scene prior, then registers human meshes in that space to preserve per-person identity and motion consistency across shots. Experiments show improvements in 3D mesh recovery, camera pose estimation, and identity tracking over prior methods, yielding temporally coherent multi-person reconstructions across shot boundaries.</span>
-      </p>      
+          Tracking multi-person 3D human meshes from in-the-wild videos is challenging due to complex interactions, frequent occlusions, and severe truncation in unconstrained environments. While recent approaches have improved robustness against these issues, they largely overlook the critical challenge prevalent in real-world footage: <strong>frequent shot changes</strong>. Abrupt viewpoint transitions can break identity tracking and temporal trajectory consistency, and existing shot-aware mesh tracking methods remain largely limited to single-person scenarios. To address this gap, Multi-THuMBS <strong>reconstructs the boundary frames around each shot change in a shared 3D space</strong> using a 3D scene prior, then registers human meshes in that space to preserve per-person identity and motion consistency across shots. Experiments show <strong>improvements in 3D mesh recovery, camera pose estimation, and identity tracking</strong> over prior methods, yielding temporally coherent multi-person reconstructions across shot boundaries.</span>
+      </p>
+
+      <h3 class="sub-title">Contributions</h3>
+      <ol class="card-grid contrib-list">
+        <li class="card">
+          <h4>Multi-person tracking across shots</h4>
+          <p>To our knowledge, the first method to extend multi-person 3D human mesh tracking to multi-shot videos. A learned 3D scene prior builds one shared 3D space for adjacent shots, where each person's trajectory is connected.</p>
+        </li>
+        <li class="card">
+          <h4>Geometry-aware re-identification</h4>
+          <p>People are matched across the cut by 3D distance, pose, and appearance together, so identities hold even when the viewpoint and appearance change abruptly.</p>
+        </li>
+        <li class="card">
+          <h4>Global spatiotemporal optimization</h4>
+          <p>Joint trajectory smoothing and a cross-camera reprojection loss stabilize poses, correct residual misalignment, and keep motion consistent across shots.</p>
+        </li>
+      </ol>
       <!-- <p class="body-copy">
         <span class="abstract-tag">Problem</span>
         <span class="abstract-text"><strong>Problem.</strong> multi-person 3D human meshes in in-the-wild videos remains difficult under interactions, occlusions, truncation, and frequent shot changes. Abrupt viewpoint transitions often break identity tracking and temporal consistency, while prior shot-aware mesh tracking is largely limited to single-person settings.</span>
@@ -1112,41 +1450,190 @@
         <span class="abstract-tag">Results</span>
         <span class="abstract-text"><strong>Results.</strong> Experiments show consistent gains in 3D mesh recovery, camera pose estimation, and identity tracking over prior methods, producing temporally coherent multi-person reconstructions across shot boundaries.</span>
       </p> -->
-      <!-- <p class="body-copy">
-        This section is intentionally text-first, following the compact academic project-page style used by VGGT.
-      </p> -->
+    </section>
+
+
+    <section id="challenge" class="band">
+      <h2 class="section-title">Why Shot Changes Are Hard</h2>
+      <p class="body-copy">Films, broadcast sports, and edited online videos are made of many shots. Current multi-person trackers assume the camera moves continuously within one shot, so at every cut they lose identities and misplace people in 3D.</p>
+      <figure class="figure challenge-figure">
+        <img src="/projects/multi-thumbs/assets/paper/challenges.webp" alt="PromptHMR on sitcom clips: one person gets a different identity color after the cut, and another lands in a different 3D location." width="1920" height="656" loading="lazy">
+        <figcaption><strong>A state-of-the-art method (PromptHMR) at a shot change.</strong> Case 1: the same person gets a different identity (mesh color) after the cut. Case 2: the same person is placed in a completely different 3D location. In both cases the number of visible people also changes.</figcaption>
+      </figure>
+      <ul class="card-grid challenge-list">
+        <li class="card">
+          <h4>Appearance changes abruptly</h4>
+          <p>A new viewpoint changes how everyone looks, so appearance-based re-identification fails to keep identities.</p>
+        </li>
+        <li class="card">
+          <h4>The camera jumps</h4>
+          <p>The camera position changes suddenly, so meshes from the two shots are no longer globally aligned.</p>
+        </li>
+        <li class="card">
+          <h4>People come and go</h4>
+          <p>The number of visible people can change at the boundary, which makes identity association ambiguous.</p>
+        </li>
+      </ul>
     </section>
 
     <section id="method">
-      <h2 class="section-title">Overview</h2>
+      <h2 class="section-title">Method</h2>
       <p class="body-copy">
         Given a video split by a shot boundary, Multi-THuMBS first estimates human meshes and camera poses for all frames. It then builds a <span class="pipeline-step step-a"><span class="pipeline-letter">A</span> shared 3D space</span> from the boundary frames, <span class="pipeline-step step-b"><span class="pipeline-letter">B</span> aligns</span> meshes across shots, <span class="pipeline-step step-c"><span class="pipeline-letter">C</span> propagates</span> camera and mesh trajectories, <span class="pipeline-step step-d"><span class="pipeline-letter">D</span> links identities</span> using spatial, pose, and appearance cues, and applies <span class="pipeline-step step-e"><span class="pipeline-letter">E</span> temporal smoothing</span>.
       </p>
-      <figure class="method-figure">
-        <img src="/projects/multi-thumbs/assets/method.png" alt="Overview of the Multi-THuMBS method pipeline.">
+      <figure class="figure method-figure">
+        <img src="/projects/multi-thumbs/assets/method.png" alt="Overview of the Multi-THuMBS method pipeline." width="2188" height="983" loading="lazy">
         <!-- <figcaption>
           Overview of the Multi-THuMBS pipeline for <b style="text-decoration : underline;">(A-C) shared-space alignment</b>, <b style="text-decoration : underline;">(D) identity linking</b>, and <b style="text-decoration : underline;">(E) trajectory smoothing</b>.
         </figcaption> -->
       </figure>
+
+      <p class="note">A 150-frame 1920&times;1080 video takes about 10 minutes on a single NVIDIA RTX 3090.</p>
     </section>
 
-    <!-- <section id="quantitative-results">
+    <section id="quantitative-results" class="band">
       <h2 class="section-title">Quantitative Results</h2>
-      <figure class="method-figure">
-        <img src="/projects/multi-thumbs/assets/quan_res.png">
-        <figcaption>
-          Quantitative comparison with state-ofthe-art methods on EgoHumans, EgoBody, and Harmony4D.
-        </figcaption>
+      <p class="section-lead">Multi-shot benchmarks built by inserting shot boundaries into the multi-view sequences of EgoHumans, EgoBody, and Harmony4D. Lower is better unless marked &uarr;. The best value in each column is bold.</p>
+
+      <h3 class="sub-title">3D human pose</h3>
+      <div class="table-wrap"><table class="result-table result-table--grouped" aria-label="3D human pose accuracy">
+<colgroup><col class="col-group"><col class="col-method"><col span="5"></colgroup>
+<thead><tr><th scope="col">Dataset</th><th scope="col">Method</th><th scope="col">W-MPJPE &darr;</th><th scope="col">WA-MPJPE &darr;</th><th scope="col">MPJPE &darr;</th><th scope="col">MPVPE &darr;</th><th scope="col">Accel &darr;</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="5" class="group-name">EgoHumans</th><th scope="row">Multishot</th><td class="num">474.1</td><td class="num">287.4</td><td class="num">347.1</td><td class="num">408.2</td><td class="num">63.15</td></tr>
+<tr><th scope="row">GVHMR</th><td class="num">404.8</td><td class="num">204.7</td><td class="num">287.4</td><td class="num">371.4</td><td class="num">59.0</td></tr>
+<tr><th scope="row">PromptHMR</th><td class="num">1778.2</td><td class="num">440.9</td><td class="num">285.3</td><td class="num">364.1</td><td class="num">74.3</td></tr>
+<tr><th scope="row">HSfM†</th><td class="num">544.2</td><td class="num">187.7</td><td class="num">263.1</td><td class="num">294.3</td><td class="num">48.7</td></tr>
+<tr class="is-ours"><th scope="row">Ours</th><td class="num is-best">279.0</td><td class="num is-best">166.0</td><td class="num is-best">228.3</td><td class="num is-best">262.2</td><td class="num is-best">27.3</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="5" class="group-name">EgoBody</th><th scope="row">Multishot</th><td class="num">185.1</td><td class="num">144.1</td><td class="num">147.1</td><td class="num">166.5</td><td class="num">17.9</td></tr>
+<tr><th scope="row">GVHMR</th><td class="num">174.0</td><td class="num">133.3</td><td class="num">108.0</td><td class="num">147.1</td><td class="num">14.7</td></tr>
+<tr><th scope="row">PromptHMR</th><td class="num">1228.1</td><td class="num">395.3</td><td class="num">99.0</td><td class="num">133.9</td><td class="num">17.4</td></tr>
+<tr><th scope="row">HSfM†</th><td class="num">113.1</td><td class="num">96.3</td><td class="num">113.3</td><td class="num">123.2</td><td class="num">10.9</td></tr>
+<tr class="is-ours"><th scope="row">Ours</th><td class="num is-best">99.2</td><td class="num is-best">72.8</td><td class="num is-best">72.0</td><td class="num is-best">94.9</td><td class="num is-best">6.0</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="5" class="group-name">Harmony4D</th><th scope="row">Multishot</th><td class="num">248.0</td><td class="num">231.6</td><td class="num">511.2</td><td class="num">609.5</td><td class="num">37.1</td></tr>
+<tr><th scope="row">GVHMR</th><td class="num">244.9</td><td class="num">166.7</td><td class="num">244.7</td><td class="num">334.1</td><td class="num">29.6</td></tr>
+<tr><th scope="row">PromptHMR</th><td class="num">1746.3</td><td class="num">399.8</td><td class="num">675.7</td><td class="num">746.0</td><td class="num">66.8</td></tr>
+<tr><th scope="row">HSfM†</th><td class="num">372.0</td><td class="num">178.4</td><td class="num">225.6</td><td class="num is-best">257.6</td><td class="num">28.3</td></tr>
+<tr class="is-ours"><th scope="row">Ours</th><td class="num is-best">221.0</td><td class="num is-best">116.9</td><td class="num is-best">215.9</td><td class="num">278.3</td><td class="num is-best">17.4</td></tr>
+</tbody>
+</table></div>
+      <p class="table-note">W-MPJPE aligns only the first frame and measures trajectory consistency; WA-MPJPE aligns the whole trajectory; Accel measures temporal smoothness. HSfM&dagger; is HSfM adapted to the multi-shot, multi-person setting.</p>
+
+      <h3 class="sub-title">Identity switches and camera pose</h3>
+      <div class="table-wrap"><table class="result-table" aria-label="Identity switches and camera pose error">
+<colgroup><col class="col-method"><col span="6"></colgroup>
+<thead><tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="3" class="group-head">Identity switches (IDs) &darr;</th><th scope="colgroup" colspan="3" class="group-head group-start">Camera pose (ATE) &darr;</th></tr>
+<tr><th scope="col">EgoHumans</th><th scope="col">EgoBody</th><th scope="col">Harmony4D</th><th scope="col" class="group-start">EgoHumans</th><th scope="col">EgoBody</th><th scope="col">Harmony4D</th></tr></thead><tbody>
+<tr><th scope="row">VGGT</th><td class="num na" aria-label="not reported">&ndash;</td><td class="num na" aria-label="not reported">&ndash;</td><td class="num na" aria-label="not reported">&ndash;</td><td class="num group-start">1.4</td><td class="num">1.3</td><td class="num">1.4</td></tr>
+<tr><th scope="row">PromptHMR</th><td class="num">10.40</td><td class="num">1.29</td><td class="num">8.00</td><td class="num group-start">2.3</td><td class="num">1.6</td><td class="num">2.3</td></tr>
+<tr><th scope="row">HSfM†</th><td class="num">3.87</td><td class="num">0.20</td><td class="num">1.58</td><td class="num group-start">2.8</td><td class="num">2.9</td><td class="num">3.2</td></tr>
+<tr><th scope="row">KPR</th><td class="num">2.54</td><td class="num">0.05</td><td class="num">1.19</td><td class="num group-start na" aria-label="not reported">&ndash;</td><td class="num na" aria-label="not reported">&ndash;</td><td class="num na" aria-label="not reported">&ndash;</td></tr>
+<tr><th scope="row">Pose2ID</th><td class="num">4.62</td><td class="num">0.72</td><td class="num">1.32</td><td class="num group-start na" aria-label="not reported">&ndash;</td><td class="num na" aria-label="not reported">&ndash;</td><td class="num na" aria-label="not reported">&ndash;</td></tr>
+<tr><th scope="row">Ours (dist.)</th><td class="num">1.66</td><td class="num is-best">0.00</td><td class="num">0.54</td><td class="num group-start na" aria-label="not reported">&ndash;</td><td class="num na" aria-label="not reported">&ndash;</td><td class="num na" aria-label="not reported">&ndash;</td></tr>
+<tr class="is-ours"><th scope="row">Ours</th><td class="num is-best">0.97</td><td class="num is-best">0.00</td><td class="num is-best">0.46</td><td class="num group-start is-best">0.7</td><td class="num is-best">0.1</td><td class="num is-best">0.7</td></tr>
+</tbody></table></div>
+      <p class="table-note">IDs counts identity switches across the shot boundary; ATE is the absolute trajectory error of the estimated cameras. Ours (dist.) uses only the 3D distance term for re-identification. &ndash; means not reported.</p>
+
+      <h3 class="sub-title">Edited real videos</h3>
+      <div class="table-wrap"><table class="result-table result-table--compact" aria-label="Motion quality on edited real videos">
+<colgroup><col class="col-method"><col span="3"></colgroup>
+<thead><tr><th scope="col">Method</th><th scope="col">PCK* &uarr;</th><th scope="col">Jitter &darr;</th><th scope="col">FS &darr;</th></tr></thead>
+<tbody>
+<tr><th scope="row">PromptHMR</th><td class="num">62.7</td><td class="num">162.44</td><td class="num">23.11</td></tr>
+<tr class="is-ours"><th scope="row">Ours</th><td class="num is-best">90.7</td><td class="num is-best">31.5</td><td class="num is-best">10.7</td></tr>
+</tbody>
+</table></div>
+      <p class="table-note">AVA, <i>Friends</i>, and <i>The Big Bang Theory</i>, which contain real shot changes and no 3D ground truth. PCK* is cross-shot PCK; FS is foot sliding.</p>
+
+      <h3 class="sub-title">Robustness to harder scenes</h3>
+      <figure class="figure">
+        <img src="/projects/multi-thumbs/assets/paper/robustness.webp" alt="Line charts: PromptHMR error is far higher than ours at every difficulty level and grows on harder splits, while ours stays low." width="1920" height="599" loading="lazy">
+        <figcaption>W-MPJPE of PromptHMR and ours on Easy, Medium, and Hard splits by number of people, camera pose change, human motion, and occlusion ratio. The baseline&rsquo;s error grows on harder scenes, especially with large camera changes, while ours stays low.</figcaption>
       </figure>
-    </section> -->
+    </section>
+
+    <section id="qualitative-results">
+      <h2 class="section-title">Qualitative Results</h2>
+      <p class="section-lead">Comparisons with PromptHMR and appearance-based re-identification at shot boundaries.</p>
+      <h3 class="sub-title">Video results</h3>
+      <div class="video-frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/-aZ3LOE8LUM" title="Multi-THuMBS video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+
+      <h3 class="sub-title">Challenging cases</h3>
+      <figure class="figure">
+        <img src="/projects/multi-thumbs/assets/paper/qualitative-cases.webp" alt="Side-by-side results of PromptHMR and ours on a crowded sitcom scene and on close-up shots, in 2D and in global 3D." width="1920" height="896" loading="lazy">
+        <figcaption>Case 1: when the number of visible people changes drastically, PromptHMR loses track of individuals while ours keeps them. Case 2: under severe truncation from a close-up, PromptHMR predicts wrong camera poses while ours recovers accurate cameras and global trajectories.</figcaption>
+      </figure>
+
+      <h3 class="sub-title">Global trajectories</h3>
+      <figure class="figure">
+        <img src="/projects/multi-thumbs/assets/paper/trajectories.webp" alt="Global trajectories on EgoHumans and AVA: PromptHMR trajectories slide and jump, ours stay compact." width="1920" height="1263" loading="lazy">
+        <figcaption>PromptHMR shows sliding and abrupt jumps at the cut; ours produces smoother, physically plausible motion with less foot sliding (red dotted trajectories).</figcaption>
+      </figure>
+
+      <h3 class="sub-title">Cross-shot re-identification</h3>
+      <figure class="figure">
+        <img src="/projects/multi-thumbs/assets/paper/reid-comparison.webp" alt="Identity assignments of Pose2ID, KPR, and ours before and after a shot change; ours keeps all identities correct." width="1920" height="1171" loading="lazy">
+        <figcaption>Colors show predicted identities; correct and wrong associations are marked in blue and red. Appearance-based methods (Pose2ID, KPR) often fail under abrupt visual changes, while ours keeps identities consistent.</figcaption>
+      </figure>
+
+      <details class="more-results">
+        <summary>More results</summary>
+        <div class="more-results-body">
+          <figure class="figure">
+        <img src="/projects/multi-thumbs/assets/paper/more-sitcom-ava.webp" alt="Additional results on sitcom and AVA clips before and after shot changes." width="1920" height="1763" loading="lazy">
+        <figcaption>Additional results on (a) sitcoms and (b) AVA.</figcaption>
+      </figure>
+          <figure class="figure">
+        <img src="/projects/multi-thumbs/assets/paper/more-egohumans-harmony4d.webp" alt="Additional results on EgoHumans and Harmony4D before and after shot changes." width="1920" height="2098" loading="lazy">
+        <figcaption>Additional results on (a) EgoHumans and (b) Harmony4D.</figcaption>
+      </figure>
+          <figure class="figure">
+        <img src="/projects/multi-thumbs/assets/paper/more-egobody.webp" alt="Additional results on EgoBody before and after shot changes." width="1920" height="1635" loading="lazy">
+        <figcaption>Additional results on EgoBody.</figcaption>
+      </figure>
+          <figure class="figure">
+        <img src="/projects/multi-thumbs/assets/paper/multishot-extension.webp" alt="Reconstructions for the first frame of each shot in an EgoBody video with more than two shots." width="1920" height="1282" loading="lazy">
+        <figcaption>Extension to more than two shots on EgoBody: the first frame of each shot with its reconstructed meshes.</figcaption>
+      </figure>
+        </div>
+      </details>
+    </section>
+
+    <section id="ablation" class="band">
+      <h2 class="section-title">Ablation Study</h2>
+      <p class="section-lead">Removing each component on EgoHumans.</p>
+      <div class="table-wrap"><table class="result-table" aria-label="Ablation study on EgoHumans">
+<colgroup><col class="col-method"><col span="5"></colgroup>
+<thead><tr><th scope="col">Method</th><th scope="col">W-MPJPE &darr;</th><th scope="col">MPJPE &darr;</th><th scope="col">MPVPE &darr;</th><th scope="col">Accel &darr;</th><th scope="col">ATE &darr;</th></tr></thead>
+<tbody>
+<tr><th scope="row">w/o cam</th><td class="num">389.7</td><td class="num">230.1</td><td class="num">264.7</td><td class="num">33.7</td><td class="num">1.40</td></tr>
+<tr><th scope="row">w/o post</th><td class="num">311.2</td><td class="num">241.6</td><td class="num">298.3</td><td class="num">47.9</td><td class="num is-best">0.77</td></tr>
+<tr><th scope="row">w/o stage</th><td class="num">491.9</td><td class="num">368.1</td><td class="num">359.4</td><td class="num">33.9</td><td class="num">2.75</td></tr>
+<tr><th scope="row">w/o align</th><td class="num">882.7</td><td class="num">422.4</td><td class="num">392.1</td><td class="num">34.9</td><td class="num">1.40</td></tr>
+<tr class="is-ours"><th scope="row">Ours</th><td class="num is-best">278.8</td><td class="num is-best">228.3</td><td class="num is-best">262.1</td><td class="num is-best">27.3</td><td class="num is-best">0.77</td></tr>
+</tbody>
+</table></div>
+      <ul class="finding-list">
+        <li><strong>w/o cam</strong> (no camera pose refinement): camera error and pose errors both rise.</li>
+        <li><strong>w/o post</strong> (no post-processing): Accel jumps from 27.3 to 47.9, so trajectories lose their smoothness.</li>
+        <li><strong>w/o stage</strong> (one-shot instead of staged optimization): every metric gets worse.</li>
+        <li><strong>w/o align</strong> (no human&ndash;scene alignment): the largest drop, with W-MPJPE rising from 278.8 to 882.7.</li>
+      </ul>
+    </section>
+
 
     <section id="acknowledgements">
       <h2 class="section-title">Acknowledgements</h2>
-      <p class="body-copy">This work is supported by NRF grants (No. RS-2025-00521013 20%, No. RS-2025-02216916 10%) and IITP grants (No. RS-2020-II201336 Artificial intelligence graduate school program(UNIST) 10%; No. RS-2025-25442824 AI Star Fellowship Program(UNIST) 10%), funded by the Korean government (MSIT). This work is supported by CJ Corporation 50%.</p>
+      <p class="body-copy ack-copy">This work is supported by NRF grants (No. RS-2025-00521013 20%, No. RS-2025-02216916 10%) and IITP grants (No. RS-2020-II201336 Artificial intelligence graduate school program(UNIST) 10%; No. RS-2025-25442824 AI Star Fellowship Program(UNIST) 10%), funded by the Korean government (MSIT). This work is supported by CJ Corporation 50%.</p>
     </section>
 
-
-    <section id="bibtex">
+    <section id="bibtex" class="band">
       <h2 class="section-title">BibTeX</h2>
       <div class="bibtex-block" data-bibtex>
         <button class="bibtex-copy" type="button" data-bibtex-copy>
@@ -1165,7 +1652,7 @@
   </main>
 
   <footer>
-    Page layout follows common academic project-page conventions, inspired by VGGT and Nerfies-style navigation.
+    <p>Page design inspired by the VGGT and Nerfies project pages.</p>
   </footer>
   <script>
     (() => {
@@ -1188,6 +1675,7 @@
       const isMobile = isIOS || /Android|Mobile|Mobi/i.test(navigator.userAgent) || window.matchMedia?.("(hover: none), (pointer: coarse)").matches;
       const syncSeekThreshold = isMobile ? 0.08 : 0.04;
       const frameLoadDelay = isMobile ? 450 : 50;
+      const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
       const createDemoFrame = () => {
         const nextFrame = document.createElement("iframe");
@@ -1267,7 +1755,8 @@
         const button = document.createElement("button");
         button.className = `demo-thumb${index === 0 ? " is-active" : ""}`;
         button.type = "button";
-        button.dataset.demoName = sample.name;
+        const sampleLabel = sample.label || sample.name;
+        button.dataset.demoName = sampleLabel;
         button.dataset.demoSrc = sample.viewer;
         button.dataset.playbackPath = getPlaybackPath(sample.viewer);
 
@@ -1282,7 +1771,7 @@
         const img = document.createElement("img");
         img.className = "demo-thumb-img";
         img.src = sample.thumb;
-        img.alt = `${sample.name} input video thumbnail`;
+        img.alt = `${sampleLabel} input video thumbnail`;
         media.appendChild(img);
 
         if (sample.video) {
@@ -1301,7 +1790,7 @@
 
         const text = document.createElement("span");
         text.className = "demo-thumb-label";
-        text.textContent = sample.name;
+        text.textContent = sampleLabel;
 
         button.append(media, text);
         return button;
@@ -1318,7 +1807,16 @@
         });
       };
 
-      const selectDemo = (index) => {
+      const centerThumb = (thumb, smooth) => {
+        const left = thumb.offsetLeft - (thumbRow.clientWidth - thumb.offsetWidth) / 2;
+        if (smooth && typeof thumbRow.scrollTo === "function") {
+          thumbRow.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+        } else {
+          thumbRow.scrollLeft = Math.max(0, left);
+        }
+      };
+
+      const selectDemo = (index, smooth = true) => {
         if (thumbs.length === 0) return;
         activeIndex = (index + thumbs.length) % thumbs.length;
         const activeThumb = thumbs[activeIndex];
@@ -1334,7 +1832,7 @@
 
         label.textContent = activeThumb.dataset.demoName || activeThumb.textContent.trim();
         syncThumbMedia(activeThumb);
-        activeThumb.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        centerThumb(activeThumb, smooth && !reduceMotion);
       };
 
       const bindMissingImageHandlers = () => {
@@ -1412,13 +1910,13 @@
         bindMissingImageHandlers();
         if (loaded) {
           bindThumbs();
-          selectDemo(0);
+          selectDemo(0, false);
         } else {
           thumbs.forEach((thumb) => {
             thumb.disabled = true;
             thumb.classList.remove("is-active");
           });
-          label.textContent = "Export a .viser sample first";
+          label.textContent = "Interactive results are unavailable";
         }
       });
     })();
@@ -1443,19 +1941,18 @@
       // Color the entry type, citation key, field names and values. Plain text stays in `source`.
       const fragment = document.createDocumentFragment();
       const lines = source.split("\n");
-      lines.forEach((line, index) => {
+      lines.forEach((line) => {
+        const row = span("bib-line", "");
         const entry = line.match(/^(\s*)(@\w+)(\{)([^,]*)(,?)(.*)$/);
         const field = line.match(/^(\s*)([\w-]+)(\s*=\s*)(.*?)(,?)(\s*)$/);
         if (entry) {
-          fragment.append(entry[1], span("bib-type", entry[2]), span("bib-punct", entry[3]), span("bib-key", entry[4]), span("bib-punct", entry[5]), entry[6]);
+          row.append(entry[1], span("bib-type", entry[2]), span("bib-punct", entry[3]), span("bib-key", entry[4]), span("bib-punct", entry[5]), entry[6]);
         } else if (field) {
-          fragment.append(field[1], span("bib-field", field[2]), span("bib-punct", field[3]), span("bib-value", field[4]), span("bib-punct", field[5]), field[6]);
+          row.append(field[1], span("bib-field", field[2]), span("bib-punct", field[3]), span("bib-value", field[4]), span("bib-punct", field[5]), field[6]);
         } else {
-          fragment.append(span("bib-punct", line));
+          row.append(span("bib-punct", line));
         }
-        if (index < lines.length - 1) {
-          fragment.append("\n");
-        }
+        fragment.append(row);
       });
       code.replaceChildren(fragment);
 
@@ -1498,6 +1995,25 @@
           setState("failed");
         }
         resetTimer = window.setTimeout(() => setState("idle"), 2000);
+      });
+    })();
+  </script>
+  <script>
+    (() => {
+      const menu = document.querySelector("[data-research-menu]");
+      if (!menu) {
+        return;
+      }
+      document.addEventListener("click", (event) => {
+        if (menu.open && !menu.contains(event.target)) {
+          menu.open = false;
+        }
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menu.open) {
+          menu.open = false;
+          menu.querySelector("summary").focus();
+        }
       });
     })();
   </script>
