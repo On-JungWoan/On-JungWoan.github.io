@@ -829,6 +829,15 @@
       line-height: 1.65;
     }
 
+    /* Cards or figures right after a paragraph need their own gap. */
+    section > .body-copy + .card-grid {
+      margin-top: 28px;
+    }
+
+    section > .body-copy + .figure {
+      margin-top: 32px;
+    }
+
     section > .challenge-figure {
       margin-top: 32px;
       margin-bottom: 28px;
@@ -1328,6 +1337,9 @@
       <div class="research-list">
         <a href="/projects/multi-thumbs/" aria-current="page">
           Multi-THuMBS <small>ECCV 2026</small>
+        </a>
+        <a href="/projects/bigs/">
+          BIGS <small>CVPR 2025</small>
         </a>
       </div>
     </details>
