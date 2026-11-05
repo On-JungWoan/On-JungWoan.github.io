@@ -1,0 +1,797 @@
+# ECCV 2024 일기 media; keys preserve the original iPhone photo numbers.
+# Web exports are resized and contain no original EXIF metadata.
+
+"8504":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8504.webp
+  width: 828
+  height: 948
+  alt: "HANDS 워크샵 오거나이저가 보낸 챌린지 팀별 점수 메일"
+"8511":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8511.webp
+  width: 640
+  height: 1280
+  alt: "ARCTIC Track 1등 솔루션 포스터"
+"8513":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8513.webp
+  width: 960
+  height: 1280
+  alt: "인천공항 관제탑과 활주로의 비행기"
+"8514":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8514.webp
+  width: 960
+  height: 1280
+  alt: "에어프랑스 기내 와이파이 연결 안내 화면"
+"8518":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8518.webp
+  width: 960
+  height: 1280
+  alt: "기내 모니터의 비행 경로 지도"
+"8519":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8519.webp
+  width: 960
+  height: 1280
+  alt: "해 질 무렵 파리 샤를 드 골 공항 도로"
+"8520":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8520.webp
+  width: 960
+  height: 1280
+  alt: "불이 켜진 밤의 에펠탑"
+"8523":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8523.webp
+  width: 960
+  height: 1280
+  alt: "에펠탑 아래에서 올려다본 철골 구조"
+"8527":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8527.webp
+  width: 960
+  height: 1280
+  alt: "에펠탑 바로 밑에서 본 전체 모습"
+"8531":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8531.webp
+  width: 960
+  height: 1280
+  alt: "사람들 너머로 보이는 밤의 에펠탑"
+"8540":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8540.webp
+  width: 960
+  height: 1280
+  alt: "트로카데로에서 바라본 밤의 에펠탑"
+"8537":
+  type: video
+  src: /assets/images/posts/eccv-2024/img-8537.mp4
+  poster: /assets/images/posts/eccv-2024/img-8537-poster.webp
+  width: 720
+  height: 1280
+  alt: "트로카데로에서 찍은 밤의 에펠탑"
+"8547":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8547.webp
+  width: 960
+  height: 1280
+  alt: "버거와 감자튀김, 라비올리"
+"8548":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8548.webp
+  width: 960
+  height: 1280
+  alt: "파리 지하철 승강장"
+"8551":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8551.webp
+  width: 960
+  height: 1280
+  alt: "비 오는 밤의 개선문"
+"8555":
+  type: video
+  src: /assets/images/posts/eccv-2024/img-8555.mp4
+  poster: /assets/images/posts/eccv-2024/img-8555-poster.webp
+  width: 720
+  height: 1280
+  alt: "밤의 개선문 앞 거리"
+"8558":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8558.webp
+  width: 960
+  height: 1280
+  alt: "새벽의 파리 샤를 드 골 공항 탑승구"
+"8559":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8559.webp
+  width: 960
+  height: 1280
+  alt: "맑은 날 밀라노 시내 거리"
+"8564":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8564.webp
+  width: 960
+  height: 1280
+  alt: "사람들로 붐비는 밀라노 두오모 광장"
+"8567":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8567.webp
+  width: 960
+  height: 1280
+  alt: "밀라노 두오모의 하얀 대리석 외관과 첨탑"
+"8583":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8583.webp
+  width: 1280
+  height: 1280
+  alt: "두오모 광장의 비토리오 에마누엘레 2세 기마상"
+"8585":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8585.webp
+  width: 960
+  height: 1280
+  alt: "밀라노 두오모 벽면의 조각 장식"
+"8571":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8571.webp
+  width: 960
+  height: 1280
+  alt: "비토리오 에마누엘레 2세 갈레리아 입구"
+"8576":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8576.webp
+  width: 960
+  height: 1280
+  alt: "유리 돔 천장의 갈레리아 내부"
+"8587":
+  type: video
+  src: /assets/images/posts/eccv-2024/img-8587.mp4
+  poster: /assets/images/posts/eccv-2024/img-8587-poster.webp
+  width: 720
+  height: 1280
+  alt: "갈레리아 내부의 매장과 유리 천장"
+"8579":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8579.webp
+  width: 960
+  height: 1280
+  alt: "스칼라 광장의 레오나르도 다 빈치 동상"
+"8591":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8591.webp
+  width: 960
+  height: 1280
+  alt: "브레라 미술관 안뜰의 나폴레옹 동상"
+"8593":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8593.webp
+  width: 960
+  height: 1280
+  alt: "벽화로 덮인 브레라 미술관 전시실"
+"8595":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8595.webp
+  width: 1280
+  height: 960
+  alt: "만테냐의 그림 '죽은 그리스도'"
+"8597":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8597.webp
+  width: 1280
+  height: 960
+  alt: "브레라 미술관에 걸린 큰 성화"
+"8604":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8604.webp
+  width: 1280
+  height: 960
+  alt: "2층 회랑에서 내려다본 브레라 미술관 안뜰"
+"8612":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8612.webp
+  width: 960
+  height: 1280
+  alt: "아치형 천장이 이어지는 성당 내부"
+"8617":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8617.webp
+  width: 960
+  height: 1280
+  alt: "화려한 장식의 성당 제단과 돔 천장"
+"8626":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8626.webp
+  width: 1280
+  height: 1280
+  alt: "토핑이 올라간 젤라또 콘"
+"8622":
+  type: video
+  src: /assets/images/posts/eccv-2024/img-8622.mp4
+  poster: /assets/images/posts/eccv-2024/img-8622-poster.webp
+  width: 720
+  height: 1280
+  alt: "밀라노 시내를 지나는 트램"
+"8630":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8630.webp
+  width: 1280
+  height: 1280
+  alt: "스포르체스코 성 앞 가리발디 기마상"
+"8632":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8632.webp
+  width: 1280
+  height: 1280
+  alt: "스포르체스코 성 정문과 탑"
+"8635":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8635.webp
+  width: 1280
+  height: 1280
+  alt: "셈피오네 공원의 잔디밭"
+"8639":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8639.webp
+  width: 1280
+  height: 1280
+  alt: "셈피오네 공원 끝의 평화의 문"
+"8642":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8642.webp
+  width: 1280
+  height: 1280
+  alt: "밀라노 외곽 기차역 승강장"
+"8645":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8645.webp
+  width: 1280
+  height: 1280
+  alt: "숙소 창밖으로 보이는 나무"
+"8652":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8652.webp
+  width: 1280
+  height: 1280
+  alt: "길가에 세워진 공유 킥보드"
+"8655":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8655.webp
+  width: 1280
+  height: 1280
+  alt: "Allianz MiCo 컨벤션 센터 외관"
+"8661":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8661.webp
+  width: 1280
+  height: 1280
+  alt: "곡선 금속 외벽의 MiCo 건물"
+"8665":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8665.webp
+  width: 1280
+  height: 1280
+  alt: "ECCV 2024 환영 문구가 걸린 학회장 입구"
+"8672":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8672.webp
+  width: 1280
+  height: 1280
+  alt: "학회장 안내도 앞에서 찍은 기념사진"
+"8673":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8673.webp
+  width: 1280
+  height: 1280
+  alt: "ECCV 2024 등록 명찰"
+"8674":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8674.webp
+  width: 1280
+  height: 1280
+  alt: "HANDS 워크샵이 열린 발표실"
+"0544":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-0544.webp
+  width: 1280
+  height: 1280
+  alt: "ARCTIC Track 포스터 앞에서 찍은 사진"
+"8680":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8680.webp
+  width: 1280
+  height: 1280
+  alt: "포스터 옆에 서 있는 모습"
+"0598":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-0598.webp
+  width: 1280
+  height: 960
+  alt: "1st Place Solution 발표를 시작하는 모습"
+"0599":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-0599.webp
+  width: 1280
+  height: 960
+  alt: "마이크를 들고 구두 발표하는 모습"
+"0607":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-0607.webp
+  width: 1280
+  height: 960
+  alt: "파이프라인 슬라이드를 설명하는 모습"
+"8689":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8689.webp
+  width: 1280
+  height: 1280
+  alt: "ARCTIC Challenge 결과 슬라이드가 띄워진 발표장"
+"8690":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8690.webp
+  width: 1280
+  height: 1280
+  alt: "ARCTIC Challenge 참가 팀 결과 표 슬라이드"
+"8711":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8711.webp
+  width: 1280
+  height: 1280
+  alt: "해 뜨기 전 기차역 승강장"
+"8715":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8715.webp
+  width: 1280
+  height: 1280
+  alt: "기차 창밖으로 보이는 포도밭"
+"8716":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8716.webp
+  width: 1280
+  height: 1280
+  alt: "로마 테르미니역 근처 거리"
+"8719":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8719.webp
+  width: 1280
+  height: 1280
+  alt: "산타 마리아 마조레 성당과 오벨리스크"
+"8726":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8726.webp
+  width: 1280
+  height: 1280
+  alt: "식당에서 먹은 파스타 두 접시"
+"8734":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8734.webp
+  width: 1280
+  height: 1280
+  alt: "길 건너에서 본 콜로세움"
+"8739":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8739.webp
+  width: 1280
+  height: 1280
+  alt: "콜로세움 외벽과 아치"
+"8743":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8743.webp
+  width: 1280
+  height: 1280
+  alt: "파란 하늘 아래 콜로세움"
+"8748":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8748.webp
+  width: 1280
+  height: 1280
+  alt: "가로등 너머로 본 콜로세움"
+"8750":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8750.webp
+  width: 1280
+  height: 1280
+  alt: "콘스탄티누스 개선문"
+"8753":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8753.webp
+  width: 1280
+  height: 1280
+  alt: "콜로세움 내부 통로"
+"8758":
+  type: video
+  src: /assets/images/posts/eccv-2024/img-8758.mp4
+  poster: /assets/images/posts/eccv-2024/img-8758-poster.webp
+  width: 720
+  height: 1280
+  alt: "콜로세움 내부 관람석"
+"8762":
+  type: video
+  src: /assets/images/posts/eccv-2024/img-8762.mp4
+  poster: /assets/images/posts/eccv-2024/img-8762-poster.webp
+  width: 720
+  height: 1280
+  alt: "콜로세움 내부를 걷는 사람들"
+"8773":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8773.webp
+  width: 1280
+  height: 960
+  alt: "위에서 내려다본 콜로세움 내부와 무대"
+"8777":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8777.webp
+  width: 960
+  height: 1280
+  alt: "콜로세움 지하 구조"
+"8790":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8790.webp
+  width: 1280
+  height: 960
+  alt: "팔라티노 언덕의 유적과 잔디밭"
+"8816":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8816.webp
+  width: 1280
+  height: 960
+  alt: "팔라티노 언덕에서 내려다본 포로 로마노"
+"8822":
+  type: video
+  src: /assets/images/posts/eccv-2024/img-8822.mp4
+  poster: /assets/images/posts/eccv-2024/img-8822-poster.webp
+  width: 1280
+  height: 720
+  alt: "포로 로마노 전경"
+"8828":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8828.webp
+  width: 960
+  height: 1280
+  alt: "티투스 개선문"
+"8832":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8832.webp
+  width: 1280
+  height: 960
+  alt: "포로 로마노 유적과 건물들"
+"8854":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8854.webp
+  width: 1280
+  height: 960
+  alt: "비토리오 에마누엘레 2세 기념관과 이탈리아 국기"
+"8859":
+  type: video
+  src: /assets/images/posts/eccv-2024/img-8859.mp4
+  poster: /assets/images/posts/eccv-2024/img-8859-poster.webp
+  width: 1280
+  height: 720
+  alt: "무명용사의 묘 앞 근위병 교대식"
+"8867":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8867.webp
+  width: 1280
+  height: 960
+  alt: "기념관 위에서 본 기마상과 로마 시내"
+"8873":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8873.webp
+  width: 960
+  height: 1280
+  alt: "비토리오 에마누엘레 2세 기마상"
+"8887":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8887.webp
+  width: 1280
+  height: 960
+  alt: "트레비 분수"
+"8890":
+  type: video
+  src: /assets/images/posts/eccv-2024/img-8890.mp4
+  poster: /assets/images/posts/eccv-2024/img-8890-poster.webp
+  width: 1280
+  height: 720
+  alt: "트레비 분수의 조각과 물줄기"
+"8894":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8894.webp
+  width: 1280
+  height: 960
+  alt: "판테온 앞에 모인 사람들"
+"8900":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8900.webp
+  width: 1280
+  height: 960
+  alt: "판테온 정면 기둥"
+"8911":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8911.webp
+  width: 1280
+  height: 960
+  alt: "나보나 광장의 오벨리스크와 성당"
+"8921":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8921.webp
+  width: 1280
+  height: 960
+  alt: "성 베드로 광장의 열주"
+"8923":
+  type: video
+  src: /assets/images/posts/eccv-2024/img-8923.mp4
+  poster: /assets/images/posts/eccv-2024/img-8923-poster.webp
+  width: 1280
+  height: 720
+  alt: "성 베드로 광장 전경"
+"8933":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8933.webp
+  width: 1280
+  height: 960
+  alt: "성 베드로 대성당 정면"
+"8952":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8952.webp
+  width: 960
+  height: 1280
+  alt: "토마토소스 리가토니 파스타"
+"8956":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8956.webp
+  width: 960
+  height: 1280
+  alt: "학회장 입구의 ECCV 2024 환영 배너"
+"8958":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8958.webp
+  width: 1280
+  height: 960
+  alt: "학회장 근처의 고층 빌딩들"
+"8961":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8961.webp
+  width: 1280
+  height: 960
+  alt: "위에서 내려다본 메인 컨퍼런스 포스터 세션"
+"8963":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8963.webp
+  width: 1280
+  height: 960
+  alt: "ECCV 2024 메인 홀 무대"
+"8964":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8964.webp
+  width: 1280
+  height: 960
+  alt: "사람들로 가득 찬 메인 홀 발표"
+"8975":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8975.webp
+  width: 960
+  height: 1280
+  alt: "피사 중앙역"
+"8977":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8977.webp
+  width: 960
+  height: 1280
+  alt: "비 오는 피사 시내 거리"
+"8997":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-8997.webp
+  width: 960
+  height: 1280
+  alt: "피사 시내를 흐르는 아르노 강"
+"9006":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9006.webp
+  width: 960
+  height: 1280
+  alt: "기사의 광장의 건물과 동상"
+"9009":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9009.webp
+  width: 960
+  height: 1280
+  alt: "건물들 너머로 보이는 피사의 사탑"
+"9011":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9011.webp
+  width: 1280
+  height: 960
+  alt: "기적의 광장의 세례당과 대성당"
+"9012":
+  type: video
+  src: /assets/images/posts/eccv-2024/img-9012.mp4
+  poster: /assets/images/posts/eccv-2024/img-9012-poster.webp
+  width: 720
+  height: 1280
+  alt: "피사의 사탑"
+"9016":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9016.webp
+  width: 960
+  height: 1280
+  alt: "피사의 사탑과 대성당"
+"9022":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9022.webp
+  width: 960
+  height: 1280
+  alt: "아래에서 올려다본 피사의 사탑"
+"9024":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9024.webp
+  width: 960
+  height: 1280
+  alt: "우산을 든 사람들 너머의 피사의 사탑"
+"9029":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9029.webp
+  width: 960
+  height: 1280
+  alt: "피사 세례당"
+"9033":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9033.webp
+  width: 1280
+  height: 1280
+  alt: "피사 대성당과 사탑"
+"9037":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9037.webp
+  width: 1280
+  height: 1280
+  alt: "손가락으로 사탑을 받치는 포즈의 사진"
+"9043":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9043.webp
+  width: 1280
+  height: 960
+  alt: "산타 마리아 노벨라 성당"
+"9047":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9047.webp
+  width: 960
+  height: 1280
+  alt: "비 오는 피렌체 거리"
+"9056":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9056.webp
+  width: 960
+  height: 1280
+  alt: "피렌체 두오모와 세례당"
+"9061":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9061.webp
+  width: 960
+  height: 1280
+  alt: "피렌체 두오모 정면"
+"9062":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9062.webp
+  width: 960
+  height: 1280
+  alt: "피렌체 두오모 정면의 장식"
+"9074":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9074.webp
+  width: 960
+  height: 1280
+  alt: "조토의 종탑 내부 창문"
+"9092":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9092.webp
+  width: 960
+  height: 1280
+  alt: "종탑 꼭대기에서 본 피렌체 시내"
+"9110":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9110.webp
+  width: 1280
+  height: 960
+  alt: "종탑에서 본 두오모의 돔과 시내"
+"9114":
+  type: video
+  src: /assets/images/posts/eccv-2024/img-9114.mp4
+  poster: /assets/images/posts/eccv-2024/img-9114-poster.webp
+  width: 1280
+  height: 720
+  alt: "종탑에서 본 피렌체 시내 전경"
+"9115":
+  type: video
+  src: /assets/images/posts/eccv-2024/img-9115.mp4
+  poster: /assets/images/posts/eccv-2024/img-9115-poster.webp
+  width: 1280
+  height: 720
+  alt: "종탑에서 본 두오모 돔"
+"9119":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9119.webp
+  width: 1280
+  height: 720
+  alt: "아래에서 올려다본 조토의 종탑"
+"9131":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9131.webp
+  width: 960
+  height: 1280
+  alt: "시뇨리아 광장의 베키오 궁전"
+"9134":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9134.webp
+  width: 960
+  height: 1280
+  alt: "넵투누스 분수"
+"9135":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9135.webp
+  width: 960
+  height: 1280
+  alt: "베키오 궁전 앞 다비드상 복제품"
+"9137":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9137.webp
+  width: 960
+  height: 1280
+  alt: "우피치 미술관 회랑"
+"9147":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9147.webp
+  width: 960
+  height: 1280
+  alt: "베키오 다리"
+"9150":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9150.webp
+  width: 1280
+  height: 960
+  alt: "해 질 무렵의 아르노 강"
+"9153":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9153.webp
+  width: 1280
+  height: 960
+  alt: "불이 켜지기 시작한 아르노 강변"
+"9167":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9167.webp
+  width: 1280
+  height: 960
+  alt: "밤의 아르노 강변"
+"9176":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9176.webp
+  width: 960
+  height: 1280
+  alt: "밤의 베키오 궁전"
+"9184":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9184.webp
+  width: 960
+  height: 1280
+  alt: "밤의 조토의 종탑과 두오모"
+"9188":
+  type: video
+  src: /assets/images/posts/eccv-2024/img-9188.mp4
+  poster: /assets/images/posts/eccv-2024/img-9188-poster.webp
+  width: 720
+  height: 1280
+  alt: "밤의 두오모 앞 버스킹"
+"9192":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9192.webp
+  width: 960
+  height: 1280
+  alt: "밤의 피렌체 두오모"
+"9197":
+  type: image
+  src: /assets/images/posts/eccv-2024/img-9197.webp
+  width: 1280
+  height: 960
+  alt: "공항 매장 진열대의 샌드위치"
