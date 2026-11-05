@@ -71,6 +71,7 @@
     current = index;
     var item = items[index];
     var media;
+    resetZoom();
     stage.textContent = "";
     if (item.type === "video") {
       media = document.createElement("video");
@@ -85,6 +86,7 @@
       media.src = item.src;
       media.alt = item.alt;
       media.decoding = "async";
+      media.draggable = false;
     }
     media.className = "blog-viewer__media";
     stage.appendChild(media);
@@ -108,6 +110,7 @@
   }
 
   function close() {
+    resetZoom();
     stage.textContent = "";
     box.hidden = true;
     document.documentElement.style.overflow = rootOverflow;
@@ -137,13 +140,15 @@
   prevBtn.addEventListener("click", function () { go(-1); });
   nextBtn.addEventListener("click", function () { go(1); });
   box.addEventListener("click", function (event) {
+    if (suppressClick) return;
     if (event.target === box || event.target === stage) close();
   });
 
   var startX = null;
   var startY = null;
   stage.addEventListener("touchstart", function (event) {
-    if (event.touches.length !== 1) return;
+    startX = null;
+    if (zoom.on || event.touches.length !== 1) return;
     startX = event.touches[0].clientX;
     startY = event.touches[0].clientY;
   }, { passive: true });
@@ -154,6 +159,109 @@
     startX = null;
     if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
   });
+
+  // 확대창 안에서 사진을 누르면 누른 곳을 중심으로 크게, 한 번 더 누르면 원래 크기로 돌아온다.
+  // 크게 본 상태에서는 끌어서 다른 부분을 본다. 영상은 대상이 아니다.
+  // 계산은 transform-origin 0 0 기준: 화면 위치 = 원래 왼쪽 위 + 이동량 + 배율 × 사진 안의 위치.
+  var zoom = { on: false, scale: 1, x: 0, y: 0, base: null, img: null };
+  var drag = null;
+  var suppressClick = false;
+
+  function zoomableMedia() {
+    var media = stage.firstChild;
+    return media && media.tagName === "IMG" ? media : null;
+  }
+
+  function clampAxis(offset, start, size, view) {
+    if (size <= view) return (view - size) / 2 - start;
+    return Math.min(-start, Math.max(view - start - size, offset));
+  }
+
+  function applyZoom(animate) {
+    var img = zoom.img;
+    if (!img) return;
+    img.classList.toggle("is-dragging", !animate);
+    img.style.transform = zoom.on ? "translate(" + zoom.x + "px, " + zoom.y + "px) scale(" + zoom.scale + ")" : "";
+  }
+
+  function zoomIn(img, clientX, clientY) {
+    img.style.transform = "";
+    var rect = img.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    // 원본 해상도만큼 키우되 2~3배 사이로 둔다.
+    zoom.scale = Math.min(Math.max(img.naturalWidth ? img.naturalWidth / rect.width : 0, 2), 3);
+    zoom.base = rect;
+    zoom.x = (clientX - rect.left) * (1 - zoom.scale);
+    zoom.y = (clientY - rect.top) * (1 - zoom.scale);
+    zoom.x = clampAxis(zoom.x, rect.left, rect.width * zoom.scale, box.clientWidth);
+    zoom.y = clampAxis(zoom.y, rect.top, rect.height * zoom.scale, box.clientHeight);
+    zoom.on = true;
+    zoom.img = img;
+    img.classList.add("is-zoomed");
+    box.classList.add("is-zoomed");
+    applyZoom(true);
+  }
+
+  function zoomOut() {
+    if (!zoom.img) return;
+    zoom.on = false;
+    zoom.img.classList.remove("is-zoomed");
+    box.classList.remove("is-zoomed");
+    applyZoom(true);
+  }
+
+  function resetZoom() {
+    if (zoom.img) {
+      zoom.img.style.transform = "";
+      zoom.img.classList.remove("is-zoomed", "is-dragging");
+    }
+    zoom.on = false;
+    zoom.img = null;
+    drag = null;
+    box.classList.remove("is-zoomed");
+  }
+
+  stage.addEventListener("pointerdown", function (event) {
+    var img = zoomableMedia();
+    if (!img || event.target !== img || event.button !== 0) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, startX: zoom.x, startY: zoom.y, moved: false };
+    if (zoom.on) {
+      event.preventDefault();
+      img.setPointerCapture(event.pointerId);
+    }
+  });
+  stage.addEventListener("pointermove", function (event) {
+    if (!drag || event.pointerId !== drag.id) return;
+    var dx = event.clientX - drag.x;
+    var dy = event.clientY - drag.y;
+    if (!drag.moved && Math.abs(dx) + Math.abs(dy) > 6) drag.moved = true;
+    if (!zoom.on || !drag.moved) return;
+    zoom.x = clampAxis(drag.startX + dx, zoom.base.left, zoom.base.width * zoom.scale, box.clientWidth);
+    zoom.y = clampAxis(drag.startY + dy, zoom.base.top, zoom.base.height * zoom.scale, box.clientHeight);
+    applyZoom(false);
+  });
+  stage.addEventListener("pointerup", function (event) {
+    if (!drag || event.pointerId !== drag.id) return;
+    var moved = drag.moved;
+    drag = null;
+    var img = zoomableMedia();
+    if (img) img.classList.remove("is-dragging");
+    if (moved) {
+      // 끌기를 마친 손가락·마우스가 사진 밖에서 떨어져도 창이 닫히지 않게 한다.
+      suppressClick = true;
+      setTimeout(function () { suppressClick = false; }, 0);
+      return;
+    }
+    if (!img) return;
+    if (zoom.on) zoomOut();
+    else zoomIn(img, event.clientX, event.clientY);
+  });
+  stage.addEventListener("pointercancel", function () {
+    drag = null;
+    var img = zoomableMedia();
+    if (img) img.classList.remove("is-dragging");
+  });
+  window.addEventListener("resize", function () { if (zoom.on) resetZoom(); });
 
   function isPlainClick(event) {
     return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
