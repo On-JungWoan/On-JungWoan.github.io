@@ -1,0 +1,2577 @@
+# 캄보디아 여행 media; keys preserve the original iPhone photo numbers.
+# 새 사진은 assets/images/posts/cambodia-2024/ (원본 EXIF 없음), 기존 글 사진은 기존 폴더를 그대로 쓴다.
+
+"5041":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5041.jpg
+  width: 1200
+  height: 1600
+  alt: "새벽의 인천국제공항 출국장"
+"5232":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5232.jpg
+  width: 1600
+  height: 1600
+  alt: "비엣젯 항공 탑승권"
+"5043":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5043.jpg
+  width: 1600
+  height: 1600
+  alt: "비엣젯 항공 좌석 간격"
+"5044":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5044.jpg
+  width: 1600
+  height: 1600
+  alt: "비엣젯 항공 기내 좌석"
+"5046":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5046.jpg
+  width: 1600
+  height: 1600
+  alt: "이륙 전 창밖으로 보이는 새벽 활주로"
+"5048":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5048.jpg
+  width: 1600
+  height: 1600
+  alt: "창밖으로 보이는 비행기 날개와 구름"
+"5054":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5054.jpg
+  width: 1600
+  height: 1600
+  alt: "하노이 노이바이 공항 터미널 앞"
+"5055":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5055.jpg
+  width: 1600
+  height: 1600
+  alt: "노이바이 공항 주차장"
+"5056":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5056.png
+  width: 1242
+  height: 2688
+  alt: "공항에서 하노이 시내까지 택시 경로"
+"5060":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5060.jpg
+  width: 1600
+  height: 1600
+  alt: "호치민 유적지의 건물 처마"
+"5089":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5089.jpg
+  width: 1600
+  height: 1600
+  alt: "호치민 박물관"
+"5077":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5077.jpg
+  width: 1600
+  height: 1600
+  alt: "한기둥 사원"
+"5079":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5079.jpg
+  width: 1600
+  height: 1600
+  alt: "한기둥 사원 주변 정원"
+"5083":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5083.jpg
+  width: 1600
+  height: 1600
+  alt: "호치민 유적지 안의 길"
+"5085":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5085.jpg
+  width: 1600
+  height: 1600
+  alt: "호치민 묘"
+"5121":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5121.jpg
+  width: 1600
+  height: 1600
+  alt: "하노이의 커다란 고목"
+"5090":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5090.jpg
+  width: 1600
+  height: 1600
+  alt: "붉은 깃발이 걸린 나무들"
+"5095":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5095.jpg
+  width: 1600
+  height: 1600
+  alt: "지나가다 본 관공서 건물"
+"5101":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5101.jpg
+  width: 1600
+  height: 1600
+  alt: "바딘 광장 잔디밭"
+"5115":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5115.jpg
+  width: 1600
+  height: 1600
+  alt: "바딘 광장과 호치민 묘"
+"5112":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5112.jpg
+  width: 1600
+  height: 1600
+  alt: "바딘 광장의 깃대와 호치민 묘"
+"5125":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5125.jpg
+  width: 1600
+  height: 1600
+  alt: "꽌탄사당 정문"
+"5129":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5129.jpg
+  width: 1600
+  height: 1600
+  alt: "꽌탄사당 입구"
+"5132":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5132.jpg
+  width: 1600
+  height: 1600
+  alt: "꽌탄사당 안의 거대한 동상"
+"5137":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5137.jpg
+  width: 1600
+  height: 1600
+  alt: "꽌탄사당 안의 제단"
+"5144":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5144.jpg
+  width: 1600
+  height: 1600
+  alt: "쩐꾸옥 사원의 붉은 석탑"
+"5154":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5154.jpg
+  width: 1600
+  height: 1600
+  alt: "호숫가의 야자수"
+"5167":
+  type: image
+  src: /assets/images/posts/cam_hanoi/IMG_5167.jpg
+  width: 1600
+  height: 1600
+  alt: "하노이 공항 활주로의 비엣젯 비행기"
+"5172":
+  type: image
+  src: /assets/images/posts/cam_enter/IMG_5172.jpg
+  width: 1600
+  height: 1600
+  alt: "해 질 무렵 하노이 공항 활주로"
+"5170":
+  type: image
+  src: /assets/images/posts/cam_enter/IMG_5170.jpg
+  width: 1600
+  height: 1600
+  alt: "하노이 공항 출발 안내 전광판"
+"5173":
+  type: image
+  src: /assets/images/posts/cam_enter/IMG_5173.jpg
+  width: 1600
+  height: 1600
+  alt: "캄보디아 입국 서류"
+"5233":
+  type: image
+  src: /assets/images/posts/cam_enter/IMG_5233.jpg
+  width: 1600
+  height: 1600
+  alt: "여권에 붙은 캄보디아 비자"
+"5174":
+  type: image
+  src: /assets/images/posts/cam_enter/IMG_5174.jpg
+  width: 1600
+  height: 1600
+  alt: "밤의 씨엠립 공항 간판"
+"5175":
+  type: image
+  src: /assets/images/posts/cam_enter/IMG_5175.jpg
+  width: 1600
+  height: 1600
+  alt: "씨엠립 공항 터미널 야경"
+"5169":
+  type: image
+  src: /assets/images/posts/cam_enter/IMG_5169.jpg
+  width: 265
+  height: 190
+  alt: "초록색 툭툭"
+"5180":
+  type: image
+  src: /assets/images/posts/cam_enter/IMG_5180.jpg
+  width: 1600
+  height: 1600
+  alt: "툭툭을 타고 달리는 밤길"
+"5192":
+  type: image
+  src: /assets/images/posts/cam_enter/IMG_5192.jpg
+  width: 1600
+  height: 1600
+  alt: "툭툭에서 본 밤길"
+"5202":
+  type: image
+  src: /assets/images/posts/cam_enter/IMG_5202.jpg
+  width: 1600
+  height: 1600
+  alt: "조명이 켜진 도로"
+"5228":
+  type: image
+  src: /assets/images/posts/cam_enter/IMG_5228.jpg
+  width: 1600
+  height: 1600
+  alt: "오토바이가 많은 씨엠립 밤거리"
+"5219":
+  type: image
+  src: /assets/images/posts/cam_enter/IMG_5219.jpg
+  width: 1600
+  height: 1600
+  alt: "씨엠립 시내 야경"
+"5222":
+  type: image
+  src: /assets/images/posts/cam_enter/IMG_5222.jpg
+  width: 1600
+  height: 1600
+  alt: "노점이 늘어선 밤거리"
+"5208":
+  type: image
+  src: /assets/images/posts/cam_enter/IMG_5208.jpg
+  width: 1600
+  height: 1600
+  alt: "조명이 비추는 대형 초상화"
+"5197":
+  type: image
+  src: /assets/images/posts/cam_enter/IMG_5197.jpg
+  width: 1600
+  height: 1600
+  alt: "도로변의 삼성 광고판"
+"5232s":
+  type: image
+  src: /assets/images/posts/cam_enter/IMG_5232.png
+  width: 368
+  height: 448
+  alt: "씨엠립의 시장이 되었다는 앱 알림"
+"5234":
+  type: image
+  src: /assets/images/posts/cam_enter/IMG_5234.jpg
+  width: 1600
+  height: 1600
+  alt: "첫날 숙소 침대"
+"5235":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5235.webp
+  width: 1280
+  height: 1280
+  alt: "주유소에 세운 오토바이"
+"5243":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5243.webp
+  width: 1280
+  height: 1280
+  alt: "새벽의 앙코르 가는 길"
+"5255":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5255.webp
+  width: 1280
+  height: 1280
+  alt: "앙코르 와트 입구의 사자 석상"
+"5262":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5262.webp
+  width: 1280
+  height: 1280
+  alt: "새벽의 앙코르 와트 서쪽 입구"
+"5274":
+  type: video
+  src: /assets/images/posts/cambodia-2024/img-5274.mp4
+  poster: /assets/images/posts/cambodia-2024/img-5274-poster.webp
+  width: 720
+  height: 1280
+  alt: "앙코르 와트로 걸어가는 사람들"
+"5287":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5287.webp
+  width: 1280
+  height: 1280
+  alt: "일출 무렵 앙코르 와트 실루엣"
+"5291":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5291.webp
+  width: 1280
+  height: 1280
+  alt: "야자수 사이로 보이는 앙코르 와트 실루엣"
+"5298":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5298.webp
+  width: 1280
+  height: 1280
+  alt: "앙코르 와트 앞에 모인 사람들"
+"5300":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5300.webp
+  width: 1280
+  height: 1280
+  alt: "일출을 보러 온 사람들과 앙코르 와트"
+"5284":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5284.webp
+  width: 1280
+  height: 1280
+  alt: "돌바닥에 누워 있는 개"
+"5320":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5320.webp
+  width: 1280
+  height: 1280
+  alt: "앙코르 와트 1층 회랑의 부조"
+"5321":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5321.webp
+  width: 1280
+  height: 1280
+  alt: "회랑 벽면을 가득 채운 부조"
+"5318":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5318.webp
+  width: 1280
+  height: 1280
+  alt: "돌 창살 사이로 보이는 바깥 풍경"
+"5397":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5397.webp
+  width: 1280
+  height: 1280
+  alt: "햇빛이 들어오는 돌 창살"
+"5325":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5325.webp
+  width: 1280
+  height: 1280
+  alt: "앙코르 와트 안쪽 마당"
+"5350":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5350.webp
+  width: 1280
+  height: 1280
+  alt: "중앙탑으로 올라가는 계단"
+"5363":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5363.webp
+  width: 1280
+  height: 1280
+  alt: "가까이서 본 중앙탑"
+"5374":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5374.webp
+  width: 1280
+  height: 1280
+  alt: "앙코르 와트 중앙탑"
+"5384":
+  type: video
+  src: /assets/images/posts/cambodia-2024/img-5384.mp4
+  poster: /assets/images/posts/cambodia-2024/img-5384-poster.webp
+  width: 720
+  height: 1280
+  alt: "위층 회랑과 중앙탑"
+"5367":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5367.webp
+  width: 1280
+  height: 1280
+  alt: "숲 위로 떠오른 해"
+"5379":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5379.webp
+  width: 1280
+  height: 1280
+  alt: "앙코르 와트 위층에서 본 풍경"
+"5390":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5390.webp
+  width: 1280
+  height: 1280
+  alt: "주황색 천을 두른 불상"
+"5404":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5404.webp
+  width: 1280
+  height: 1280
+  alt: "아침 햇빛을 받은 앙코르 와트"
+"5411":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5411.webp
+  width: 1280
+  height: 1280
+  alt: "멀리서 본 앙코르 와트"
+"5427":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5427.webp
+  width: 1280
+  height: 1280
+  alt: "아침으로 먹은 라면"
+"5430":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5430.webp
+  width: 1280
+  height: 1280
+  alt: "프라삿 크라반 안내석"
+"5436":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5436.webp
+  width: 1280
+  height: 1280
+  alt: "프라삿 크라반의 벽돌 탑"
+"5442":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5442.webp
+  width: 1280
+  height: 1280
+  alt: "벽돌 벽에 새긴 부조"
+"5441":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5441.webp
+  width: 1280
+  height: 1280
+  alt: "문틀에 새겨진 크메르 문자"
+"5439":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5439.webp
+  width: 1280
+  height: 1280
+  alt: "꼭대기가 뚫린 탑 내부"
+"5446":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5446.webp
+  width: 1280
+  height: 1280
+  alt: "스라 스랑 저수지"
+"5448":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5448.webp
+  width: 1280
+  height: 1280
+  alt: "반테이 크데이 입구"
+"5449":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5449.webp
+  width: 1280
+  height: 1280
+  alt: "반테이 크데이 입구의 얼굴 조각"
+"5455":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5455.webp
+  width: 1280
+  height: 1280
+  alt: "반테이 크데이 안쪽 통로"
+"5470":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5470.webp
+  width: 1280
+  height: 1280
+  alt: "돌 사이로 뻗은 나무뿌리"
+"5504":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5504.webp
+  width: 1280
+  height: 1280
+  alt: "타 프롬의 거대한 나무"
+"5511":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5511.webp
+  width: 1280
+  height: 1280
+  alt: "사원 위로 자란 나무"
+"5521":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5521.webp
+  width: 1280
+  height: 1280
+  alt: "돌 위에서 자란 나무뿌리"
+"5531":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5531.webp
+  width: 1280
+  height: 1280
+  alt: "나무에 덮인 타 프롬 사원"
+"5537":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5537.webp
+  width: 1280
+  height: 1280
+  alt: "나무뿌리가 감싼 타 프롬 건물"
+"5553":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5553.webp
+  width: 1280
+  height: 1280
+  alt: "무너진 돌무더기"
+"5571":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5571.webp
+  width: 1280
+  height: 1280
+  alt: "프레 룹의 붉은 벽돌 탑"
+"5578":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5578.webp
+  width: 1280
+  height: 1280
+  alt: "프레 룹 계단과 탑"
+"5590":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5590.webp
+  width: 1280
+  height: 1280
+  alt: "프레 룹 계단의 사자상"
+"5594":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5594.webp
+  width: 1280
+  height: 1280
+  alt: "프레 룹 꼭대기에서 본 숲"
+"5656":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5656.webp
+  width: 1280
+  height: 1280
+  alt: "타 솜 입구의 얼굴 조각"
+"5658":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5658.webp
+  width: 1280
+  height: 1280
+  alt: "나무가 감싸고 자란 타 솜의 문"
+"5666":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5666.webp
+  width: 1280
+  height: 1280
+  alt: "니악 포안으로 가는 나무다리"
+"5671":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5671.webp
+  width: 1280
+  height: 1280
+  alt: "넓은 저수지"
+"5697":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5697.webp
+  width: 1280
+  height: 1280
+  alt: "연못 가운데 있는 니악 포안"
+"5732":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5732.webp
+  width: 1280
+  height: 1280
+  alt: "프레아 칸 입구 다리의 석상들"
+"5737":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5737.webp
+  width: 1280
+  height: 1280
+  alt: "프레아 칸 입구"
+"5749":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5749.webp
+  width: 1280
+  height: 1280
+  alt: "프레아 칸 중심부의 스투파"
+"5753":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5753.webp
+  width: 1280
+  height: 1280
+  alt: "일렬로 이어진 문"
+"5757":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5757.webp
+  width: 1280
+  height: 1280
+  alt: "앙코르 톰 성문"
+"5767":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5767.webp
+  width: 1280
+  height: 1280
+  alt: "바이욘"
+"5773":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5773.webp
+  width: 1280
+  height: 1280
+  alt: "얼굴 탑이 모여 있는 바이욘"
+"5779":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5779.webp
+  width: 1280
+  height: 1280
+  alt: "가까이서 본 바이욘"
+"5830":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5830.webp
+  width: 1280
+  height: 1280
+  alt: "바이욘 전경"
+"5840":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5840.webp
+  width: 1280
+  height: 1280
+  alt: "바푸온"
+"5853":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5853.webp
+  width: 1280
+  height: 1280
+  alt: "바푸온 위에서 내려다본 풍경"
+"5874":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5874.webp
+  width: 1280
+  height: 1280
+  alt: "바푸온 옆모습"
+"5886":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5886.webp
+  width: 1280
+  height: 1280
+  alt: "길가의 원숭이들"
+"5898":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5898.webp
+  width: 1280
+  height: 1280
+  alt: "의자 위에 누운 숙소 고양이"
+"5901":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5901.webp
+  width: 1280
+  height: 1280
+  alt: "저녁과 함께 마신 맥주"
+"5903":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-5903.webp
+  width: 1280
+  height: 1280
+  alt: "저녁 식사"
+"6251":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6251.PNG
+  width: 1242
+  height: 1579
+  alt: "씨엠립에서 프놈쿨렌, 캄퐁 플럭으로 가는 경로 지도"
+"5912":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5912.JPG
+  width: 1600
+  height: 1600
+  alt: "빌린 오토바이 계기판"
+"5908":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5908.JPG
+  width: 1600
+  height: 1600
+  alt: "숙소 고양이들"
+"5910":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5910.JPG
+  width: 1600
+  height: 1600
+  alt: "시내를 벗어난 한적한 도로"
+"5911":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5911.JPG
+  width: 1600
+  height: 1600
+  alt: "야자수가 늘어선 도로"
+"5914":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5914.JPG
+  width: 1600
+  height: 1600
+  alt: "멀리 보이는 쿨렌 산"
+"5915":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5915.JPG
+  width: 1600
+  height: 1600
+  alt: "쿨렌 산으로 가는 흙길"
+"5916":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5916.JPG
+  width: 1600
+  height: 1600
+  alt: "흙길 주변 들판"
+"5917":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5917.JPG
+  width: 1600
+  height: 1600
+  alt: "숲 사이로 난 흙길"
+"jungle":
+  type: image
+  src: /assets/images/posts/cam_siem_2/jungle.jpg
+  width: 595
+  height: 386
+  alt: "정글 길 참고 이미지"
+"5921":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5921.JPG
+  width: 1600
+  height: 1600
+  alt: "프놈쿨렌 국립공원 안내 지도"
+"5924":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5924.JPG
+  width: 1600
+  height: 1600
+  alt: "어메이징 클리프에서 본 숲"
+"5930":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5930.JPG
+  width: 1600
+  height: 1600
+  alt: "어메이징 클리프 아래로 펼쳐진 정글"
+"5932":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5932.JPG
+  width: 1600
+  height: 1600
+  alt: "절벽 앞에서 본 풍경"
+"5940":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5940.JPG
+  width: 1600
+  height: 1600
+  alt: "절벽 끝 바위"
+"5929":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5929.JPG
+  width: 1600
+  height: 1600
+  alt: "절벽 위 바위 지대"
+"5934":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5934.JPG
+  width: 1600
+  height: 1600
+  alt: "어메이징 클리프 절벽"
+"5952":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5952.JPG
+  width: 1600
+  height: 1600
+  alt: "1000개 링가 계곡 가는 길"
+"5953":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5953.JPG
+  width: 1600
+  height: 1600
+  alt: "1000개 링가 계곡 표지판"
+"5965":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5965.JPG
+  width: 1600
+  height: 1600
+  alt: "링가 계곡의 물길"
+"5954":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5954.JPG
+  width: 1600
+  height: 1600
+  alt: "물속에 새겨진 링가"
+"5972":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5972.JPG
+  width: 1600
+  height: 1600
+  alt: "계곡 바닥의 링가 조각"
+"5973":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5973.JPG
+  width: 1600
+  height: 1600
+  alt: "첫 번째 작은 폭포"
+"5975":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5975.JPG
+  width: 1600
+  height: 1600
+  alt: "바위 위로 흐르는 물"
+"5977":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5977.JPG
+  width: 1600
+  height: 1600
+  alt: "폭포로 내려가는 계단"
+"5981":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5981.JPG
+  width: 1600
+  height: 1600
+  alt: "멀리서 보이는 프놈 쿨렌 폭포"
+"5996":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_5996.JPG
+  width: 1600
+  height: 1600
+  alt: "프놈 쿨렌 폭포"
+"6015":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6015.JPG
+  width: 1600
+  height: 1600
+  alt: "햇빛이 비치는 폭포"
+"6019":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6019.JPG
+  width: 1600
+  height: 1600
+  alt: "폭포 물보라"
+"6022":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6022.JPG
+  width: 1600
+  height: 1600
+  alt: "프레아 앙 톰으로 올라가는 계단"
+"6024":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6024.JPG
+  width: 1600
+  height: 1600
+  alt: "글자가 새겨진 벽"
+"6032":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6032.JPG
+  width: 1600
+  height: 1600
+  alt: "부처님 발바닥 자국이 있는 곳"
+"6033":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6033.JPG
+  width: 1600
+  height: 1600
+  alt: "지폐가 놓인 부처님 발바닥 자국"
+"6037":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6037.JPG
+  width: 1600
+  height: 1600
+  alt: "거대한 바위 아래 사원"
+"6041":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6041.JPG
+  width: 1600
+  height: 1600
+  alt: "바위 아래 기도 공간"
+"6043":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6043.JPG
+  width: 1600
+  height: 1600
+  alt: "바위 위로 올라가는 계단"
+"6044":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6044.JPG
+  width: 1600
+  height: 1600
+  alt: "사원에서 내려다본 숲"
+"6046":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6046.JPG
+  width: 1600
+  height: 1600
+  alt: "바위를 깎아 만든 와불상"
+"6049":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6049.JPG
+  width: 1600
+  height: 1600
+  alt: "와불상 얼굴"
+"6050":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6050.JPG
+  width: 1600
+  height: 1600
+  alt: "와불상과 작은 불상들"
+"6057":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6057.JPG
+  width: 1600
+  height: 1600
+  alt: "거대한 바위 위의 목조 건물"
+"6061":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6061.JPG
+  width: 1600
+  height: 1600
+  alt: "바위 위에 지은 막사"
+"6067":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6067.JPG
+  width: 1600
+  height: 1600
+  alt: "사원 바닥에 누운 개"
+"6070":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6070.JPG
+  width: 1600
+  height: 1600
+  alt: "하산길 풍경"
+"6081":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6081.JPG
+  width: 1600
+  height: 1600
+  alt: "캄퐁 플럭 가는 길의 마을"
+"6084":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6084.JPG
+  width: 1600
+  height: 1600
+  alt: "마을 흙길"
+"6085":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6085.JPG
+  width: 1600
+  height: 1600
+  alt: "선착장의 보트들"
+"6091":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6091.PNG
+  width: 1242
+  height: 1706
+  alt: "캄퐁 플럭 위치 지도"
+"6101":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6101.JPG
+  width: 1600
+  height: 1600
+  alt: "멀리 보이는 수상가옥"
+"6104":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6104.JPG
+  width: 1600
+  height: 1600
+  alt: "보트에서 본 수상가옥"
+"6105":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6105.JPG
+  width: 1600
+  height: 1600
+  alt: "물가의 수상가옥들"
+"6148":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6148.JPG
+  width: 1600
+  height: 1600
+  alt: "캄퐁 플럭 마을의 사원"
+"6122":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6122.JPG
+  width: 1600
+  height: 1600
+  alt: "건기의 캄퐁 플럭 마을"
+"6126":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6126.JPG
+  width: 1600
+  height: 1600
+  alt: "높은 기둥 위에 지은 집들"
+"6121":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6121.JPG
+  width: 1600
+  height: 1600
+  alt: "투어 안내 책자"
+"6144":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6144.JPG
+  width: 1600
+  height: 1600
+  alt: "2층 구조의 수상가옥"
+"6132":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6132.JPG
+  width: 1600
+  height: 1600
+  alt: "집 1층 공간"
+"6134":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6134.JPG
+  width: 1600
+  height: 1600
+  alt: "쌓아 둔 장작"
+"6135":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6135.JPG
+  width: 1600
+  height: 1600
+  alt: "집 아래 생활 공간"
+"6137":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6137.JPG
+  width: 1600
+  height: 1600
+  alt: "마을 교회"
+"6140":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6140.JPG
+  width: 1600
+  height: 1600
+  alt: "물이 차오르는 높이를 설명하는 가이드"
+"6141":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6141.JPG
+  width: 1600
+  height: 1600
+  alt: "마을 게스트 하우스"
+"6143":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6143.JPG
+  width: 1600
+  height: 1600
+  alt: "기둥 집 사이 길"
+"6145":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6145.JPG
+  width: 1600
+  height: 1600
+  alt: "마을 건물"
+"6154":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6154.PNG
+  width: 1242
+  height: 1780
+  alt: "맹그로브 숲 위치 지도"
+"6157":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6157.JPG
+  width: 1600
+  height: 1600
+  alt: "톤레삽 호수 위 보트"
+"6177":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6177.JPG
+  width: 1200
+  height: 1600
+  alt: "맹그로브 숲"
+"6196":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6196.JPG
+  width: 1600
+  height: 1600
+  alt: "노 젓는 배와 톤레삽 호수"
+"6203":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6203.JPG
+  width: 1600
+  height: 1600
+  alt: "호수 한가운데 식당"
+"6206":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6206.JPG
+  width: 1600
+  height: 1600
+  alt: "식당 메뉴판"
+"6207":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6207.JPG
+  width: 1600
+  height: 1600
+  alt: "식당 메뉴판"
+"6204":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6204.JPG
+  width: 1600
+  height: 1600
+  alt: "식당의 마스코트"
+"6209":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6209.JPG
+  width: 1600
+  height: 1600
+  alt: "아목 커리"
+"6210":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6210.JPG
+  width: 1600
+  height: 1600
+  alt: "돼지고기 튀김"
+"6220":
+  type: video
+  src: /assets/images/posts/cam_siem_2/IMG_6220.mp4
+  poster: /assets/images/posts/cam_siem_2/IMG_6220-poster.webp
+  width: 720
+  height: 1280
+  alt: "일몰 명당으로 이동하는 배들"
+"6221":
+  type: video
+  src: /assets/images/posts/cam_siem_2/IMG_6221.mp4
+  poster: /assets/images/posts/cam_siem_2/IMG_6221-poster.webp
+  width: 720
+  height: 1280
+  alt: "톤레삽 호수 일몰"
+"6224":
+  type: video
+  src: /assets/images/posts/cam_siem_2/IMG_6224.mp4
+  poster: /assets/images/posts/cam_siem_2/IMG_6224-poster.webp
+  width: 720
+  height: 1280
+  alt: "톤레삽 호수 일몰"
+"6244":
+  type: image
+  src: /assets/images/posts/cam_siem_2/IMG_6244.JPG
+  width: 1600
+  height: 1600
+  alt: "해가 진 뒤 어두워진 선착장"
+"6252":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6252.webp
+  width: 1280
+  height: 1280
+  alt: "씨엠립에서 바탐방으로 가는 버스표"
+"6254":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6254.webp
+  width: 1280
+  height: 1280
+  alt: "숙소 고양이"
+"6259":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6259.webp
+  width: 1280
+  height: 1280
+  alt: "툭툭을 타고 터미널로 가는 길"
+"6261":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6261.webp
+  width: 1280
+  height: 1280
+  alt: "툭툭에서 본 씨엠립 거리"
+"6262":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6262.webp
+  width: 1280
+  height: 1280
+  alt: "버스 회사 사무실"
+"6268":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6268.webp
+  width: 1280
+  height: 1280
+  alt: "바탐방 시내 거리"
+"6269":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6269.webp
+  width: 1280
+  height: 1280
+  alt: "바탐방 숙소 방"
+"6270":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6270.webp
+  width: 1280
+  height: 1280
+  alt: "은행에서 바꾼 현금과 영수증"
+"6303":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6303.webp
+  width: 1280
+  height: 1280
+  alt: "선로 위의 대나무 기차"
+"6274":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6274.webp
+  width: 1280
+  height: 1280
+  alt: "대나무 기차를 타고 달리는 선로"
+"6277":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6277.webp
+  width: 1280
+  height: 1280
+  alt: "대나무 기차를 선로에서 들어 내리는 모습"
+"6279":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6279.webp
+  width: 1280
+  height: 1280
+  alt: "선로에서 바퀴 축을 빼는 모습"
+"6281":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6281.webp
+  width: 1280
+  height: 1280
+  alt: "맞은편에서 지나가는 대나무 기차"
+"6285":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6285.webp
+  width: 1280
+  height: 1280
+  alt: "대나무 기차를 다시 선로에 올리는 모습"
+"6300":
+  type: video
+  src: /assets/images/posts/cambodia-2024/img-6300.mp4
+  poster: /assets/images/posts/cambodia-2024/img-6300-poster.webp
+  width: 720
+  height: 1280
+  alt: "대나무 기차에서 본 들판"
+"6302":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6302.webp
+  width: 1280
+  height: 1280
+  alt: "중간 정류장의 천막"
+"6308":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6308.webp
+  width: 1280
+  height: 1280
+  alt: "선로 옆 논"
+"6321":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6321.webp
+  width: 1280
+  height: 1280
+  alt: "국도와 만나는 철길 건널목"
+"6322":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6322.webp
+  width: 1280
+  height: 1280
+  alt: "건널목 신호등과 국도"
+"6326":
+  type: video
+  src: /assets/images/posts/cambodia-2024/img-6326.mp4
+  poster: /assets/images/posts/cambodia-2024/img-6326-poster.webp
+  width: 720
+  height: 1280
+  alt: "선로 옆을 걷는 소"
+"6327":
+  type: video
+  src: /assets/images/posts/cambodia-2024/img-6327.mp4
+  poster: /assets/images/posts/cambodia-2024/img-6327-poster.webp
+  width: 720
+  height: 1280
+  alt: "출발 지점으로 돌아오는 대나무 기차"
+"6330":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6330.webp
+  width: 1280
+  height: 1280
+  alt: "프놈 썸뻐으에서 내려다본 평야"
+"6331":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6331.webp
+  width: 1280
+  height: 1280
+  alt: "절벽과 불교 깃발"
+"6334":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6334.webp
+  width: 1280
+  height: 1280
+  alt: "주황색 천막 아래 불상"
+"6336":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6336.webp
+  width: 1280
+  height: 1280
+  alt: "얼굴이 네 개인 조각 기둥"
+"6339":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6339.webp
+  width: 1280
+  height: 1280
+  alt: "동굴 입구 표지판"
+"6341":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6341.webp
+  width: 1280
+  height: 1280
+  alt: "동굴 입구"
+"6343":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6343.webp
+  width: 1280
+  height: 1280
+  alt: "동굴 안의 불상"
+"6344":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6344.webp
+  width: 1280
+  height: 1280
+  alt: "유리관에 담긴 유골"
+"6350":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6350.webp
+  width: 1280
+  height: 1280
+  alt: "동굴 안으로 내려가는 계단"
+"6347":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6347.webp
+  width: 1280
+  height: 1280
+  alt: "동굴 천장의 구멍"
+"6353":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6353.webp
+  width: 1280
+  height: 1280
+  alt: "길가에 앉은 원숭이"
+"6370":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6370.webp
+  width: 1280
+  height: 1280
+  alt: "페트병을 들고 물을 마시는 원숭이"
+"6374":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6374.webp
+  width: 1280
+  height: 1280
+  alt: "서로 털을 골라 주는 원숭이들"
+"6377":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6377.webp
+  width: 1280
+  height: 1280
+  alt: "길에 드러누워 자는 원숭이"
+"6386":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6386.webp
+  width: 1280
+  height: 1280
+  alt: "정상의 금색 사원"
+"6388":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6388.webp
+  width: 1280
+  height: 1280
+  alt: "정상의 사당과 멀리 보이는 산"
+"6389":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6389.webp
+  width: 1280
+  height: 1280
+  alt: "정상에서 내려다본 바탐방 평야"
+"6394":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6394.webp
+  width: 1280
+  height: 1280
+  alt: "해 질 무렵의 숲"
+"6398":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6398.webp
+  width: 1280
+  height: 1280
+  alt: "불상이 모셔진 정자"
+"6400":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6400.webp
+  width: 1280
+  height: 1280
+  alt: "산 아래로 내려가는 계단"
+"6403":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6403.webp
+  width: 1280
+  height: 1280
+  alt: "절벽에 새겨진 거대한 불상"
+"6408":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6408.webp
+  width: 1280
+  height: 1280
+  alt: "옆에서 본 절벽 불상"
+"6409":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6409.webp
+  width: 1280
+  height: 1280
+  alt: "박쥐 동굴이 있는 절벽"
+"6414":
+  type: video
+  src: /assets/images/posts/cambodia-2024/img-6414.mp4
+  poster: /assets/images/posts/cambodia-2024/img-6414-poster.webp
+  width: 720
+  height: 1280
+  alt: "박쥐를 기다리는 사람들"
+"6416":
+  type: video
+  src: /assets/images/posts/cambodia-2024/img-6416.mp4
+  poster: /assets/images/posts/cambodia-2024/img-6416-poster.webp
+  width: 720
+  height: 1280
+  alt: "동굴에서 쏟아져 나오는 박쥐 떼"
+"6419":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6419.webp
+  width: 1280
+  height: 1280
+  alt: "하늘로 줄지어 날아가는 박쥐 떼"
+"6421":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6421.webp
+  width: 1280
+  height: 1280
+  alt: "끝없이 이어지는 박쥐 떼"
+"6423":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6423.webp
+  width: 1280
+  height: 1280
+  alt: "밤에 조명을 받은 금색 동상"
+"6422":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6422.webp
+  width: 1280
+  height: 1280
+  alt: "로터리의 금색 동상"
+"6425":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6425.webp
+  width: 1280
+  height: 1280
+  alt: "저녁 식사"
+"6426":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6426.webp
+  width: 1280
+  height: 1280
+  alt: "저녁 식사로 나온 밥"
+"6430":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6430.webp
+  width: 1280
+  height: 1280
+  alt: "바탐방 원형 교차로의 동상"
+"6431":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6431.webp
+  width: 1280
+  height: 1280
+  alt: "막대기를 든 바탐방 상징 동상"
+"6433":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6433.webp
+  width: 1280
+  height: 1280
+  alt: "사원으로 가는 길"
+"6434":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6434.webp
+  width: 1280
+  height: 1280
+  alt: "바탐방 거리"
+"6441":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6441.webp
+  width: 960
+  height: 1280
+  alt: "왓 썸롱 크농의 법당"
+"6436":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6436.webp
+  width: 1280
+  height: 1280
+  alt: "왓 썸롱 크농의 탑"
+"6437":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6437.webp
+  width: 1280
+  height: 1280
+  alt: "나가 조각이 있는 탑"
+"6440":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6440.webp
+  width: 960
+  height: 1280
+  alt: "왓 썸롱 크농 법당 앞마당"
+"6444":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6444.webp
+  width: 1280
+  height: 1280
+  alt: "유적 안으로 들어가는 아이"
+"6445":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6445.webp
+  width: 1280
+  height: 1280
+  alt: "유적 입구의 아이들"
+"6449":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6449.webp
+  width: 1280
+  height: 1280
+  alt: "꽃을 건네주는 아이"
+"6450":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6450.webp
+  width: 1280
+  height: 1280
+  alt: "꽃을 건네주는 아이"
+"6451":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6451.webp
+  width: 1280
+  height: 1280
+  alt: "꽃을 건네주는 아이"
+"6452":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6452.webp
+  width: 1280
+  height: 1280
+  alt: "선물받은 꽃다발"
+"6455":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6455.webp
+  width: 1280
+  height: 1280
+  alt: "선물받은 꽃다발"
+"6457":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6457.webp
+  width: 1280
+  height: 1280
+  alt: "애플워치를 만져보는 아이"
+"6459":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6459.webp
+  width: 1280
+  height: 1280
+  alt: "애플워치를 만져보는 아이"
+"6446":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6446.webp
+  width: 1280
+  height: 1280
+  alt: "유적을 안내해 주는 아이들"
+"6456":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6456.webp
+  width: 1280
+  height: 1280
+  alt: "작은 제단을 보여주는 아이"
+"6447":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6447.webp
+  width: 1280
+  height: 1280
+  alt: "사원에서 만난 아이들"
+"6461":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6461.webp
+  width: 1280
+  height: 1280
+  alt: "썸롱 크농 킬링필드 기념탑"
+"6462":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6462.webp
+  width: 1280
+  height: 1280
+  alt: "기념탑 정면"
+"6465":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6465.webp
+  width: 1280
+  height: 1280
+  alt: "크메르 루주 관리자 동상"
+"6464":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6464.webp
+  width: 1280
+  height: 1280
+  alt: "킬링필드 안내판"
+"6466":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6466.webp
+  width: 1280
+  height: 1280
+  alt: "기념탑 하단의 음각 부조"
+"6467":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6467.webp
+  width: 1280
+  height: 1280
+  alt: "기념탑 하단의 음각 부조"
+"6463":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6463.webp
+  width: 1280
+  height: 1280
+  alt: "기념탑 안의 유골"
+"6468":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6468.webp
+  width: 1280
+  height: 1280
+  alt: "기념탑 창살 너머의 유골"
+"6474":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6474.webp
+  width: 1280
+  height: 1280
+  alt: "바닥에 누운 고양이"
+"6482":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6482.webp
+  width: 1280
+  height: 1280
+  alt: "고양이를 쓰다듬는 손"
+"6488":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6488.webp
+  width: 1280
+  height: 1280
+  alt: "왓 아익 프놈 입구"
+"6491":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6491.webp
+  width: 1242
+  height: 1242
+  alt: "왓 아익 프놈의 거대한 불상"
+"6493":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6493.webp
+  width: 1280
+  height: 1280
+  alt: "연못에 줄지어 선 석상들"
+"6498":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6498.webp
+  width: 1280
+  height: 1280
+  alt: "올려다본 거대한 불상"
+"6501":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6501.webp
+  width: 1280
+  height: 1280
+  alt: "아익 프놈 사원 유적"
+"6502":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6502.webp
+  width: 1280
+  height: 1280
+  alt: "무너진 아익 프놈 사원"
+"6508":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6508.webp
+  width: 1280
+  height: 1280
+  alt: "글자가 새겨진 돌"
+"6510":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6510.webp
+  width: 1280
+  height: 1280
+  alt: "유적 안쪽 문"
+"6511":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6511.webp
+  width: 1280
+  height: 1280
+  alt: "유적 옆 현대식 사원"
+"6512":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6512.webp
+  width: 1280
+  height: 1280
+  alt: "마당에 누운 개"
+"6514":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6514.webp
+  width: 1280
+  height: 1280
+  alt: "시소폰으로 가는 흙길"
+"6516":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6516.webp
+  width: 1280
+  height: 1280
+  alt: "끝없이 이어진 흙길"
+"6518":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6518.webp
+  width: 1280
+  height: 1280
+  alt: "나가 난간이 있는 계단"
+"6520":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6520.webp
+  width: 1280
+  height: 1280
+  alt: "꼭대기 정자로 올라가는 계단"
+"6525":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6525.webp
+  width: 1280
+  height: 1280
+  alt: "꼭대기 정자의 불상"
+"6524":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6524.webp
+  width: 1280
+  height: 1280
+  alt: "산 위에서 본 풍경"
+"6529":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6529.webp
+  width: 1280
+  height: 1280
+  alt: "산 중턱의 동굴 입구"
+"6530":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6530.webp
+  width: 1280
+  height: 1280
+  alt: "동굴 안"
+"6534":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6534.webp
+  width: 1280
+  height: 1280
+  alt: "시소폰 원형 교차로의 동상"
+"6535":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6535.webp
+  width: 1280
+  height: 1280
+  alt: "시소폰 시내"
+"6547":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6547.webp
+  width: 1280
+  height: 1280
+  alt: "점심으로 먹은 국"
+"6548":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6548.webp
+  width: 1280
+  height: 1280
+  alt: "점심으로 먹은 볶음면"
+"6549":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6549.webp
+  width: 1280
+  height: 1280
+  alt: "금색 사원의 입구"
+"6551":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6551.webp
+  width: 1280
+  height: 1280
+  alt: "금색 법당"
+"6552":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6552.webp
+  width: 1280
+  height: 1280
+  alt: "마당의 금색 탑들"
+"6554":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6554.webp
+  width: 1280
+  height: 1280
+  alt: "사원의 큰 탑"
+"6559":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6559.webp
+  width: 1280
+  height: 1280
+  alt: "프놈펜행 밴 티켓"
+"6560":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6560.webp
+  width: 1280
+  height: 1280
+  alt: "프사 낫 시장"
+"6562":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6562.webp
+  width: 1280
+  height: 1280
+  alt: "프사 낫 시계탑"
+"6565":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6565.webp
+  width: 1280
+  height: 1280
+  alt: "시장 입구의 과일 가게"
+"6567":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6567.webp
+  width: 1280
+  height: 1280
+  alt: "시장 안 옷 가게"
+"6582":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6582.webp
+  width: 1280
+  height: 1280
+  alt: "숙소 테라스"
+"6588":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6588.webp
+  width: 1280
+  height: 1280
+  alt: "점심으로 먹은 볶음 요리"
+"6592":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6592.webp
+  width: 1280
+  height: 1280
+  alt: "프놈펜행 밴 티켓"
+"6593":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6593.webp
+  width: 1280
+  height: 1280
+  alt: "툭툭에서 본 거리"
+"6594":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6594.webp
+  width: 1280
+  height: 1280
+  alt: "휴게소의 새장"
+"6596":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6596.webp
+  width: 1280
+  height: 1280
+  alt: "철창 안의 원숭이"
+"6599":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6599.webp
+  width: 1280
+  height: 1280
+  alt: "프놈펜 강변 야경"
+"6600":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6600.webp
+  width: 1280
+  height: 1280
+  alt: "강 건너편 건물들의 불빛"
+"6612":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6612.webp
+  width: 1280
+  height: 1280
+  alt: "숙소 근처 사원"
+"6617":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6617.webp
+  width: 1280
+  height: 1280
+  alt: "사원 법당과 불상"
+"6620":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6620.webp
+  width: 1280
+  height: 1280
+  alt: "사원 마당의 닭"
+"6621":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6621.webp
+  width: 1280
+  height: 1280
+  alt: "툭툭 안"
+"6623":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6623.webp
+  width: 1280
+  height: 1280
+  alt: "쯔엉 아엑 킬링필드 입구"
+"6624":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6624.webp
+  width: 1280
+  height: 1280
+  alt: "킬링필드 안내도"
+"6626":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6626.webp
+  width: 1280
+  height: 1280
+  alt: "오디오 가이드와 한국어 안내문"
+"6629":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6629.webp
+  width: 1280
+  height: 1280
+  alt: "당시 건물을 그린 안내판"
+"6632":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6632.webp
+  width: 1280
+  height: 1280
+  alt: "당시 건물을 그린 안내판"
+"6635":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6635.webp
+  width: 1280
+  height: 1280
+  alt: "울타리가 쳐진 집단 매장지"
+"6636":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6636.webp
+  width: 1280
+  height: 1280
+  alt: "집단 매장지"
+"6643":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6643.webp
+  width: 1280
+  height: 1280
+  alt: "땅속에서 나온 옷가지"
+"6650":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6650.webp
+  width: 1280
+  height: 1280
+  alt: "땅속에서 나온 치아"
+"6647":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6647.webp
+  width: 1280
+  height: 1280
+  alt: "팔찌로 뒤덮인 킬링 트리"
+"6648":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6648.webp
+  width: 1280
+  height: 1280
+  alt: "킬링 트리에 걸린 팔찌들"
+"6656":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6656.webp
+  width: 1280
+  height: 1280
+  alt: "쯔엉 아엑 위령탑"
+"6657":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6657.webp
+  width: 1280
+  height: 1280
+  alt: "위령탑 정면"
+"6660":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6660.webp
+  width: 1280
+  height: 1280
+  alt: "위령탑 안의 유골"
+"6666":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6666.webp
+  width: 1280
+  height: 1280
+  alt: "위령탑 안의 유골"
+"6667":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6667.webp
+  width: 1280
+  height: 1280
+  alt: "러시안 마켓 바깥 거리"
+"6668":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6668.webp
+  width: 1280
+  height: 1280
+  alt: "러시안 마켓 안"
+"6673":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6673.webp
+  width: 1280
+  height: 1280
+  alt: "뚜얼슬렝 학살 박물관 입구"
+"6676":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6676.webp
+  width: 1280
+  height: 1280
+  alt: "뚜얼슬렝 박물관 건물"
+"6680":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6680.webp
+  width: 1280
+  height: 1280
+  alt: "철제 침대가 남은 방"
+"6681":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6681.webp
+  width: 1280
+  height: 1280
+  alt: "방 벽에 걸린 사진"
+"6684":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6684.webp
+  width: 1280
+  height: 1280
+  alt: "수감자 규칙 안내판"
+"6692":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6692.webp
+  width: 1280
+  height: 1280
+  alt: "수감자들의 사진"
+"6695":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6695.webp
+  width: 1280
+  height: 1280
+  alt: "벽돌로 나눈 독방"
+"6700":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6700.webp
+  width: 1280
+  height: 1280
+  alt: "나무로 나눈 독방"
+"6701":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6701.webp
+  width: 1280
+  height: 1280
+  alt: "건물 바깥의 철조망"
+"6704":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6704.webp
+  width: 1280
+  height: 1280
+  alt: "박물관 마당의 위령비"
+"6708":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6708.webp
+  width: 1280
+  height: 1280
+  alt: "프놈펜 왕궁"
+"6711":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6711.webp
+  width: 1280
+  height: 1280
+  alt: "왕궁 입장권"
+"6714":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6714.webp
+  width: 1280
+  height: 1280
+  alt: "왕궁 안 건물"
+"6718":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6718.webp
+  width: 1280
+  height: 1280
+  alt: "왕궁 안 건물"
+"6726":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6726.webp
+  width: 1280
+  height: 1280
+  alt: "회랑의 라마야나 벽화"
+"6727":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6727.webp
+  width: 1280
+  height: 1280
+  alt: "길게 이어진 회랑 벽화"
+"6730":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6730.webp
+  width: 1280
+  height: 1280
+  alt: "왕궁 안 사원"
+"6733":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6733.webp
+  width: 1280
+  height: 1280
+  alt: "왕궁 안의 하얀 탑"
+"6736":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6736.webp
+  width: 1280
+  height: 1280
+  alt: "카펫 위에 누운 고양이"
+"6739":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6739.webp
+  width: 1280
+  height: 1280
+  alt: "그늘에서 자는 고양이"
+"6741":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6741.webp
+  width: 1280
+  height: 1280
+  alt: "왓 프놈 언덕"
+"6743":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6743.webp
+  width: 1280
+  height: 1280
+  alt: "왓 프놈의 하얀 탑"
+"6747":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6747.webp
+  width: 1280
+  height: 1280
+  alt: "왓 프놈 법당"
+"6748":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6748.webp
+  width: 1280
+  height: 1280
+  alt: "왓 프놈 법당 안"
+"6752":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6752.webp
+  width: 1280
+  height: 1280
+  alt: "프놈펜 중앙시장 앞"
+"6755":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6755.webp
+  width: 1280
+  height: 1280
+  alt: "중앙시장 돔 내부"
+"6756":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6756.webp
+  width: 1280
+  height: 1280
+  alt: "빌린 오토바이"
+"6757":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6757.webp
+  width: 1280
+  height: 1280
+  alt: "점심으로 먹은 볶음밥"
+"6758":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6758.webp
+  width: 1280
+  height: 1280
+  alt: "점심으로 먹은 팟타이"
+"6759":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6759.webp
+  width: 1280
+  height: 1280
+  alt: "프놈 따마오 입장권"
+"6766":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6766.webp
+  width: 1280
+  height: 1280
+  alt: "프놈 따마오 안내 지도"
+"6775":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6775.webp
+  width: 1280
+  height: 1280
+  alt: "말레이곰"
+"6776":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6776.webp
+  width: 1280
+  height: 1280
+  alt: "나무 구조물 위의 말레이곰"
+"6784":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6784.webp
+  width: 1280
+  height: 1280
+  alt: "울타리 안의 코끼리"
+"6786":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6786.webp
+  width: 1280
+  height: 1280
+  alt: "가까이서 본 코끼리"
+"6789":
+  type: video
+  src: /assets/images/posts/cambodia-2024/img-6789.mp4
+  poster: /assets/images/posts/cambodia-2024/img-6789-poster.webp
+  width: 720
+  height: 1280
+  alt: "몸에 흙을 끼얹는 코끼리"
+"6800":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6800.webp
+  width: 1280
+  height: 1280
+  alt: "철망 너머의 원숭이"
+"6803":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6803.webp
+  width: 1280
+  height: 1280
+  alt: "앉아서 먹이를 먹는 원숭이"
+"6808":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6808.webp
+  width: 1280
+  height: 1280
+  alt: "뿔이 큰 들소"
+"6812":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6812.webp
+  width: 1280
+  height: 1280
+  alt: "풀을 먹는 들소"
+"6815":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6815.webp
+  width: 1280
+  height: 1280
+  alt: "그늘에 누운 호랑이"
+"6816":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6816.webp
+  width: 1280
+  height: 1280
+  alt: "물가의 수달"
+"6817":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6817.webp
+  width: 1280
+  height: 1280
+  alt: "수달"
+"6820":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6820.webp
+  width: 1280
+  height: 1280
+  alt: "숲속의 사슴들"
+"6822":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6822.webp
+  width: 1280
+  height: 1280
+  alt: "누워 있는 사슴"
+"6826":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6826.webp
+  width: 1280
+  height: 1280
+  alt: "철망 너머의 타조"
+"6828":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6828.webp
+  width: 1280
+  height: 1280
+  alt: "입을 벌린 타조"
+"6832":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6832.webp
+  width: 1280
+  height: 1280
+  alt: "악어"
+"6834":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6834.webp
+  width: 1280
+  height: 1280
+  alt: "돌아가는 길의 호수"
+"6836":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6836.webp
+  width: 1280
+  height: 1280
+  alt: "프놈펜으로 돌아가는 도로"
+"6837":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6837.webp
+  width: 1280
+  height: 1280
+  alt: "프놈펜 버스 터미널"
+"6838":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6838.webp
+  width: 1280
+  height: 1280
+  alt: "버스 내부"
+"6841":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6841.webp
+  width: 1280
+  height: 1280
+  alt: "휴게소 앞 물가"
+"6843":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6843.webp
+  width: 1280
+  height: 1280
+  alt: "휴게소의 고양이"
+"6845":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6845.webp
+  width: 1280
+  height: 1280
+  alt: "망고 스무디"
+"6846":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6846.webp
+  width: 1280
+  height: 1280
+  alt: "점심 식사"
+"6850":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6850.webp
+  width: 1280
+  height: 1280
+  alt: "씨엠립 숙소 방"
+"6851":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6851.webp
+  width: 1280
+  height: 1280
+  alt: "APOPO 방문자 센터 입구"
+"6852":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6852.webp
+  width: 1280
+  height: 1280
+  alt: "전시된 지뢰들"
+"6854":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6854.webp
+  width: 1280
+  height: 1280
+  alt: "히어로랫 훈련 과정 안내"
+"6857":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6857.webp
+  width: 1280
+  height: 1280
+  alt: "베트남 전쟁 당시 미군의 캄보디아 폭격 지역 지도"
+"6858":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6858.webp
+  width: 1280
+  height: 1280
+  alt: "지뢰 탐지 쥐"
+"6861":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6861.webp
+  width: 1280
+  height: 1280
+  alt: "손 위의 지뢰 탐지 쥐"
+"6863":
+  type: video
+  src: /assets/images/posts/cambodia-2024/img-6863.mp4
+  poster: /assets/images/posts/cambodia-2024/img-6863-poster.webp
+  width: 720
+  height: 1280
+  alt: "모래밭에서 냄새를 찾는 쥐"
+"6866":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6866.webp
+  width: 1280
+  height: 1280
+  alt: "지뢰 탐지 쥐를 안고 찍은 사진"
+"6872":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6872.webp
+  width: 1280
+  height: 1280
+  alt: "앙코르 보타니컬 가든 입구"
+"6877":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6877.webp
+  width: 1280
+  height: 1280
+  alt: "보타니컬 가든 안내도"
+"6874":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6874.webp
+  width: 960
+  height: 1280
+  alt: "정원의 물길"
+"6887":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6887.webp
+  width: 1280
+  height: 1280
+  alt: "덩굴 터널 산책로"
+"6913":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6913.webp
+  width: 1280
+  height: 1280
+  alt: "햇빛이 드는 덩굴 터널"
+"6896":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6896.webp
+  width: 1280
+  height: 1280
+  alt: "울타리 안의 타조"
+"6899":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6899.webp
+  width: 1280
+  height: 1280
+  alt: "타조"
+"6934":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6934.webp
+  width: 1280
+  height: 1280
+  alt: "공작"
+"6936":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6936.webp
+  width: 1280
+  height: 1280
+  alt: "횃대에 앉은 공작들"
+"6945":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6945.webp
+  width: 1280
+  height: 1280
+  alt: "헬리코니아 꽃"
+"6950":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6950.webp
+  width: 1280
+  height: 1280
+  alt: "해 질 무렵의 정원"
+"6962":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6962.webp
+  width: 1280
+  height: 1280
+  alt: "등불이 걸린 강변 산책로"
+"6966":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6966.webp
+  width: 1280
+  height: 1280
+  alt: "강 위로 비친 등불"
+"6967":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6967.webp
+  width: 1280
+  height: 1280
+  alt: "2024 조형물"
+"6974":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6974.webp
+  width: 1280
+  height: 1280
+  alt: "밤의 거리"
+"6977":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6977.webp
+  width: 1280
+  height: 1280
+  alt: "펍 스트리트"
+"6982":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6982.webp
+  width: 1280
+  height: 1280
+  alt: "저녁 식사"
+"6983":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6983.webp
+  width: 1280
+  height: 1280
+  alt: "저녁 식사"
+"6987":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6987.webp
+  width: 1280
+  height: 1280
+  alt: "아침으로 먹은 볶음밥"
+"6988":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6988.webp
+  width: 1280
+  height: 1280
+  alt: "아침으로 먹은 국수"
+"6992":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6992.webp
+  width: 1280
+  height: 1280
+  alt: "앙코르 국립박물관 표와 오디오 가이드"
+"6993":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6993.webp
+  width: 1280
+  height: 1280
+  alt: "박물관 불상 전시실"
+"6995":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6995.webp
+  width: 1280
+  height: 1280
+  alt: "사자 석상"
+"6996":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6996.webp
+  width: 1280
+  height: 1280
+  alt: "얼굴 조각 전시"
+"6998":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-6998.webp
+  width: 1280
+  height: 1280
+  alt: "박물관 안뜰 수영장"
+"7001":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-7001.webp
+  width: 1280
+  height: 1280
+  alt: "공항으로 가는 길"
+"7003":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-7003.webp
+  width: 1280
+  height: 1280
+  alt: "씨엠립 앙코르 국제공항"
+"7006":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-7006.webp
+  width: 1280
+  height: 1280
+  alt: "공항 터미널 내부"
+"7007":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-7007.webp
+  width: 1280
+  height: 1280
+  alt: "공항 안의 금색 조형물"
+"7008":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-7008.webp
+  width: 1280
+  height: 1280
+  alt: "이륙하는 비행기 창밖"
+"7010":
+  type: image
+  src: /assets/images/posts/cambodia-2024/img-7010.webp
+  width: 1280
+  height: 1280
+  alt: "이륙하는 비행기 창밖"

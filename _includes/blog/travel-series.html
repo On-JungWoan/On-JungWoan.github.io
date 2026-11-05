@@ -14,7 +14,7 @@
       {%- if entry.title contains '] ' -%}{%- assign entry_label = entry.title | split: '] ' | first | remove_first: '[' -%}{%- endif -%}
       <li{% if entry.url == page.url %} class="is-current"{% endif %}>
         <a href="{{ entry.url | relative_url }}"{% if entry.url == page.url %} aria-current="page"{% endif %}>
-          {%- if entry.cover -%}<span class="travel-series__thumb" style="background-image: url('{{ entry.cover | relative_url }}'); background-position: {{ entry.cover_position | default: '50% 50%' }};" aria-hidden="true"></span>{%- endif -%}
+          {%- if entry.cover -%}{%- assign entry_thumb = site.data.media_thumbs[entry.cover] -%}<img class="travel-series__thumb" src="{{ entry_thumb.src | default: entry.cover | relative_url }}" alt="" loading="lazy" decoding="async" style="object-position: {{ entry.cover_position | default: '50% 50%' }};">{%- endif -%}
           <span class="travel-series__num">{{ entry_label }}</span>
           <span class="travel-series__title">{{ entry_title }}</span>
           {%- if entry.url == page.url -%}<span class="travel-series__badge">지금 읽는 글</span>{%- endif -%}

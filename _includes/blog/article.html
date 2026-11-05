@@ -14,7 +14,7 @@
     {% if page.reading_style == 'journal' or page.reading_style == 'travel' %}{% if page.title contains '] ' %}{% assign article_split_title = true %}{% endif %}{% endif %}
     {% assign article_hero = false %}
     {% if page.reading_style == 'travel' and page.cover %}{% assign article_hero = true %}{% endif %}
-    <header class="blog-article-header{% if article_hero %} blog-article-header--hero{% endif %}"{% if article_hero %} style="--hero-image: url('{{ page.cover | relative_url }}'); --hero-position: {{ page.cover_position | default: '50% 50%' }};"{% endif %}>
+    <header class="blog-article-header{% if article_hero %} blog-article-header--hero{% endif %}"{% if article_hero %} style="--hero-image: url('{{ page.cover | relative_url }}');{% assign hero_thumb = site.data.media_thumbs[page.cover] %}{% if hero_thumb %} --hero-image-sm: url('{{ hero_thumb.src | relative_url }}');{% endif %} --hero-position: {{ page.cover_position | default: '50% 50%' }};"{% endif %}>
       <h1 id="page-title" class="p-name" itemprop="headline">{% if article_split_title %}{% assign article_title_prefix = page.title | split: '] ' | first | append: '] ' %}<span class="journal-heading-series">{{ article_title_prefix | remove: '[' | remove: ']' | strip | escape }}</span>{{ page.title | remove_first: article_title_prefix | markdownify | remove: '<p>' | remove: '</p>' }}{% else %}{{ page.title | markdownify | remove: '<p>' | remove: '</p>' }}{% endif %}</h1>
       {% if page.excerpt %}<p class="blog-article-header__description" itemprop="description">{{ page.excerpt | markdownify | strip_html }}</p>{% endif %}
       <div class="blog-article-header__meta">

@@ -8,15 +8,8 @@
 @import "minimal-mistakes"; // main partials
 
 
-//  import fonts
-@import url('https://fonts.googleapis.com/css2?family=Actor&family=Overpass&display=swap');
-
-@import url('https://fonts.googleapis.com/css2?family=PT+Sans+Narrow&display=swap');
-
-@import url('https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css');
-
-@import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap');
-
+// 사이트 제목 글꼴(PT Sans Narrow)은 _includes/head/custom.html에서 <link>로 불러온다.
+// CSS @import는 main.css를 받은 뒤에야 요청이 시작돼 첫 화면을 늦추므로 쓰지 않는다.
 
 .site-title {
   font-family: 'PT Sans Narrow', sans-serif;

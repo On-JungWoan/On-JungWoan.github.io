@@ -159,6 +159,25 @@ Dir.glob("_data/*_media.yml").sort.each do |catalog_path|
   end
 end
 
+# 5. 모바일용 작은 사진 목록 (_data/media_thumbs.yml, scripts/make_thumbs.py) --------
+thumbs = File.exist?("_data/media_thumbs.yml") ? (load_yaml("_data/media_thumbs.yml") || {}) : {}
+thumbs.each do |src, thumb|
+  next unless thumb.is_a?(Hash) && thumb["src"]
+  local = unescape(thumb["src"].sub(%r{\A/}, ""))
+  error("_data/media_thumbs.yml", "작은 사진 파일이 없다: #{thumb['src']} (make thumbs)") unless File.exist?(local)
+end
+Dir.glob("_data/*_media.yml").sort.each do |catalog_path|
+  (load_yaml(catalog_path) || {}).each do |id, media|
+    next unless media.is_a?(Hash) && media["type"] != "video" && media["src"]
+    local = unescape(media["src"].sub(%r{\A/}, ""))
+    w = media["width"].to_f
+    h = media["height"].to_f
+    # make_thumbs.py와 같은 기준: 폭 800·높이 1067 안에 넣을 때 0.8배 이하로 줄어드는 사진만 작은 사진을 만든다
+    next if thumbs.key?(media["src"]) || !File.exist?(local) || w <= 0 || h <= 0 || [800 / w, 1067 / h].min > 0.8
+    warn_(catalog_path, "#{id}의 모바일용 작은 사진이 없다 (make thumbs)")
+  end
+end
+
 # 결과 ---------------------------------------------------------------------
 $warnings.each { |w| puts "[WARN]  #{w}" }
 $errors.each   { |e| puts "[ERROR] #{e}" }

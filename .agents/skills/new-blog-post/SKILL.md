@@ -98,6 +98,7 @@ cover_position: "50% 50%"
 - 사진은 `assets/images/posts/<series>/img-<번호>.webp`, 영상은 `img-<번호>.mp4`와 포스터 `img-<번호>-poster.webp`로 둔다. 번호는 원본 사진 번호를 그대로 쓴다.
 - 각 항목을 `media_catalog` 데이터 파일(예: `_data/oxford_diary_media.yml`)에 `type`, `src`, `width`, `height`, `alt`(영상은 `poster` 추가)로 등록한다.
 - `cover`에는 글을 대표할 사진 경로를, `cover_position`에는 표지에서 보일 위치를 쓴다. 표지는 글 위쪽과 글 끝 시리즈 카드에 쓰인다.
+- 사진·영상과 카탈로그를 다 넣었으면 `make thumbs`(= `python3 scripts/make_thumbs.py`, Pillow·PyYAML 필요)로 모바일용 작은 사진(`sm/<이름>.webp`, 폭 800px 안팎)과 `_data/media_thumbs.yml`을 갱신한다. 본문·표지·시리즈 카드는 작은 사진을 쓰고, 크게 보기만 원본을 쓴다. 빠뜨려도 원본으로 보이지만 모바일에서 느려진다.
 - 하루 일정 요약이 필요하면 `{% include blog/travel-day.html day="1" date="9월 7일 (월)" route="출발지|경유지|도착지" %}`를 쓴다.
 - 본문은 기존 글처럼 `<div class="diary-entry" markdown="1">`(세로 사진 중심이면 `diary-entry diary-entry--portrait`) 안에 `<div class="diary-entry__text" markdown="1">` 문단과 `{% include blog/media-gallery.html items="2723,2726" %}`를 두거나, ECCV 2026 일기처럼 `{% include blog/media-gallery.html ... %}` 바로 다음에 문단을 둔다. 두 방식 모두 사진 위·글 아래의 카드 하나로 보인다.
 

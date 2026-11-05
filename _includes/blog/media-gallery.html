@@ -7,19 +7,27 @@
       {% assign diary_items_left = gallery_items.size | minus: forloop.index0 %}
       {% assign diary_row_remaining = 2 %}
       {% if diary_items_left == 1 or diary_items_left == 3 %}{% assign diary_row_remaining = diary_items_left %}{% endif %}
+      {% comment %} sizes는 사진을 고르는 기준이다. 휴대폰에서는 2배 밀도면 충분하므로(3배 화면 포함)
+         한 장짜리 줄도 60vw로 적어 작은 사진(800px)을 고르게 한다. 크게 보기는 항상 원본이다. {% endcomment %}
+      {% case diary_row_remaining %}
+        {% when 1 %}{% assign diary_sizes = '(max-width: 860px) 60vw, 720px' %}
+        {% when 2 %}{% assign diary_sizes = '(max-width: 860px) 60vw, 440px' %}
+        {% else %}{% assign diary_sizes = '(max-width: 860px) 40vw, 300px' %}
+      {% endcase %}
       <div class="diary-gallery__row">
     {% endif %}
     {% assign media = gallery_catalog[media_id] %}
+    {% assign media_thumb = site.data.media_thumbs[media.src] %}
     {% assign diary_media_ratio = media.width | times: 1.0 | divided_by: media.height | round: 5 %}
     <figure class="diary-media" data-media-index="{{ media_id }}" style="--media-ratio: {{ diary_media_ratio }};">
       {% if media.type == 'video' %}
-        <video controls playsinline preload="none" poster="{{ media.poster | relative_url }}" width="{{ media.width }}" height="{{ media.height }}" aria-label="{{ media.alt | escape }}">
+        <video controls playsinline preload="none" {% assign poster_thumb = site.data.media_thumbs[media.poster] %}poster="{{ poster_thumb.src | default: media.poster | relative_url }}" width="{{ media.width }}" height="{{ media.height }}" aria-label="{{ media.alt | escape }}">
           <source src="{{ media.src | relative_url }}" type="video/mp4">
           <a href="{{ media.src | relative_url }}">영상 보기: {{ media.alt }}</a>
         </video>
       {% else %}
         <a href="{{ media.src | relative_url }}" aria-label="{{ media.alt | escape }} — 크게 보기">
-          <img src="{{ media.src | relative_url }}" alt="{{ media.alt | escape }}" width="{{ media.width }}" height="{{ media.height }}" loading="lazy" decoding="async">
+          {% if media_thumb %}<img src="{{ media_thumb.src | relative_url }}" srcset="{{ media_thumb.src | relative_url }} {{ media_thumb.width }}w, {{ media.src | relative_url }} {{ media.width }}w" sizes="{{ diary_sizes }}" alt="{{ media.alt | escape }}" width="{{ media.width }}" height="{{ media.height }}" loading="lazy" decoding="async">{% else %}<img src="{{ media.src | relative_url }}" alt="{{ media.alt | escape }}" width="{{ media.width }}" height="{{ media.height }}" loading="lazy" decoding="async">{% endif %}
         </a>
       {% endif %}
     </figure>
