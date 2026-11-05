@@ -3,7 +3,7 @@ title:  "[다이아토닉]코드의 기능 / 도미넌트 모션"
 excerpt: "코드 진행 공부"
 
 categories:
-  - life
+  - experiences
 tags:
   - [화성학]
 

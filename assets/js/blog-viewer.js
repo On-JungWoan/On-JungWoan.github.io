@@ -189,10 +189,14 @@
     }
     var link = node.querySelector("a");
     if (!link) return;
+    // 테마(Minimal Mistakes)는 .jpg·.JPG·.png 링크에 자기 사진 팝업을 따로 붙인다.
+    // 그대로 두면 이 뷰어 밑에 테마 팝업이 한 겹 더 열려서, 닫으면 같은 사진이 또 보인다.
+    // 캡처 단계에서 먼저 받아 이벤트를 멈추면 테마 팝업은 열리지 않는다.
     link.addEventListener("click", function (event) {
       if (!isPlainClick(event)) return;
       event.preventDefault();
+      event.stopImmediatePropagation();
       open(index, link);
-    });
+    }, true);
   });
 })();

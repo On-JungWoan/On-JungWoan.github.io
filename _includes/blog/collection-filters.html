@@ -10,7 +10,7 @@
       {% endfor %}
     </div>
   </nav>
-{% elsif page.taxonomy == 'projects' or page.taxonomy == 'experiences' or page.taxonomy == 'life' %}
+{% elsif page.taxonomy == 'projects' or page.taxonomy == 'experiences' %}
   {% assign category_series = site.data.blog_series | where: 'category', page.taxonomy %}
   {% assign visible_category_posts = site.categories[page.taxonomy] | where_exp: 'post', 'post.hidden != true' | sort: 'date' | reverse %}
   {% assign recent_series_keys = visible_category_posts | map: 'series' | compact | uniq %}
@@ -24,8 +24,6 @@
   {% capture series_category_url %}/categories/{{ page.taxonomy }}/{% endcapture %}
   {% if page.taxonomy == 'experiences' %}
     {% assign series_kind = '경험' %}
-  {% elsif page.taxonomy == 'life' %}
-    {% assign series_kind = '일상' %}
   {% else %}
     {% assign series_kind = '프로젝트' %}
   {% endif %}

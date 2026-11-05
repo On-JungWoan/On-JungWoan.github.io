@@ -29,7 +29,7 @@
 | B3 | 옛 홈 체인 | `old/` → `_layouts/newhome.html` → `_includes/portpolio/head.html` → `assets/css/portpolio.css`, `terminal.css`. 현재 메인과 무관 | A3과 함께 체인 전체 삭제 | 대기 |
 | B4 | 사용처 없는 대형 CSS·설정 | `assets/css/bootstrap.min.css`(134KB) 참조 없음. `staticman.yml`·`_config.yml`의 staticman/disqus/algolia 등 빈 설정(댓글은 utterances). `Rakefile`은 존재하지 않는 `test/`를 쓰는 테마 개발용. `package.json` 이름이 `minimal-mistakes` | 삭제 또는 실제 사용하는 값만 남기기 | 대기 |
 | B5 | 글 파일 관례 위반 | `a2j.md`(날짜 없음, 게시 안 됨), `posegpt copy.md`, 파일명·`date` 불일치 3건(`ddetr_to_tflite`, `pressit(1)`, `bison`) | 사용자 확인 후 정리. 공개 URL은 permalink로 고정돼 있어 파일명 변경은 안전 | 대기 |
-| B6 | 옛 카테고리 페이지 17개 | `_pages/categories/`에 새 key 9개와 옛 이름(DL_paper, Blog, cctv 등)이 공존. 옛 URL 유지 목적. `dalle.md`는 이전되지 않은 옛 형식이라 빈 목록을 보여줌. 모두 사이트맵에서는 제외(A1) | 옛 URL 유입이 있으면 유지, 없으면 새 카테고리로 redirect(`jekyll-redirect-from`은 GitHub Pages 허용 플러그인) | 대기 |
+| B6 | 옛 카테고리 페이지 17개 | `_pages/categories/`에 새 key 8개와 옛 이름(DL_paper, Blog, cctv 등)이 공존. 옛 URL 유지 목적. `dalle.md`는 이전되지 않은 옛 형식이라 빈 목록을 보여줌. 모두 사이트맵에서는 제외(A1) | 옛 URL 유입이 있으면 유지, 없으면 새 카테고리로 redirect(`jekyll-redirect-from`은 GitHub Pages 허용 플러그인) | 대기 |
 | B7 | 동작하지 않는 워크플로 | `.github/workflows/main.yml`(Auto Indexing)은 PR에만 실행되고 URL이 하드코딩돼 있으며 비밀값을 env로 넘기지 않는다 | 삭제하거나, 필요하면 push 시 변경된 글 URL을 보내도록 재작성 | 대기 |
 
 ## C. 성능·용량
