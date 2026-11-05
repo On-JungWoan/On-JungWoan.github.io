@@ -3,7 +3,18 @@ layout: default
 ---
 
 {% if page.blog %}
-  {% include blog/article.html %}
+  <main id="main" class="blog-shell blog-shell--post{% if page.toc %} blog-shell--toc{% endif %}">
+    {% include blog/sidebar.html %}
+    <div class="blog-archive">{% include blog/article.html in_shell=true %}</div>
+    {% if page.toc %}
+      <aside class="blog-toc-rail" aria-labelledby="blog-toc-rail-title">
+        <p id="blog-toc-rail-title" class="blog-toc-rail__title">이 글의 목차</p>
+        <nav class="toc" aria-labelledby="blog-toc-rail-title">
+          {% include toc.html sanitize=true html=content h_min=1 h_max=6 class="toc__menu" skip_no_ids=true %}
+        </nav>
+      </aside>
+    {% endif %}
+  </main>
 {% else %}
 {% comment %} {% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
   {% include page__hero.html %}

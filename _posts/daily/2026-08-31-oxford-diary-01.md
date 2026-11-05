@@ -12,7 +12,9 @@ date: 2026-08-31
 last_modified_at: 2026-09-06
 permalink: /experiences/oxford-diary-01/
 media_catalog: oxford_diary_media
-reading_style: journal
+reading_style: travel
+cover: /assets/images/posts/oxford-diary/img-2526.webp
+cover_position: "50% 30%"
 ---
 
 좋은 기회로, 9월부터 oxford의 victor 교수님 연구실에서 researcher로 연구를 하게 되었다. 3개월동안 oxford 생활을 하면서 있었던 일들을 가끔씩 일기처럼 적어보려고 한다. (매일은 게을러서 못쓸 것 같음)

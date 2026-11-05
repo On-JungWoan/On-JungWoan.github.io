@@ -5,7 +5,7 @@
 - key: undergrad
   label: 학부 개발일지
   period: "2022"
-  description: 학부 시절 ICT 인턴십과 개인 프로젝트를 하며 남긴 개발·공부 기록입니다. 웹·블로그 개발, 프로젝트 진행 과정, Python·SQL 등을 다룹니다.
+  description: 학부 시절 ICT 인턴십과 개인 프로젝트에서 남긴 개발·공부 기록. 웹·블로그 개발, 프로젝트 진행 과정, Python·SQL 등
   url: /blog/undergrad/
   sections:
     - web-development

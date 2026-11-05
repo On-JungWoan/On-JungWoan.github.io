@@ -4,7 +4,7 @@ title: 개발 일기장
 permalink: /blog/
 blog: true
 blog_home: true
-description: 논문 리뷰부터 구현 과정에서 배운 것까지, 공부하며 쌓아온 기록입니다.
+description: 논문 리뷰, 구현, 공부 기록
 ---
 {% assign visible_posts = site.posts | where_exp: 'post', 'post.hidden != true' %}
 {% assign main_posts = visible_posts | where_exp: 'post', 'post.blog_archive == nil' %}

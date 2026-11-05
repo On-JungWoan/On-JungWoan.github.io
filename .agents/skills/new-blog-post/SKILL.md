@@ -74,7 +74,9 @@ date: YYYY-MM-DD
 last_modified_at: YYYY-MM-DD
 permalink: /experiences/oxford-diary-NN/
 media_catalog: oxford_diary_media
-reading_style: journal
+reading_style: travel
+cover: /assets/images/posts/oxford-diary/img-<번호>.webp
+cover_position: "50% 50%"
 ---
 ```
 
@@ -91,11 +93,13 @@ reading_style: journal
 - `assets/images/posts/<slug>/`에 의미가 드러나는 파일명으로 저장한다(예: `method-overview.png`).
 - 본문에서는 `{{ '/assets/images/posts/<slug>/파일명' | relative_url }}`로 참조하고 한국어 대체 텍스트를 쓴다.
 
-사진 중심 연재(`reading_style: journal`):
+사진 중심 연재(`reading_style: travel`, 예: Oxford 일기·ECCV 2026 일기):
 
 - 사진은 `assets/images/posts/<series>/img-<번호>.webp`, 영상은 `img-<번호>.mp4`와 포스터 `img-<번호>-poster.webp`로 둔다. 번호는 원본 사진 번호를 그대로 쓴다.
 - 각 항목을 `media_catalog` 데이터 파일(예: `_data/oxford_diary_media.yml`)에 `type`, `src`, `width`, `height`, `alt`(영상은 `poster` 추가)로 등록한다.
-- 본문은 기존 글처럼 `<div class="diary-entry" markdown="1">`(세로 사진 중심이면 `diary-entry diary-entry--portrait`) 안에 `<div class="diary-entry__text" markdown="1">` 문단과 `{% include blog/media-gallery.html items="2723,2726" %}`를 둔다.
+- `cover`에는 글을 대표할 사진 경로를, `cover_position`에는 표지에서 보일 위치를 쓴다. 표지는 글 위쪽과 글 끝 시리즈 카드에 쓰인다.
+- 하루 일정 요약이 필요하면 `{% include blog/travel-day.html day="1" date="9월 7일 (월)" route="출발지|경유지|도착지" %}`를 쓴다.
+- 본문은 기존 글처럼 `<div class="diary-entry" markdown="1">`(세로 사진 중심이면 `diary-entry diary-entry--portrait`) 안에 `<div class="diary-entry__text" markdown="1">` 문단과 `{% include blog/media-gallery.html items="2723,2726" %}`를 두거나, ECCV 2026 일기처럼 `{% include blog/media-gallery.html ... %}` 바로 다음에 문단을 둔다. 두 방식 모두 사진 위·글 아래의 카드 하나로 보인다.
 
 공통:
 

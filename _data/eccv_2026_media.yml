@@ -1,0 +1,781 @@
+# ECCV 2026 일기 media; keys preserve the original iPhone photo numbers.
+# Web exports are resized and contain no original EXIF metadata.
+
+"2791":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2791.webp
+  width: 1200
+  height: 1600
+  alt: "새벽 버스 정류장에서 본 버스 창밖 풍경"
+"2793":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2793.webp
+  width: 1200
+  height: 1600
+  alt: "새벽 버스 창밖으로 보이는 우회 안내 표지판과 나무"
+"2796":
+  type: video
+  src: /assets/images/posts/eccv-2026/img-2796.mp4
+  poster: /assets/images/posts/eccv-2026/img-2796-poster.webp
+  width: 720
+  height: 1280
+  alt: "버스 창밖으로 보이는 들판 위의 일출"
+"2797":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2797.webp
+  width: 1200
+  height: 1600
+  alt: "런던 스탠스테드 공항의 환영 안내판"
+"2799":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2799.webp
+  width: 1200
+  height: 1600
+  alt: "공항에서 먹은 버거킹 햄버거"
+"2803":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2803.webp
+  width: 1200
+  height: 1600
+  alt: "모들린 공항에 서 있는 라이언에어 비행기"
+"2805":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2805.webp
+  width: 1200
+  height: 1600
+  alt: "모들린 공항 활주로를 걸어서 건너는 승객들"
+"2808":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2808.webp
+  width: 1200
+  height: 1600
+  alt: "공항 야외 테이블에 놓인 케밥과 음료"
+"2810":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2810.webp
+  width: 1200
+  height: 1600
+  alt: "밤의 말뫼 공항 터미널"
+"2815":
+  type: video
+  src: /assets/images/posts/eccv-2026/img-2815.mp4
+  poster: /assets/images/posts/eccv-2026/img-2815-poster.webp
+  width: 720
+  height: 1280
+  alt: "밤의 말뫼 운하와 불 켜진 건물들"
+"2819":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2819.webp
+  width: 1200
+  height: 1600
+  alt: "숙소에서 차린 저녁과 술잔"
+"2821":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2821.webp
+  width: 1200
+  height: 1600
+  alt: "연구실 형이 사 온 위스키 한 병"
+"2823":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2823.webp
+  width: 1200
+  height: 1600
+  alt: "붉은 벽돌로 지은 성문 건물"
+"2827":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2827.webp
+  width: 1200
+  height: 1600
+  alt: "높은 아치 천장과 금빛 제단이 있는 성당 내부"
+"2828":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2828.webp
+  width: 1200
+  height: 1600
+  alt: "벽화로 덮인 성당 천장과 샹들리에"
+"2832":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2832.webp
+  width: 1200
+  height: 1600
+  alt: "광장 앞의 화려한 붉은 벽돌 건물"
+"2838":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2838.webp
+  width: 1200
+  height: 1600
+  alt: "운하 보트 투어 배 안의 좌석과 가이드"
+"2850":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2850.webp
+  width: 1600
+  height: 1200
+  alt: "보트에서 바라본 운하 옆 건물들"
+"2842":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2842.webp
+  width: 1200
+  height: 1600
+  alt: "건물 사이로 멀리 보이는 터닝 토르소"
+"2863":
+  type: video
+  src: /assets/images/posts/eccv-2026/img-2863.mp4
+  poster: /assets/images/posts/eccv-2026/img-2863-poster.webp
+  width: 720
+  height: 1280
+  alt: "숙소 앞 바닷가 산책로"
+"2862":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2862.webp
+  width: 1200
+  height: 1600
+  alt: "숙소 앞 카약 셀프 대여기"
+"2866":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2866.webp
+  width: 1200
+  height: 1600
+  alt: "숙소 조식으로 먹은 스크램블 에그와 미트볼, 살라미"
+"2868":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2868.webp
+  width: 1200
+  height: 1600
+  alt: "학회장 가는 길의 유리 외벽 건물"
+"2872":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2872.webp
+  width: 1200
+  height: 1600
+  alt: "ECCV 2026 현수막이 걸린 말뫼 아레나"
+"2874":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2874.webp
+  width: 1200
+  height: 1600
+  alt: "ECCV 2026 학회 명찰"
+"2878":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2878.webp
+  width: 1200
+  height: 1600
+  alt: "워크샵 발표를 듣는 사람들"
+"2894":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2894.webp
+  width: 1200
+  height: 1600
+  alt: "이케아 매장 외관"
+"2896":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2896.webp
+  width: 1200
+  height: 1600
+  alt: "이케아 매장 입구"
+"2899":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2899.webp
+  width: 1200
+  height: 1600
+  alt: "이케아 셀프 서비스 창고 통로"
+"2902":
+  type: video
+  src: /assets/images/posts/eccv-2026/img-2902.mp4
+  poster: /assets/images/posts/eccv-2026/img-2902-poster.webp
+  width: 720
+  height: 1280
+  alt: "정원으로 가는 가로수 길"
+"2907":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2907.webp
+  width: 1200
+  height: 1600
+  alt: "키 큰 나무들이 늘어선 정원 산책로"
+"2908":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2908.webp
+  width: 1200
+  height: 1600
+  alt: "나무 사이로 보이는 초가지붕 건물"
+"2909":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2909.webp
+  width: 1200
+  height: 1600
+  alt: "울타리 쳐진 잔디밭과 큰 나무"
+"2910":
+  type: video
+  src: /assets/images/posts/eccv-2026/img-2910.mp4
+  poster: /assets/images/posts/eccv-2026/img-2910-poster.webp
+  width: 720
+  height: 1280
+  alt: "양쪽으로 나무가 늘어선 정원 길"
+"2915":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2915.webp
+  width: 1200
+  height: 1600
+  alt: "저녁 무렵 말뫼 번화가의 붉은 벽돌 건물들"
+"2918":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2918.webp
+  width: 1200
+  height: 1600
+  alt: "자전거가 지나가는 말뫼 시내 거리"
+"2934":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2934.webp
+  width: 1200
+  height: 1600
+  alt: "펍 테이블 위의 맥주 두 잔과 안주"
+"2936":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2936.webp
+  width: 1600
+  height: 1200
+  alt: "감자 요리와 고기 요리, 맥주"
+"2937":
+  type: video
+  src: /assets/images/posts/eccv-2026/img-2937.mp4
+  poster: /assets/images/posts/eccv-2026/img-2937-poster.webp
+  width: 720
+  height: 1280
+  alt: "탭에서 맥주를 따르는 모습"
+"2971":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2971.webp
+  width: 1200
+  height: 1600
+  alt: "헬싱보리로 가는 기차 창밖 풍경"
+"2968":
+  type: video
+  src: /assets/images/posts/eccv-2026/img-2968.mp4
+  poster: /assets/images/posts/eccv-2026/img-2968-poster.webp
+  width: 720
+  height: 1280
+  alt: "기차 창밖으로 보이는 스웨덴의 들판"
+"2977":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2977.webp
+  width: 1200
+  height: 1600
+  alt: "헬싱보리 시내의 붉은 벽돌 시계탑"
+"2979":
+  type: video
+  src: /assets/images/posts/eccv-2026/img-2979.mp4
+  poster: /assets/images/posts/eccv-2026/img-2979-poster.webp
+  width: 720
+  height: 1280
+  alt: "헬싱보리 시내 거리"
+"2980":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2980.webp
+  width: 1200
+  height: 1600
+  alt: "헬싱보리 중앙역 입구"
+"2987":
+  type: video
+  src: /assets/images/posts/eccv-2026/img-2987.mp4
+  poster: /assets/images/posts/eccv-2026/img-2987-poster.webp
+  width: 720
+  height: 1280
+  alt: "선착장으로 들어오는 페리"
+"2989":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2989.webp
+  width: 1200
+  height: 1600
+  alt: "페리 내부 라운지"
+"2990":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2990.webp
+  width: 1200
+  height: 1600
+  alt: "페리 창밖으로 보이는 바다"
+"2994":
+  type: video
+  src: /assets/images/posts/eccv-2026/img-2994.mp4
+  poster: /assets/images/posts/eccv-2026/img-2994-poster.webp
+  width: 720
+  height: 1280
+  alt: "페리 갑판에서 바라본 헬싱보리 항구"
+"2995":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-2995.webp
+  width: 1200
+  height: 1600
+  alt: "페리에서 바라본 바다 건너 해안"
+"3202":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3202.webp
+  width: 960
+  height: 1600
+  alt: "헬싱보리에서 헬싱괴르까지의 거리를 보여주는 지도 캡처"
+"video-5":
+  type: video
+  src: /assets/images/posts/eccv-2026/img-video-5.mp4
+  poster: /assets/images/posts/eccv-2026/img-video-5-poster.webp
+  width: 720
+  height: 724
+  alt: "페리 난간 너머로 보이는 바다와 건너편 해안"
+"3013":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3013.webp
+  width: 1200
+  height: 1600
+  alt: "헬싱괴르의 붉은 벽돌 건물"
+"3017":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3017.webp
+  width: 1200
+  height: 1600
+  alt: "깃발이 걸린 헬싱괴르 거리"
+"3023":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3023.webp
+  width: 1200
+  height: 1600
+  alt: "건물 사이로 보이는 크론보르 성"
+"3034":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3034.webp
+  width: 1200
+  height: 1600
+  alt: "오래된 건물이 늘어선 헬싱괴르 골목"
+"3027":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3027.webp
+  width: 1200
+  height: 1600
+  alt: "붉은 벽돌 아치 천장이 이어지는 회랑"
+"3020":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3020.webp
+  width: 1200
+  height: 1600
+  alt: "멀리 첨탑이 보이는 헬싱괴르 거리"
+"3032":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3032.webp
+  width: 1200
+  height: 1600
+  alt: "성당 벽의 화려한 제단 장식"
+"3033":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3033.webp
+  width: 1200
+  height: 1600
+  alt: "성당 안의 파이프 오르간과 샹들리에"
+"3037":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3037.webp
+  width: 1200
+  height: 1600
+  alt: "뮤지엄에 전시된 오래된 나무 배"
+"3045":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3045.webp
+  width: 1200
+  height: 1600
+  alt: "통유리 너머로 바깥이 보이는 뮤지엄 카페"
+"3046":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3046.webp
+  width: 1200
+  height: 1600
+  alt: "유리 진열장이 늘어선 뮤지엄 전시실"
+"3050":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3050.webp
+  width: 1200
+  height: 1600
+  alt: "뮤지엄 출구로 올라가는 계단"
+"3053":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3053.webp
+  width: 1200
+  height: 1600
+  alt: "잔디밭 너머로 보이는 크론보르 성"
+"3059":
+  type: video
+  src: /assets/images/posts/eccv-2026/img-3059.mp4
+  poster: /assets/images/posts/eccv-2026/img-3059-poster.webp
+  width: 720
+  height: 1280
+  alt: "바위 해안 너머로 보이는 스웨덴"
+"3100":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3100.webp
+  width: 1200
+  height: 1600
+  alt: "덴마크 국기 너머로 보이는 바다 건너 스웨덴"
+"3064":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3064.webp
+  width: 1200
+  height: 1600
+  alt: "크론보르 성의 장식된 성문"
+"3068":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3068.webp
+  width: 1200
+  height: 1600
+  alt: "크론보르 성 안뜰의 첨탑"
+"3067":
+  type: video
+  src: /assets/images/posts/eccv-2026/img-3067.mp4
+  poster: /assets/images/posts/eccv-2026/img-3067-poster.webp
+  width: 720
+  height: 1280
+  alt: "크론보르 성 안뜰"
+"3073":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3073.webp
+  width: 1200
+  height: 1600
+  alt: "문구가 적힌 흰 천이 깔린 성의 연회장"
+"3076":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3076.webp
+  width: 1200
+  height: 1600
+  alt: "태피스트리가 걸린 성의 넓은 홀"
+"3077":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3077.webp
+  width: 1200
+  height: 1600
+  alt: "벽에 걸린 태피스트리와 나무 상자"
+"3078":
+  type: video
+  src: /assets/images/posts/eccv-2026/img-3078.mp4
+  poster: /assets/images/posts/eccv-2026/img-3078-poster.webp
+  width: 720
+  height: 1280
+  alt: "그림과 벽난로가 있는 성의 방"
+"3095":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3095.webp
+  width: 1200
+  height: 1600
+  alt: "그림과 샹들리에가 있는 성의 긴 복도"
+"3083":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3083.webp
+  width: 1200
+  height: 1600
+  alt: "성 안의 나선형 돌계단"
+"3085":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3085.webp
+  width: 1200
+  height: 1600
+  alt: "책상과 의자가 놓인 옛 방"
+"3088":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3088.webp
+  width: 1200
+  height: 1600
+  alt: "커튼이 달린 옛 침대"
+"3090":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3090.webp
+  width: 1200
+  height: 1600
+  alt: "캐노피가 달린 침대와 태피스트리"
+"3098":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3098.webp
+  width: 1200
+  height: 1600
+  alt: "큰 태피스트리가 걸린 방"
+"3101":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3101.webp
+  width: 1200
+  height: 1600
+  alt: "성 지하로 내려가는 벽돌 계단"
+"3103":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3103.webp
+  width: 1200
+  height: 1600
+  alt: "희미한 조명이 켜진 지하 통로"
+"3107":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3107.webp
+  width: 1200
+  height: 1600
+  alt: "지하에 앉아 있는 홀거 단스케 석상"
+"3113":
+  type: video
+  src: /assets/images/posts/eccv-2026/img-3113.mp4
+  poster: /assets/images/posts/eccv-2026/img-3113-poster.webp
+  width: 720
+  height: 1280
+  alt: "어둠 속에 앉아 있는 홀거 단스케 석상"
+"3119":
+  type: video
+  src: /assets/images/posts/eccv-2026/img-3119.mp4
+  poster: /assets/images/posts/eccv-2026/img-3119-poster.webp
+  width: 720
+  height: 1280
+  alt: "지하 입구의 주의 안내판과 아래로 이어지는 통로"
+"3122":
+  type: video
+  src: /assets/images/posts/eccv-2026/img-3122.mp4
+  poster: /assets/images/posts/eccv-2026/img-3122-poster.webp
+  width: 720
+  height: 1280
+  alt: "손전등 불빛에 의지해 걷는 깜깜한 지하 통로"
+"3125":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3125.webp
+  width: 1200
+  height: 1600
+  alt: "크론보르 성 안뜰과 시계탑"
+"3130":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3130.webp
+  width: 1200
+  height: 1600
+  alt: "성 꼭대기에서 본 첨탑과 바다"
+"3134":
+  type: video
+  src: /assets/images/posts/eccv-2026/img-3134.mp4
+  poster: /assets/images/posts/eccv-2026/img-3134-poster.webp
+  width: 720
+  height: 1280
+  alt: "성 꼭대기에서 내려다본 헬싱괴르 시내"
+"3139":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3139.webp
+  width: 1200
+  height: 1600
+  alt: "성 꼭대기에서 내려다본 헬싱괴르 시내와 항구"
+"3144":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3144.webp
+  width: 1200
+  height: 1600
+  alt: "체크무늬 바닥에 의자가 놓인 성 안 예배당"
+"3146":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3146.webp
+  width: 1200
+  height: 1600
+  alt: "크론보르 성 안뜰의 시계탑"
+"3147":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3147.webp
+  width: 1200
+  height: 1600
+  alt: "역광 속 크론보르 성의 실루엣"
+"3148":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3148.webp
+  width: 1200
+  height: 1600
+  alt: "물 위로 솟아 있는 손 조형물"
+"3150":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3150.webp
+  width: 1200
+  height: 1600
+  alt: "물 위로 솟은 손 조형물을 가까이서 본 모습"
+"3156":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3156.webp
+  width: 1200
+  height: 1600
+  alt: "항구에 앉아 있는 은색 동상"
+"3162":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3162.webp
+  width: 1200
+  height: 1600
+  alt: "기찻길 너머로 보이는 헬싱괴르의 붉은 벽돌 건물"
+"3163":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3163.webp
+  width: 1200
+  height: 1600
+  alt: "버스 출발 시간 안내 전광판"
+"3165":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3165.webp
+  width: 1200
+  height: 1600
+  alt: "코펜하겐 시내 도로"
+"3166":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3166.webp
+  width: 1200
+  height: 1600
+  alt: "아치형 통로가 있는 코펜하겐의 붉은 벽돌 건물"
+"3171":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3171.webp
+  width: 1200
+  height: 1600
+  alt: "코펜하겐의 인어공주 동상"
+"3177":
+  type: video
+  src: /assets/images/posts/eccv-2026/img-3177.mp4
+  poster: /assets/images/posts/eccv-2026/img-3177-poster.webp
+  width: 720
+  height: 1280
+  alt: "녹색 돔 지붕을 얹은 성당 외관"
+"3178":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3178.webp
+  width: 1200
+  height: 1600
+  alt: "녹색 돔 지붕을 얹은 성당"
+"3182":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3182.webp
+  width: 1200
+  height: 1600
+  alt: "성당 돔 천장과 제단"
+"3183":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3183.webp
+  width: 1200
+  height: 1600
+  alt: "화려하게 장식된 성당 돔 천장"
+"3184":
+  type: video
+  src: /assets/images/posts/eccv-2026/img-3184.mp4
+  poster: /assets/images/posts/eccv-2026/img-3184-poster.webp
+  width: 720
+  height: 1280
+  alt: "성당 내부"
+"3187":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3187.webp
+  width: 1200
+  height: 1600
+  alt: "황금색 양파 돔이 보이는 코펜하겐 거리"
+"3189":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3189.webp
+  width: 1200
+  height: 1600
+  alt: "광장의 기마상과 궁전 건물"
+"3203":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3203.webp
+  width: 1200
+  height: 1600
+  alt: "기차 출발 시간 안내 전광판"
+"3201":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3201.webp
+  width: 1200
+  height: 1600
+  alt: "밤에 불이 켜진 터닝 토르소"
+"3204":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3204.webp
+  width: 1200
+  height: 1600
+  alt: "포스터 보드에 붙은 Multi-THuMBS 포스터"
+"3406":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3406.webp
+  width: 1600
+  height: 1600
+  alt: "포스터 앞에 모여 설명을 듣는 사람들"
+"3409":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3409.webp
+  width: 1600
+  height: 1600
+  alt: "포스터를 보고 있는 사람들"
+"3405":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3405.webp
+  width: 1600
+  height: 1600
+  alt: "포스터 앞에 모인 사람들"
+"3207":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3207.webp
+  width: 972
+  height: 1600
+  alt: "포스터 앞에서 마이클 블랙 교수님과 함께 찍은 사진"
+"3210":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3210.webp
+  width: 1600
+  height: 1200
+  alt: "테이블 가득한 피자와 케밥"
+"3212":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3212.webp
+  width: 1200
+  height: 1600
+  alt: "기업 부스가 늘어선 전시장"
+"3213":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3213.webp
+  width: 1200
+  height: 1600
+  alt: "기업 부스를 둘러보는 사람들"
+"3218":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3218.webp
+  width: 1200
+  height: 1600
+  alt: "학회 리셉션이 열린 공연장"
+"3219":
+  type: video
+  src: /assets/images/posts/eccv-2026/img-3219.mp4
+  poster: /assets/images/posts/eccv-2026/img-3219-poster.webp
+  width: 1280
+  height: 720
+  alt: "리셉션 무대에서 공연하는 밴드"
+"3220":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3220.webp
+  width: 1200
+  height: 1600
+  alt: "손에 든 위스키 잔"
+"3228":
+  type: video
+  src: /assets/images/posts/eccv-2026/img-3228.mp4
+  poster: /assets/images/posts/eccv-2026/img-3228-poster.webp
+  width: 720
+  height: 1280
+  alt: "바닷가 나무 산책로"
+"3229":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3229.webp
+  width: 1200
+  height: 1600
+  alt: "흐린 날의 말뫼 바닷가"
+"3231":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3231.webp
+  width: 1200
+  height: 1600
+  alt: "운하 다리 너머의 말뫼 건물들"
+"3236":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3236.webp
+  width: 1200
+  height: 1600
+  alt: "사람들이 오가는 말뫼 골목"
+"3242":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3242.webp
+  width: 1200
+  height: 1600
+  alt: "붉은 벽돌 건물로 둘러싸인 말뫼 광장"
+"3248":
+  type: image
+  src: /assets/images/posts/eccv-2026/img-3248.webp
+  width: 1200
+  height: 1600
+  alt: "말뫼 공항의 출발 안내 전광판"

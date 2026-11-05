@@ -23,7 +23,13 @@
 - 프로젝트 연재, 경험별 기록, 일상·취미 연재는 `series`에 `_data/blog_series.yml`의 key를 넣는다.
 - 시리즈 데이터의 `category`는 `projects`, `experiences`, `life` 중 하나로 지정한다. 각 카테고리는 해당 시리즈만 보여준다.
 - 시리즈 목록은 각 시리즈에서 표시되는 가장 최근 글의 작성일을 기준으로 최신순 정렬한다. 표시할 글이 없는 시리즈는 마지막에 둔다.
-- Oxford 일기는 `categories: [experiences]`, `series: oxford-diary`로 분류한다. `reading_style: journal`을 지정하면 별도 글꼴과 사진 중심 읽기 레이아웃을 적용한다.
+- Oxford 일기는 `categories: [experiences]`, `series: oxford-diary`로 분류하고, ECCV 2026 일기와 같은 `reading_style: travel`을 쓴다.
+  (`reading_style: journal`은 이전의 사진 중심 레이아웃으로, 지금은 지정한 글이 없다.)
+- 모든 블로그 글은 시리즈·카테고리 페이지와 같은 틀(왼쪽 블로그 사이드바 + 본문 카드)에 들어가고, 넓은 화면에서는 오른쪽에 스크롤을 따라오는 목차가 붙는다.
+  본문 사진(링크로 감싸지 않은 이미지)과 사진 연재의 사진·영상은 `assets/js/blog-viewer.js`가 같은 화면에서 크게 열어 좌우로 넘기게 한다.
+- 여행·학회 기록처럼 사진이 중심인 연재는 `reading_style: travel`을 지정한다(예: ECCV 2026 일기, Oxford 일기). `cover`(표지 이미지 경로)와 `cover_position`을 주면
+  카드 위쪽에 표지를 만들고, 사진 묶음과 바로 뒤 문단을 카드 하나로 묶으며, 글 끝에 같은 시리즈 카드 목록을 붙인다.
+  하루 일정은 `{% include blog/travel-day.html day="1" date="9월 7일 (월)" route="출발지|경유지|도착지" %}`로 쓴다.
 - BISON은 `categories: [life]`의 일반 글로 분류하며 시리즈에 포함하지 않는다.
 - 시리즈 페이지는 작성 순서로 보여주며 이전·다음 글도 같은 시리즈 안에서 연결한다.
 - 논문은 `_data/blog_topics.yml`의 주제 key를 일반 `tags`에 추가한다. 여러 주제를 지정할 수 있다.
@@ -46,6 +52,7 @@ tags:
 - 모아 보기 페이지의 카테고리 순서는 `_data/blog_archives.yml`의 `sections`, 시리즈 순서는 `_data/blog_series.yml`의 순서를 따른다.
 - 묶음 정의(이름·기간·설명·주소)는 `_data/blog_archives.yml`에 있고, 값은 그 파일의 `key` 중 하나여야 한다.
 - 지정한 글은 블로그 홈의 최근 글과 사이드바 카테고리 수에서 빠지고, 카테고리 페이지에서는 아래쪽 별도 묶음으로 보인다.
+- 사이드바에서는 Categories 맨 아래 `Archive` 그룹에 묶음 이름(예: 학부 개발일지)과 글 수로 보인다.
 - 글 주소·카테고리·시리즈·본문은 그대로이며, 전체 글(`/year-archive/`)과 검색에는 계속 나온다.
 - 새 글에는 붙이지 않는다. 숨기려면 `blog_archive`가 아니라 `hidden: true`를 쓴다.
 

@@ -1,4 +1,4 @@
-<main id="main" class="blog-reading{% if page.media_catalog %} blog-reading--diary{% endif %}">
+{% if include.in_shell %}<div class="blog-reading blog-reading--shell{% if page.media_catalog %} blog-reading--diary{% endif %}">{% else %}<main id="main" class="blog-reading{% if page.media_catalog %} blog-reading--diary{% endif %}">{% endif %}
   <nav class="blog-reading__trail" aria-label="글 위치">
     <a href="{{ '/blog/' | relative_url }}"><span aria-hidden="true">←</span> 개발 일기장</a>
     {% if page.categories.first %}
@@ -10,8 +10,12 @@
     {% endif %}
   </nav>
   <article class="blog-article h-entry" itemscope itemtype="https://schema.org/CreativeWork">
-    <header class="blog-article-header">
-      <h1 id="page-title" class="p-name" itemprop="headline">{% if page.reading_style == 'journal' and page.title contains '] ' %}{% assign article_title_prefix = page.title | split: '] ' | first | append: '] ' %}<span class="journal-heading-series">{{ article_title_prefix | remove: '[' | remove: ']' | strip | escape }}</span>{{ page.title | remove_first: article_title_prefix | markdownify | remove: '<p>' | remove: '</p>' }}{% else %}{{ page.title | markdownify | remove: '<p>' | remove: '</p>' }}{% endif %}</h1>
+    {% assign article_split_title = false %}
+    {% if page.reading_style == 'journal' or page.reading_style == 'travel' %}{% if page.title contains '] ' %}{% assign article_split_title = true %}{% endif %}{% endif %}
+    {% assign article_hero = false %}
+    {% if page.reading_style == 'travel' and page.cover %}{% assign article_hero = true %}{% endif %}
+    <header class="blog-article-header{% if article_hero %} blog-article-header--hero{% endif %}"{% if article_hero %} style="--hero-image: url('{{ page.cover | relative_url }}'); --hero-position: {{ page.cover_position | default: '50% 50%' }};"{% endif %}>
+      <h1 id="page-title" class="p-name" itemprop="headline">{% if article_split_title %}{% assign article_title_prefix = page.title | split: '] ' | first | append: '] ' %}<span class="journal-heading-series">{{ article_title_prefix | remove: '[' | remove: ']' | strip | escape }}</span>{{ page.title | remove_first: article_title_prefix | markdownify | remove: '<p>' | remove: '</p>' }}{% else %}{{ page.title | markdownify | remove: '<p>' | remove: '</p>' }}{% endif %}</h1>
       {% if page.excerpt %}<p class="blog-article-header__description" itemprop="description">{{ page.excerpt | markdownify | strip_html }}</p>{% endif %}
       <div class="blog-article-header__meta">
         <a href="{{ '/' | relative_url }}">{{ site.name }}</a>
@@ -35,7 +39,7 @@
     <div class="blog-reading-grid{% unless page.toc %} blog-reading-grid--no-toc{% endunless %}">
       {% if page.toc %}
         <aside class="blog-toc">
-          <details class="blog-disclosure"{% unless page.reading_style == 'journal' %} open data-blog-collapse="(max-width: 1050px)"{% endunless %}>
+          <details class="blog-disclosure">
             <summary>{{ page.toc_label | default: '이 글의 목차' }} <span class="blog-disclosure__icon" aria-hidden="true">+</span></summary>
             <nav class="toc" aria-label="이 글의 목차">
               {% include toc.html sanitize=true html=content h_min=1 h_max=6 class="toc__menu" skip_no_ids=true %}
@@ -48,6 +52,7 @@
           {{ content }}
           {% if page.link %}<p><a href="{{ page.link }}">{{ site.data.ui-text[site.locale].ext_link_label | default: '원문 보기' }}</a></p>{% endif %}
         </div>
+        {% if page.reading_style == 'travel' and page.series %}{% include blog/travel-series.html %}{% endif %}
         <footer class="blog-article-footer">
           {% include blog/taxonomy.html %}
           {% if page.share %}{% include social-share.html %}{% endif %}
@@ -76,4 +81,4 @@
       </div>
     </section>
   {% endif %}
-</main>
+{% if include.in_shell %}</div>{% else %}</main>{% endif %}

@@ -2,7 +2,7 @@
 layout: blog-collection
 blog: true
 title: Object Detection
-description: 관심 있는 연구 주제의 논문 리뷰를 모았습니다.
+description: Object Detection 관련 논문 리뷰
 permalink: /topics/object-detection/
 taxonomy: papers
 topic: object-detection

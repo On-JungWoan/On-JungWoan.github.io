@@ -12,7 +12,9 @@ date: 2026-09-02
 last_modified_at: 2026-09-06
 permalink: /experiences/oxford-diary-02/
 media_catalog: oxford_diary_media
-reading_style: journal
+reading_style: travel
+cover: /assets/images/posts/oxford-diary/img-2676.webp
+cover_position: "50% 45%"
 ---
 
 ## 아침 식사

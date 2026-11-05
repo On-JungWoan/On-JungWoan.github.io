@@ -5,7 +5,7 @@ title: 학부 개발일지
 permalink: /blog/undergrad/
 archive_key: undergrad
 # _data/blog_archives.yml의 description과 같게 유지한다.
-description: 학부 시절 ICT 인턴십과 개인 프로젝트를 하며 남긴 개발·공부 기록입니다. 웹·블로그 개발, 프로젝트 진행 과정, Python·SQL 등을 다룹니다.
+description: 학부 시절 ICT 인턴십과 개인 프로젝트에서 남긴 개발·공부 기록. 웹·블로그 개발, 프로젝트 진행 과정, Python·SQL 등
 ---
 {% assign archive_info = site.data.blog_archives | where: 'key', page.archive_key | first %}
 {% assign archive_posts = site.posts | where_exp: 'post', 'post.hidden != true' | where: 'blog_archive', page.archive_key | reverse %}

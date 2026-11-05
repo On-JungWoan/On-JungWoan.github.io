@@ -2,7 +2,7 @@
 layout: blog-collection
 blog: true
 title: Experiences
-description: 제가 해온 다양한 경험과 그때의 생각들을 기록합니다.
+description: 인턴십, 학회, 해외 연구 생활 등의 경험 기록
 permalink: /categories/experiences/
 taxonomy: experiences
 ---

@@ -1,0 +1,9 @@
+{%- comment -%}
+  여행 연재(reading_style: travel)의 하루 일정 요약. route는 '|'로 장소를 나눈다.
+  예: {% include blog/travel-day.html day="4" date="9월 10일 (목)" route="말뫼|헬싱보리|헬싱괴르" %}
+{%- endcomment -%}
+{%- assign travel_stops = include.route | split: '|' -%}
+<div class="travel-day">
+<p class="travel-day__when"><strong>Day {{ include.day }}</strong><span>{{ include.date }}</span></p>
+<p class="travel-day__route">{%- for stop in travel_stops -%}{%- unless forloop.first -%}<span class="travel-day__arrow" aria-hidden="true">→</span>{%- endunless -%}<span>{{ stop | strip }}</span>{%- endfor -%}</p>
+</div>

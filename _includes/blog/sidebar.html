@@ -1,5 +1,5 @@
 {% assign sidebar_posts = site.posts | where_exp: 'post', 'post.hidden != true' %}
-{% comment %}A category page whose posts are all archived highlights the archive shortcut, since the category is not listed below.{% endcomment %}
+{% comment %}A category page whose posts are all archived highlights its archive in the Archive group, since the category is not listed.{% endcomment %}
 {% assign sidebar_archive_location = nil %}
 {% if page.taxonomy %}
   {% assign taxonomy_posts = site.categories[page.taxonomy] | where_exp: 'post', 'post.hidden != true' %}
@@ -13,10 +13,6 @@
   </a>
   <nav class="blog-shortcuts" aria-label="글 모아보기">
     <a href="{{ '/blog/' | relative_url }}"{% if page.blog_home %} aria-current="page"{% endif %}>최근 글 <span aria-hidden="true">↗</span></a>
-    {% for archive in site.data.blog_archives %}
-      {% assign archive_posts = sidebar_posts | where: 'blog_archive', archive.key %}
-      {% if archive_posts.size > 0 %}<a href="{{ archive.url | relative_url }}"{% if page.archive_key == archive.key %} aria-current="page"{% elsif sidebar_archive_location == archive.key %} aria-current="location"{% endif %}>{{ archive.label }} <span>{{ archive_posts.size }}</span></a>{% endif %}
-    {% endfor %}
     <a href="{{ '/year-archive/' | relative_url }}"{% if page.layout == 'posts' %} aria-current="page"{% endif %}>전체 글 <span>{{ sidebar_posts.size }}</span></a>
   </nav>
   <details class="blog-categories blog-disclosure" open data-blog-collapse="(max-width: 800px)">
@@ -29,7 +25,7 @@
             {% assign category_posts = site.categories[item.key] | where_exp: 'post', 'post.hidden != true' | where_exp: 'post', 'post.blog_archive == nil' %}
             {% if category_posts.size > 0 %}
               {% assign item_url = item.url | remove: '/' %}
-              <li><a href="{{ item.url | relative_url }}"{% if current_category_url == item_url %} aria-current="page"{% elsif page.taxonomy == item.key %} aria-current="location"{% endif %}><span>{{ item.label }}</span><span class="blog-category-count">{{ category_posts.size }}</span></a></li>
+              <li><a href="{{ item.url | relative_url }}"{% if current_category_url == item_url %} aria-current="page"{% elsif page.taxonomy == item.key or page.categories contains item.key and page.blog_archive == nil %} aria-current="location"{% endif %}><span>{{ item.label }}</span><span class="blog-category-count">{{ category_posts.size }}</span></a></li>
             {% endif %}
           {% endfor %}
         {% endcapture %}
@@ -40,6 +36,20 @@
           </div>
         {% endif %}
       {% endfor %}
+      {% capture archive_items %}
+        {% for archive in site.data.blog_archives %}
+          {% assign archive_posts = sidebar_posts | where: 'blog_archive', archive.key %}
+          {% if archive_posts.size > 0 %}
+            <li><a href="{{ archive.url | relative_url }}"{% if page.archive_key == archive.key %} aria-current="page"{% elsif sidebar_archive_location == archive.key or page.blog_archive == archive.key %} aria-current="location"{% endif %}><span>{{ archive.label }}</span><span class="blog-category-count">{{ archive_posts.size }}</span></a></li>
+          {% endif %}
+        {% endfor %}
+      {% endcapture %}
+      {% if archive_items contains '<li' %}
+        <div class="blog-category-group">
+          <p>Archive</p>
+          <ul>{{ archive_items }}</ul>
+        </div>
+      {% endif %}
       <a class="blog-all-topics" href="{{ '/categories/' | relative_url }}">All Categories <span aria-hidden="true">→</span></a>
     </nav>
   </details>

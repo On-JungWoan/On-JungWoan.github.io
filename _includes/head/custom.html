@@ -1,9 +1,14 @@
 <!-- start custom head snippets -->
 {% if page.blog %}
   <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}">
+  {% if page.collection == 'posts' %}<script src="{{ '/assets/js/blog-viewer.js' | relative_url }}" defer></script>{% endif %}
   {% if page.reading_style == 'journal' %}
     <link rel="preload" href="{{ '/assets/fonts/pretendard/PretendardVariable.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  {% endif %}
+  {% if page.reading_style == 'journal' %}
     <link rel="stylesheet" href="{{ '/assets/css/blog-journal.css' | relative_url }}">
+  {% elsif page.reading_style == 'travel' %}
+    <link rel="stylesheet" href="{{ '/assets/css/blog-travel.css' | relative_url }}">
   {% endif %}
 {% endif %}
 

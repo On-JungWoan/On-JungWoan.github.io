@@ -1,0 +1,25 @@
+{%- comment -%} 여행 연재(reading_style: travel) 글 끝의 시리즈 카드 목록. 각 글의 cover를 썸네일로 쓴다. {%- endcomment -%}
+{%- assign travel_series = site.data.blog_series | where: 'key', page.series | first -%}
+{%- assign travel_entries = site.posts | where: 'series', page.series | where_exp: 'post', 'post.hidden != true' | reverse -%}
+<nav class="travel-series" aria-labelledby="travel-series-title">
+  <div class="travel-series__head">
+    <div><p class="travel-series__kicker">Series · {{ travel_entries.size }}편</p><h2 id="travel-series-title">{{ travel_series.label }}</h2></div>
+    <a href="{{ travel_series.url | relative_url }}">전체 보기 <span aria-hidden="true">→</span></a>
+  </div>
+  <ol class="travel-series__list">
+    {%- for entry in travel_entries -%}
+      {%- assign entry_title = entry.title -%}
+      {%- if entry.title contains '] ' -%}{%- assign entry_title = entry.title | split: '] ' | last -%}{%- endif -%}
+      {%- assign entry_label = forloop.index | prepend: '0' | slice: -2, 2 -%}
+      {%- if entry.title contains '] ' -%}{%- assign entry_label = entry.title | split: '] ' | first | remove_first: '[' -%}{%- endif -%}
+      <li{% if entry.url == page.url %} class="is-current"{% endif %}>
+        <a href="{{ entry.url | relative_url }}"{% if entry.url == page.url %} aria-current="page"{% endif %}>
+          {%- if entry.cover -%}<span class="travel-series__thumb" style="background-image: url('{{ entry.cover | relative_url }}'); background-position: {{ entry.cover_position | default: '50% 50%' }};" aria-hidden="true"></span>{%- endif -%}
+          <span class="travel-series__num">{{ entry_label }}</span>
+          <span class="travel-series__title">{{ entry_title }}</span>
+          {%- if entry.url == page.url -%}<span class="travel-series__badge">지금 읽는 글</span>{%- endif -%}
+        </a>
+      </li>
+    {%- endfor -%}
+  </ol>
+</nav>

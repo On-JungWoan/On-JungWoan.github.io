@@ -97,7 +97,7 @@ published_count = 0
     warn_(path, "파일명 날짜(#{file_date})와 date(#{fm_date})가 다르다") if fm_date != file_date
   end
 
-  if fm["reading_style"] && fm["reading_style"] != "journal"
+  if fm["reading_style"] && !%w[journal travel].include?(fm["reading_style"])
     warn_(path, "알 수 없는 reading_style '#{fm['reading_style']}'")
   end
 
