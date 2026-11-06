@@ -1,0 +1,624 @@
+# CVPR 2025 일기 media; keys preserve the original iPhone photo numbers (번호가 9999 다음 0001로 넘어간다).
+# Web exports are resized and contain no original EXIF metadata.
+
+"9882":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9882.webp
+  width: 1280
+  height: 1280
+  alt: "인천에서 밴쿠버로 가는 비행기 좌석 화면의 비행 경로 지도"
+"9883":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9883.webp
+  width: 1280
+  height: 1280
+  alt: "밴쿠버에 내리기 전 비행기 창밖으로 보이는 날개와 눈 덮인 산, 바다"
+"9885":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9885.webp
+  width: 1280
+  height: 1280
+  alt: "비행기 날개 아래로 펼쳐진 산맥과 구름"
+"9887":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9887.webp
+  width: 1280
+  height: 1280
+  alt: "밴쿠버에서 내슈빌로 가는 비행기 화면의 북아메리카 비행 경로"
+"9889":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9889.webp
+  width: 1280
+  height: 1280
+  alt: "밤거리에 빛나는 마틴스 바비큐 네온 간판"
+"9890":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9890.webp
+  width: 1280
+  height: 1280
+  alt: "마틴스 바비큐 벽에 걸린 티셔츠와 오래된 간판들"
+"9892":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9892.webp
+  width: 1280
+  height: 1280
+  alt: "번호판과 액자로 벽을 채운 마틴스 바비큐 실내와 소스병 진열대"
+"9894":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9894.webp
+  width: 1280
+  height: 1280
+  alt: "철제 트레이에 담긴 구운 샌드위치와 감자튀김"
+"9895":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9895.webp
+  width: 1280
+  height: 1280
+  alt: "밤의 내슈빌 다운타운 거리와 고층 건물"
+"9897":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9897.webp
+  width: 1280
+  height: 1280
+  alt: "3번가 교차로의 밤 풍경과 다이너 간판"
+"9902":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9902.webp
+  width: 1280
+  height: 1280
+  alt: "뮤직 시티 센터 Hall B 앞 복도"
+"9906":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9906.webp
+  width: 1280
+  height: 1280
+  alt: "Welcome to CVPR Nashville 문구가 적힌 학회장 벽"
+"9913":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9913.webp
+  width: 1280
+  height: 1280
+  alt: "CVPR 2025 프로그램 가이드와 저자 배지"
+"9915":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9915.webp
+  width: 1280
+  height: 1280
+  alt: "Welcome to CVPR Nashville 벽 앞에 선 모습"
+"9911":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9911.webp
+  width: 1280
+  height: 1280
+  alt: "후원사 보드 앞에서 일행과 함께 찍은 사진"
+"9919":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9919.webp
+  width: 1280
+  height: 1280
+  alt: "보라색 건물과 AT&T 빌딩이 보이는 브로드웨이 거리"
+"9920":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9920.webp
+  width: 1280
+  height: 1280
+  alt: "레전즈 코너 간판과 성조기가 걸린 브로드웨이 거리"
+"9923":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9923.webp
+  width: 1280
+  height: 1280
+  alt: "투시스 오키드 라운지와 세컨드 피들 간판이 보이는 브로드웨이"
+"9930":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9930.webp
+  width: 1280
+  height: 1280
+  alt: "센테니얼 파크의 오벨리스크와 나무"
+"9931":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9931.webp
+  width: 1280
+  height: 1280
+  alt: "센테니얼 파크 연못가의 캐나다 거위"
+"9934":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9934.webp
+  width: 1280
+  height: 1280
+  alt: "연못가 잔디밭의 거위와 오리들"
+"9939":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9939.webp
+  width: 1280
+  height: 1280
+  alt: "센테니얼 파크 잔디밭 너머의 파르테논"
+"9940":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9940.webp
+  width: 1280
+  height: 1280
+  alt: "파르테논 안의 금빛 아테나 여신상과 공중에 매달린 조각"
+"9942":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9942.webp
+  width: 1280
+  height: 1280
+  alt: "파르테논 안에 전시된 석고 조각들"
+"9944":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9944.webp
+  width: 1280
+  height: 1280
+  alt: "파르테논 박공 조각의 석고 복제품"
+"9945":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9945.webp
+  width: 1280
+  height: 1280
+  alt: "파르테논의 거대한 기둥이 늘어선 회랑"
+"9948":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9948.webp
+  width: 1280
+  height: 1280
+  alt: "파르테논 정면 앞에서 브이를 한 모습"
+"9951":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9951.webp
+  width: 1280
+  height: 1280
+  alt: "워크샵 발표장 앞쪽 단상과 청중"
+"9954":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9954.webp
+  width: 1280
+  height: 1280
+  alt: "Monocular Reconstruction 슬라이드가 띄워진 발표장"
+"9962":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9962.webp
+  width: 1280
+  height: 1280
+  alt: "단상에서 발표하는 연사"
+"9963":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9963.webp
+  width: 1280
+  height: 1280
+  alt: "청중이 들을 주제를 고르게 하는 Audience choice 슬라이드"
+"9970":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9970.webp
+  width: 1280
+  height: 1280
+  alt: "사람으로 가득 찬 워크샵 발표장"
+"0011":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0011.webp
+  width: 1280
+  height: 962
+  alt: "식당에서 일행들과 함께 찍은 단체 사진"
+"9976":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9976.webp
+  width: 1280
+  height: 1280
+  alt: "전시장에 세워진 NVIDIA와 Gatik 로고의 트럭"
+"9985":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9985.webp
+  width: 1280
+  height: 1280
+  alt: "포스터 세션의 사람 아바타 관련 포스터"
+"9990":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9990.webp
+  width: 1280
+  height: 1280
+  alt: "Highlight 표시가 붙은 3D 복원 포스터"
+"9997":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-9997.webp
+  width: 1280
+  height: 1280
+  alt: "Highlight 포스터 앞에서 설명을 듣는 사람들"
+"0008":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0008.webp
+  width: 1280
+  height: 1280
+  alt: "포스터 앞에 모여 설명을 듣는 사람들"
+"0016":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0016.webp
+  width: 1280
+  height: 1280
+  alt: "CVPR 글자 조형물 앞에서 일행과 함께"
+"0021":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0021.webp
+  width: 1024
+  height: 732
+  alt: "CVPR 2025 최우수 논문과 최우수 학생 논문 안내"
+"0023":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0023.webp
+  width: 1280
+  height: 1280
+  alt: "해티비스 주문 카운터와 HOT CHICKEN 간판"
+"0025":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0025.webp
+  width: 1280
+  height: 1280
+  alt: "해티비스 앞에 길게 늘어선 줄"
+"0031":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0031.webp
+  width: 1280
+  height: 1280
+  alt: "포장해 온 핫치킨과 샌드위치, 감자튀김, 콩 요리"
+"0032":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0032.webp
+  width: 1280
+  height: 1280
+  alt: "Richard H. Fulton Campus 글자와 종, 깃대"
+"0035":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0035.webp
+  width: 1280
+  height: 1280
+  alt: "건물 벽에 그려진 아이들 얼굴 벽화"
+"0036":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0036.webp
+  width: 1280
+  height: 1280
+  alt: "붉은 벽돌의 린즐리 애비뉴 교회"
+"0042":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0042.webp
+  width: 1280
+  height: 1280
+  alt: "점심 무렵 사람들로 붐비는 포스터 세션장"
+"0037":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0037.webp
+  width: 1280
+  height: 1280
+  alt: "Google, Meta, Qualcomm 부스가 보이는 전시장"
+"0044":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0044.webp
+  width: 1280
+  height: 1280
+  alt: "기업 부스들이 늘어선 넓은 전시장"
+"0047":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0047.webp
+  width: 1280
+  height: 1280
+  alt: "CVPR 글자 조형물 앞에서 일행과 함께"
+"0052":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0052.webp
+  width: 1280
+  height: 1280
+  alt: "노트북을 옆에 두고 BIGS 포스터 앞에 선 모습"
+"0059":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0059.webp
+  width: 1280
+  height: 1280
+  alt: "포스터 세션 막바지의 BIGS 포스터 앞"
+"0060":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0060.webp
+  width: 1280
+  height: 1280
+  alt: "소스를 곁들인 치킨 요리 한 접시"
+"0061":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0061.webp
+  width: 1280
+  height: 1280
+  alt: "CVPR Nashville 무대 앞에 모인 리셉션 인파"
+"0064":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0064.webp
+  width: 1280
+  height: 1280
+  alt: "리셉션장에서 든 쿠어스 라이트 맥주병"
+"0068":
+  type: video
+  src: /assets/images/posts/cvpr-2025/img-0068.mp4
+  poster: /assets/images/posts/cvpr-2025/img-0068-poster.webp
+  width: 720
+  height: 1280
+  alt: "리셉션 무대 공연을 보는 사람들"
+"0075":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0075.webp
+  width: 1280
+  height: 1280
+  alt: "아침의 다운타운 거리와 고층 건물"
+"0076":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0076.webp
+  width: 1280
+  height: 1280
+  alt: "흰 아치가 있는 다리 위 보도"
+"0078":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0078.webp
+  width: 1280
+  height: 1280
+  alt: "컴벌랜드 강 건너편에서 본 내슈빌 다운타운"
+"0079":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0079.webp
+  width: 1280
+  height: 1280
+  alt: "강 건너에서 본 다운타운 스카이라인과 철교"
+"0080":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0080.webp
+  width: 1280
+  height: 1280
+  alt: "강 건너에서 본 다운타운 스카이라인과 AT&T 빌딩"
+"0082":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0082.webp
+  width: 1280
+  height: 1280
+  alt: "철길 위에 서 있는 화물 열차"
+"0087":
+  type: video
+  src: /assets/images/posts/cvpr-2025/img-0087.mp4
+  poster: /assets/images/posts/cvpr-2025/img-0087-poster.webp
+  width: 720
+  height: 1280
+  alt: "공원 호수에 비친 나무"
+"0093":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0093.webp
+  width: 1280
+  height: 1280
+  alt: "셸비 보텀스 공원의 나무 그늘 길"
+"0097":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0097.webp
+  width: 1280
+  height: 1280
+  alt: "풀밭 위를 가로지르는 높은 철교"
+"0098":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0098.webp
+  width: 1280
+  height: 1280
+  alt: "셸비 보텀스 네이처 센터 입구 간판"
+"0100":
+  type: video
+  src: /assets/images/posts/cvpr-2025/img-0100.mp4
+  poster: /assets/images/posts/cvpr-2025/img-0100-poster.webp
+  width: 720
+  height: 1280
+  alt: "숲 사이로 난 그린웨이 길"
+"0108":
+  type: video
+  src: /assets/images/posts/cvpr-2025/img-0108.mp4
+  poster: /assets/images/posts/cvpr-2025/img-0108-poster.webp
+  width: 720
+  height: 1280
+  alt: "풀밭 사이로 곧게 뻗은 넓은 포장길"
+"0115":
+  type: video
+  src: /assets/images/posts/cvpr-2025/img-0115.mp4
+  poster: /assets/images/posts/cvpr-2025/img-0115-poster.webp
+  width: 720
+  height: 1280
+  alt: "풀숲 옆 길가의 사슴"
+"0119":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0119.webp
+  width: 1280
+  height: 1280
+  alt: "Shelby Bottoms 도로 표지판과 정지 표지판이 있는 주택가"
+"0121":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0121.webp
+  width: 1280
+  height: 1280
+  alt: "나무가 우거진 사이로 난 철길"
+"0129":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0129.webp
+  width: 1280
+  height: 1280
+  alt: "다리 위에서 본 다운타운 스카이라인"
+"0130":
+  type: video
+  src: /assets/images/posts/cvpr-2025/img-0130.mp4
+  poster: /assets/images/posts/cvpr-2025/img-0130-poster.webp
+  width: 720
+  height: 720
+  alt: "철교가 지나가는 컴벌랜드 강"
+"0135":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0135.webp
+  width: 1280
+  height: 1280
+  alt: "테네시 2차 세계대전 기념물의 지구 조형물과 석판"
+"0136":
+  type: video
+  src: /assets/images/posts/cvpr-2025/img-0136.mp4
+  poster: /assets/images/posts/cvpr-2025/img-0136-poster.webp
+  width: 720
+  height: 1280
+  alt: "Tennessee World War II Memorial 글자가 새겨진 바닥"
+"0137":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0137.webp
+  width: 1280
+  height: 1280
+  alt: "공원 너머 언덕 위의 테네시 주 의사당"
+"0140":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0140.webp
+  width: 960
+  height: 1280
+  alt: "브로드웨이의 고딕 양식 옛 세관 건물"
+"0143":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0143.webp
+  width: 1280
+  height: 1280
+  alt: "7번가 신호등과 브로드웨이 끝의 통신탑"
+"0147":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0147.webp
+  width: 1280
+  height: 1280
+  alt: "내슈빌 국제공항 입구"
+"0150":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0150.webp
+  width: 1280
+  height: 1280
+  alt: "비행기 창밖의 뭉게구름"
+"0152":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0152.webp
+  width: 1280
+  height: 1280
+  alt: "저녁 무렵 몬트리올의 거리"
+"0158":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0158.webp
+  width: 1280
+  height: 1280
+  alt: "언덕 위의 성 요셉 성당"
+"0161":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0161.webp
+  width: 1280
+  height: 1280
+  alt: "성당으로 올라가는 긴 계단"
+"0164":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0164.webp
+  width: 1280
+  height: 1280
+  alt: "성당 옆으로 이어진 돌계단"
+"0166":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0166.webp
+  width: 1280
+  height: 1280
+  alt: "성당 테라스의 청동 조각과 내려다보이는 시내"
+"0167":
+  type: video
+  src: /assets/images/posts/cvpr-2025/img-0167.mp4
+  poster: /assets/images/posts/cvpr-2025/img-0167-poster.webp
+  width: 720
+  height: 1280
+  alt: "성당 테라스에서 내려다본 몬트리올 시내"
+"0174":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0174.webp
+  width: 1280
+  height: 1280
+  alt: "성 요셉 성당의 기둥이 있는 정면 입구"
+"0178":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0178.webp
+  width: 1280
+  height: 1280
+  alt: "아치가 겹겹이 이어진 성당 내부와 원형 조명"
+"0180":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0180.webp
+  width: 1280
+  height: 1280
+  alt: "성당 내부의 파이프 오르간"
+"0183":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0183.webp
+  width: 1280
+  height: 1280
+  alt: "성당 제단의 원형 조명과 십자가"
+"0185":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0185.webp
+  width: 1280
+  height: 1280
+  alt: "아치 너머로 보이는 오르간과 성당 내부"
+"0190":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0190.webp
+  width: 1280
+  height: 1280
+  alt: "성당 옆으로 이어진 돌계단과 정원"
+"0191":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0191.webp
+  width: 1280
+  height: 1280
+  alt: "초록 돔이 있는 성당과 앞의 정원"
+"0208":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0208.webp
+  width: 1280
+  height: 1280
+  alt: "성 요셉 동상 너머의 초록 돔 성당"
+"0211":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0211.webp
+  width: 1280
+  height: 1280
+  alt: "철제 울타리 너머의 초록 돔 성당과 동상"
+"0217":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0217.webp
+  width: 1280
+  height: 1280
+  alt: "울타리와 꽃밭 너머로 보이는 성 요셉 성당"
+"0221":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0221.webp
+  width: 1280
+  height: 1280
+  alt: "나뭇가지 아래로 보이는 성 요셉 성당과 꽃밭"
+"0223":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0223.webp
+  width: 1280
+  height: 1280
+  alt: "몽루아얄 전망대에서 내려다본 몬트리올 다운타운"
+"0225":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0225.webp
+  width: 1280
+  height: 1280
+  alt: "아침 햇빛 아래의 몬트리올 고층 건물"
+"0222":
+  type: video
+  src: /assets/images/posts/cvpr-2025/img-0222.mp4
+  poster: /assets/images/posts/cvpr-2025/img-0222-poster.webp
+  width: 720
+  height: 1280
+  alt: "전망대에서 본 몬트리올 시내"
+"0229":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0229.webp
+  width: 1280
+  height: 1280
+  alt: "경고 그림이 크게 붙은 공항 면세점의 담배 진열대"
+"0230":
+  type: image
+  src: /assets/images/posts/cvpr-2025/img-0230.webp
+  width: 1280
+  height: 1280
+  alt: "공항 식당 테이블의 맥주잔"

@@ -40,6 +40,11 @@
   label: ECCV 2026 일기
   description: ECCV 2026 참석과 말뫼·덴마크 여행 기록
   url: /series/eccv-2026/
+- key: cvpr-2025
+  category: experiences
+  label: CVPR 2025 일기
+  description: CVPR 2025 BIGS 포스터 발표와 내슈빌·몬트리올 여행 기록
+  url: /series/cvpr-2025/
 - key: eccv-2024
   category: experiences
   label: ECCV 2024 일기
