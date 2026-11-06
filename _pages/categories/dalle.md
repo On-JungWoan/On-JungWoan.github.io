@@ -1,12 +1,9 @@
 ---
+# 2026-11-06: 옛 카테고리 주소(DALL-E). 글은 새 분류로 옮겼고 이 주소는 새 페이지로 보낸다.
+layout: redirect
 sitemap: false
-title: "DALL-E"
-layout: archive
+search: false
 permalink: categories/dalle
-author_profile: true
-sidebar_main: true
+redirect_to: /categories/ai-study/
+redirect_label: "AI Study & Experiments"
 ---
-
-
-{% assign posts = site.categories.dalle %}
-{% for post in posts %} {% include archive-single.html type=page.entries_layout %} {% endfor %}

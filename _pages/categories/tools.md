@@ -1,8 +1,9 @@
 ---
+# 2026-11-06: 옛 카테고리 주소(개발 도구). 글은 새 분류로 옮겼고 이 주소는 새 페이지로 보낸다.
+layout: redirect
 sitemap: false
-layout: blog-collection
-blog: true
-title: 개발 도구
+search: false
 permalink: categories/tools
-legacy_category: tools
+redirect_to: /categories/programming-tools/
+redirect_label: "Python & Tools"
 ---

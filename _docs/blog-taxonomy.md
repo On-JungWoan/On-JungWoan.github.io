@@ -62,11 +62,17 @@ tags:
 ## 기존 링크 유지
 
 2026-09-06 재분류한 공개 글 120개는 기존 주소를 `permalink`에 고정했다.
-이 값은 이후 카테고리가 바뀌어도 유지한다. `legacy_category`는 예전 카테고리 페이지에서
-기존 글 목록을 제공하는 용도이며, 새 글에는 추가하지 않는다.
+이 값은 이후 카테고리가 바뀌어도 유지한다. `legacy_category`는 글이 원래 속했던 예전 카테고리 이름을
+기록으로 남긴 값이며, 새 글에는 추가하지 않는다.
 
 파일 이름·폴더와 본문·작성일은 재분류 과정에서 바꾸지 않았다.
 공개되지 않은 초안은 이번 일괄 변경 대상에서 제외했으므로, 발행할 때 위 기준에 맞춰 분류한다.
 
 2026-11-05에 `life`(Life & Hobbies)를 `experiences`로 합쳤다. 캄보디아 여행 9편과 음악 이론·BISON 글 3편을 옮겼고,
 예전 주소 `/categories/life/`는 `_pages/categories/life.html`이 Experiences로 넘긴다.
+
+2026-11-06에 예전 카테고리 페이지 17개(`/categories/DL_paper`, `/categories/Blog` 등)를 새 페이지로 넘기는 주소로 바꿨다.
+각 파일은 `_pages/categories/<예전 이름>.md`에 `layout: redirect`와 `redirect_to`만 남아 있고,
+`_layouts/redirect.html`이 noindex·canonical·meta refresh로 새 카테고리나 시리즈 페이지로 보낸다.
+옮길 곳은 그 카테고리 글들이 지금 속한 곳으로 정했다(예: `cctv` → `/series/cctv/`, `DL_paper` → `/categories/papers/`).
+앞으로 주소를 옮길 때도 같은 레이아웃을 쓴다.

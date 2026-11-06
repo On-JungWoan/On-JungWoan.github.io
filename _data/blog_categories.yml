@@ -1,5 +1,5 @@
 # Give each post one category key. Use tags for topics and series for connected posts.
-# Existing posts keep explicit permalinks and legacy_category to preserve old links.
+# Existing posts keep explicit permalinks to preserve old links (legacy_category records the old category name).
 - title: Notes
   items:
     - { key: experiences, label: Experiences, url: /categories/experiences/ }

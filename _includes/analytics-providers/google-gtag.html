@@ -1,9 +1,2 @@
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics.google.tracking_id }}"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', '{{ site.analytics.google.tracking_id }}', { 'anonymize_ip': {{ site.analytics.google.anonymize_ip | default: false }}});
-</script>
+<!-- Google Analytics (gtag.js). 로딩과 본인 방문 제외(?notrack=1)는 assets/js/analytics.js가 맡는다. -->
+<script async src="{{ '/assets/js/analytics.js' | relative_url }}" data-ga-id="{{ site.analytics.google.tracking_id }}"></script>

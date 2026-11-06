@@ -1,0 +1,25 @@
+---
+layout: null
+---
+{%- comment -%}
+  옮긴 주소를 새 주소로 보내는 페이지. 페이지 front matter에 다음을 둔다.
+    redirect_to:    새 주소(사이트 안 경로, 예: /categories/papers/)
+    redirect_label: 안내 문구에 쓸 새 페이지 이름
+    sitemap: false, search: false  (옛 주소를 사이트맵·사이트 검색에서 뺀다)
+  GitHub Pages는 서버 리디렉션(301)을 지원하지 않아 meta refresh로 넘긴다.
+  canonical과 noindex로 검색엔진이 옛 주소 대신 새 주소를 색인하게 한다.
+{%- endcomment -%}
+{%- assign target = page.redirect_to -%}
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>{{ page.redirect_label | escape }} 페이지로 옮겼습니다</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{{ target | absolute_url }}">
+  <meta http-equiv="refresh" content="0; url={{ target | relative_url }}">
+</head>
+<body>
+  <p>이 페이지는 <a href="{{ target | relative_url }}">{{ page.redirect_label | escape }}</a> 페이지로 옮겼습니다.</p>
+</body>
+</html>

@@ -200,7 +200,6 @@
   .blog-series-card__count { display: flex; justify-content: space-between; color: var(--blog-green); font-size: 11px; }
   .blog-series-card h3 { margin: 12px 0 8px; font-size: 17px; line-height: 1.5; overflow-wrap: anywhere; }
   .blog-series-card p { margin: 0; color: var(--blog-muted); font-size: 12px; line-height: 1.8; word-break: keep-all; overflow-wrap: break-word; }
-  .blog-collection-note { margin: 0 0 24px; font-size: 13px; }
   .blog-article-context { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--blog-line); }
   .blog-article-context > a { color: var(--blog-green); font-size: 14px; font-weight: 600; text-decoration: none; }
   .blog-article-context--series { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-top: 18px; padding: 0; border: 0; }

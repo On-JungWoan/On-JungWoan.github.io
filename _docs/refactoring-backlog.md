@@ -19,6 +19,7 @@
 | A4 | 저장소 도구 파일이 정적 파일로 공개됨 | `auto_indexing.py`, `requirements.txt`, `banner.js`, `staticman.yml`, `privacy-policy.md`(WordPress 기본 문구, frontmatter 없음)가 `exclude`에 없다 | `_config.yml` `exclude`에 추가하거나 파일 정리 | 대기 |
 | A5 | 루트 `feed.xml`이 `jekyll-feed`를 막음 | 플러그인은 같은 이름 파일이 있으면 생성하지 않는다. 커스텀 파일은 RSS 2.0인데 head는 Atom(`application/atom+xml`)으로 안내 | 루트 `feed.xml`을 지우고 플러그인 Atom 피드 사용 | 대기 |
 | A6 | 개인 문서가 공개 URL로 게시됨 | `projects/japan_trip/docs/`의 Visit Japan QR 2장(본인·동행인), 수족관 e-ticket, 렌터카 예약 이미지. 여행 페이지 지갑 섹션에서 링크됨. 사이트맵에서는 제외했다(A1) | 여행이 끝났으면 파일과 링크 제거. 이미 git 기록에 남아 있으므로 완전 삭제는 기록 정리가 필요 | 대기 |
+| A7 | Multi-THuMBS 3D 뷰어가 다른 Analytics로 방문 정보를 보냄 | `projects/multi-thumbs/viewer/viser-client/index.html`에 viser 배포판의 Google tag `G-662WDGHPZZ`가 그대로 들어 있다. 뷰어 iframe이 열릴 때마다 viser 개발자 쪽 Analytics로 전송된다(블로그 속성은 `G-KFB51P1TDJ`) | 사용자 확인 후 해당 `<script>` 두 개 삭제. 외부 빌드 결과물이라 뷰어를 다시 받을 때마다 확인 | 대기 (2026-11-06 발견) |
 
 ## B. 죽은 코드·중복
 
@@ -29,7 +30,7 @@
 | B3 | 옛 홈 체인 | `old/` → `_layouts/newhome.html` → `_includes/portpolio/head.html` → `assets/css/portpolio.css`, `terminal.css`. 현재 메인과 무관 | A3과 함께 체인 전체 삭제 | 대기 |
 | B4 | 사용처 없는 대형 CSS·설정 | `assets/css/bootstrap.min.css`(134KB) 참조 없음. `staticman.yml`·`_config.yml`의 staticman/disqus/algolia 등 빈 설정(댓글은 utterances). `Rakefile`은 존재하지 않는 `test/`를 쓰는 테마 개발용. `package.json` 이름이 `minimal-mistakes` | 삭제 또는 실제 사용하는 값만 남기기 | 대기 |
 | B5 | 글 파일 관례 위반 | `a2j.md`(날짜 없음, 게시 안 됨), `posegpt copy.md`, 파일명·`date` 불일치 3건(`ddetr_to_tflite`, `pressit(1)`, `bison`) | 사용자 확인 후 정리. 공개 URL은 permalink로 고정돼 있어 파일명 변경은 안전 | 대기 |
-| B6 | 옛 카테고리 페이지 17개 | `_pages/categories/`에 새 key 8개와 옛 이름(DL_paper, Blog, cctv 등)이 공존. 옛 URL 유지 목적. `dalle.md`는 이전되지 않은 옛 형식이라 빈 목록을 보여줌. 모두 사이트맵에서는 제외(A1) | 옛 URL 유입이 있으면 유지, 없으면 새 카테고리로 redirect(`jekyll-redirect-from`은 GitHub Pages 허용 플러그인) | 대기 |
+| B6 | 옛 카테고리 페이지 17개 | `_pages/categories/`에 새 key 8개와 옛 이름(DL_paper, Blog, cctv 등)이 공존. 옛 URL 유지 목적. `dalle.md`는 이전되지 않은 옛 형식이라 빈 목록을 보여줌. 모두 사이트맵에서는 제외(A1) | 옛 URL 유입이 있으면 유지, 없으면 새 카테고리로 redirect(`jekyll-redirect-from`은 GitHub Pages 허용 플러그인) | 완료(미커밋, 2026-11-06): Search Console 색인에 7개가 남아 있고 Analytics에도 방문이 있어 삭제 대신 넘기기로 함. 플러그인 없이 `_layouts/redirect.html`(noindex·canonical·meta refresh)을 만들고 17개 파일과 `life.html`을 `layout: redirect` + `redirect_to`로 바꿈. 옮길 곳은 각 카테고리 글이 지금 속한 카테고리·시리즈. `blog-collection.html`의 `legacy_category` 분기와 `.blog-collection-note` CSS는 쓰는 곳이 없어져 지움. 글의 `legacy_category` 값은 기록으로 남김 |
 | B7 | 동작하지 않는 워크플로 | `.github/workflows/main.yml`(Auto Indexing)은 PR에만 실행되고 URL이 하드코딩돼 있으며 비밀값을 env로 넘기지 않는다 | 삭제하거나, 필요하면 push 시 변경된 글 URL을 보내도록 재작성 | 대기 |
 
 ## C. 성능·용량
