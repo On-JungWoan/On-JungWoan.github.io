@@ -103,6 +103,9 @@ analytics:
     tracking_id          : "G-KFB51P1TDJ"
     anonymize_ip         : # true, false (default)
 
+# Google AdSense 게시자 ID. 루트 ads.txt의 pub ID와 같게 둔다. 비우면 광고 스크립트를 넣지 않는다.
+adsense_client           : "ca-pub-6467001070059486"
+
 
 # Site Author
 author:
@@ -165,6 +168,7 @@ exclude:
   - README.md
   - Makefile
   - scripts
+  - old # 2026-11-06: 옛 홈 두 벌(/old/). 게시하지 않고 파일만 남긴다(백로그 A3·B3)
   - projects/japan_trip/plan.md
   - "*.sublime-project"
   - "*.sublime-workspace"
@@ -309,7 +313,6 @@ defaults:
   # 사이트맵(jekyll-sitemap)에서 뺄 경로. 개별 페이지는 frontmatter에 `sitemap: false`를 둔다.
   - { scope: { path: "old" }, values: { sitemap: false } }
   - { scope: { path: "_pages/TIL.md" }, values: { sitemap: false } }
-  - { scope: { path: "privacy-policy.md" }, values: { sitemap: false } }
   - { scope: { path: "google68d0eec5853f59b3.html" }, values: { sitemap: false } }
   - { scope: { path: "assets/fonts" }, values: { sitemap: false } }
   - { scope: { path: "assets/institutions" }, values: { sitemap: false } }

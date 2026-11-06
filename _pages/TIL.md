@@ -1,3 +1,7 @@
+---
+# 2026-11-06: 옛 TIL 모음(아래 주석 처리된 front matter). 외부 문서 링크만 있어 게시하지 않는다(백로그 A3).
+published: false
+---
 <!-- ---
 title: "TIL 내용 모음"
 layout: archive

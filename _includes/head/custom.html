@@ -15,8 +15,11 @@
   {% endif %}
 {% endif %}
 
-<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6467001070059486"
-     crossorigin="anonymous"></script> -->
+{% if jekyll.environment == 'production' and site.adsense_client %}
+  <!-- Google AdSense: 사이트 연결 확인용 메타 태그와 광고 스크립트. ID는 _config.yml adsense_client. -->
+  <meta name="google-adsense-account" content="{{ site.adsense_client }}">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.adsense_client }}" crossorigin="anonymous"></script>
+{% endif %}
 
 <!-- insert favicons. use https://realfavicongenerator.net/ -->
 
