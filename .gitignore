@@ -14,3 +14,6 @@ node_modules/
 
 # Claude Code 개인 설정
 .claude/settings.local.json
+
+# 지갑 원본(암호화 전). 절대 커밋하지 않는다 — _docs/wallet.md
+_wallet/

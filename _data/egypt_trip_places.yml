@@ -1,0 +1,1007 @@
+---
+# 일정 화면의 장소 카드(사진·설명·입장료·알아둘 점)입니다. 일정 자체는 _data/egypt_trip.yml에 있어요.
+# event: 이 카드를 붙일 일정 항목의 id. 카드에 보이는 시각은 그 일정 항목에서 가져와요.
+# whenNote: 시각 옆에 덧붙일 말 (선택)
+# rating: must(꼭 가기), rec(추천), opt(시간 되면), skip(빼도 됨)
+# 비용은 원화를 같이 적어요: 1 EGP ≈ ₩25, $1 ≈ ₩1,327, €1 ≈ ₩1,559 (Wise, 11/14).
+checks:
+- place: nubianmuseum
+  label: 누비아 박물관
+  text: ' 매표는 16:00에 끝나요. 일정표는 11/23 16:00 도착이에요.'
+- place: gem
+  label: GEM
+  text: 에서 11/20–21에 UTH 페스티벌이 열린다고 해요. 예매할 때 그날 운영을 확인하세요.
+- text: '별도 티켓이 많아요: 대피라미드 내부 EGP 1,000 (₩25,000), 세라페움 340 (₩8,500), 투탕카멘 무덤 700 (₩17,500), 세티 1세 무덤 2,000 (₩50,000), 덴데라 지붕·지하 묘실 각 100 (₩2,500).'
+fees:
+  rows:
+  - label: 꼭 가기만
+    athens: €50
+    athensKrw: ₩78,000
+    egypt: EGP 7,130
+    egyptKrw: ₩178,300
+  - label: 꼭 가기 + 추천
+    athens: €70
+    athensKrw: ₩109,100
+    egypt: EGP 9,870
+    egyptKrw: ₩246,800
+  - label: 일정표 전부
+    athens: €82
+    athensKrw: ₩127,800
+    egypt: EGP 10,830
+    egyptKrw: ₩270,800
+  note: 위 별도 티켓, 필레 배, 투어비는 빠진 금액이에요. 원화는 Wise 환율(1 EGP ≈ ₩25, €1 ≈ ₩1,559)로 계산했어요. 이집트 유적은 학생 요금이 대부분 성인의 절반이고, ISIC 국제학생증 실물을 요구하는 곳이 많아요.
+ratings:
+- id: must
+  label: 꼭 가기
+  text: 이 여행의 핵심. 빼면 아쉬운 곳
+- id: rec
+  label: 추천
+  text: 일정이 맞으면 가면 좋은 곳
+- id: opt
+  label: 시간 되면
+  text: 지나가는 길이거나 짧게 들르는 곳
+- id: skip
+  label: 빼도 됨
+  text: 피곤하면 가장 먼저 뺄 곳
+places:
+- id: plaka
+  name: 플라카 · 아나피오티카
+  en: Plaka & Anafiotika
+  rating: rec
+  event: d1-plaka
+  lead: 아크로폴리스 바로 아래에 붙은, 아테네에서 가장 오래된 동네예요.
+  desc: 플라카는 식당과 기념품 가게가 모인 좁은 골목 동네예요. 그 위쪽 아나피오티카는 19세기에 아나피 섬 출신 석공들이 고향 섬처럼 지은 하얀 집들이 모인 곳이라, 도심 한가운데서 그리스 섬마을 분위기가 나요.
+  facts:
+  - label: 입장료
+    value: 무료
+  - label: 운영시간
+    value: 상시
+  - label: 시간
+    value: 1–1.5시간
+  tips:
+  - text: 아나피오티카는 사람이 사는 주택가예요. 조용히 지나가요.
+  - text: 계단과 비탈이 많아요. 미끄럽지 않은 신발이 편해요.
+  - text: 골목을 따라 위로 올라가면 바로 아레오파고스 언덕으로 이어져요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Carrer_del_barri_de_Plaka%2C_Atenes.JPG/960px-Carrer_del_barri_de_Plaka%2C_Atenes.JPG
+    page: https://commons.wikimedia.org/wiki/File:Carrer_del_barri_de_Plaka,_Atenes.JPG
+    author: Joanbanjo
+    license: CC BY-SA 3.0
+- id: sunset
+  name: 아레오파고스 · 필로파푸 언덕
+  en: Areopagus & Filopappou Hill
+  rating: rec
+  event: d1-sunset
+  lead: 아크로폴리스를 바라보며 해 지는 걸 보는 무료 전망 언덕이에요.
+  desc: 아레오파고스는 아크로폴리스 입구 바로 옆 바위 언덕으로, 고대 아테네의 법정이 열리고 사도 바울이 설교한 곳으로 알려져 있어요. 필로파푸 언덕은 남서쪽으로 조금 떨어져 있어서 파르테논과 도시, 멀리 바다까지 한 화면에 들어와요.
+  facts:
+  - label: 입장료
+    value: 무료
+  - label: 운영시간
+    value: 상시
+  - label: 시간
+    value: 30분–1시간
+  tips:
+  - text: 11월 중순 아테네는 17시 10분쯤 해가 져요. 16시 40분쯤 자리 잡으면 좋아요.
+  - text: 아레오파고스 바위는 오랜 세월 닳아서 반들반들하고 미끄러워요. 어두워진 뒤 내려올 때 특히 조심하세요.
+  - text: '하나만 고르면: 가까운 건 아레오파고스(플라카에서 몇 분), 사진은 필로파푸(15–20분 오르막).'
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/View_of_the_Acropolis_from_Philopappos_Hill_on_May_1%2C_2021.jpg/960px-View_of_the_Acropolis_from_Philopappos_Hill_on_May_1%2C_2021.jpg
+    page: https://commons.wikimedia.org/wiki/File:View_of_the_Acropolis_from_Philopappos_Hill_on_May_1,_2021.jpg
+    author: George E. Koronaios
+    license: CC BY-SA 4.0
+  - src: https://upload.wikimedia.org/wikipedia/commons/0/0d/Areopagus_hill.jpg
+    page: https://commons.wikimedia.org/wiki/File:Areopagus_hill.jpg
+    author: O.Mustafin
+    license: CC0
+- id: monastiraki
+  name: 모나스티라키 광장
+  en: Monastiraki Square
+  rating: opt
+  event: d1-dinner
+  lead: 저녁을 먹고 조명 켜진 아크로폴리스를 올려다보는 광장이에요.
+  desc: 지하철 1·3호선이 만나는 광장으로, 주변에 수블라키 가게, 루프탑 바, 벼룩시장 골목이 몰려 있어요. 광장에서 올려다보면 언덕 위 아크로폴리스가 밤새 조명을 받고 있어요.
+  facts:
+  - label: 입장료
+    value: 무료
+  - label: 운영시간
+    value: 상시
+  - label: 시간
+    value: 1–2시간 (저녁 포함)
+  tips:
+  - text: 사람이 많은 곳이라 소매치기를 조심하세요. 가방은 앞으로 메는 게 좋아요.
+  - text: 인기 루프탑은 저녁에 붐벼서 자리 잡기가 어려울 수 있어요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Monastiraki_Square_on_June_6%2C_2020.jpg/960px-Monastiraki_Square_on_June_6%2C_2020.jpg
+    page: https://commons.wikimedia.org/wiki/File:Monastiraki_Square_on_June_6,_2020.jpg
+    author: George E. Koronaios
+    license: CC BY-SA 4.0
+- id: acropolis
+  name: 아크로폴리스 · 파르테논 신전
+  en: Acropolis & Parthenon
+  rating: must
+  event: d2-acropolis
+  lead: 기원전 5세기 아테네 전성기에 세운 신전들이 모인 언덕이에요. 이번 아테네 일정의 중심이에요.
+  desc: 아테나 여신의 신전인 파르테논, 소녀 모양 기둥(카리아티드)으로 유명한 에레크테이온, 아테나 니케 신전, 정문인 프로필라이아가 언덕 위에 모여 있어요. 서양 건축의 기준이 된 건물들을 실제 크기로 보는 곳이에요.
+  facts:
+  - label: 입장료
+    value: €30 (₩46,800 · 시간 지정 예약, 겨울 할인 없음)
+  - label: 운영시간
+    value: 겨울(11–3월) 08:00–17:00, 마지막 입장 16:30
+  - label: 시간
+    value: 1.5–2시간
+  tips:
+  - text: 예약할 때 고른 1시간 단위 입장 시간에 맞춰 들어가요. 08:00 첫 타임이 가장 한산해요.
+  - text: 대리석 바닥이 반들반들해요. 밑창이 있는 운동화를 신으세요.
+  - text: 파르테논은 복원 공사 중이라 비계가 일부 걸려 있을 수 있어요.
+  - text: 이 티켓으로 아크로폴리스 박물관은 못 들어가요. 박물관은 따로 사야 해요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/The_Parthenon_in_Athens.jpg/960px-The_Parthenon_in_Athens.jpg
+    page: https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg
+    author: Steve Swayne
+    license: CC BY 2.0
+- id: acromuseum
+  name: 아크로폴리스 박물관
+  en: Acropolis Museum
+  rating: must
+  event: d2-museum
+  lead: 언덕 위 신전에서 나온 진품 조각을 모아 둔 박물관이에요.
+  desc: 에레크테이온의 카리아티드 진품 5개가 여기 있고, 꼭대기 층에는 파르테논을 둘렀던 조각(프리즈)을 원래 건물과 같은 방향과 크기로 배치해서 창밖의 실제 파르테논과 나란히 볼 수 있어요. 1층 바닥 일부는 유리로 되어 있어 아래 고대 주거지 발굴 현장이 보여요.
+  facts:
+  - label: 입장료
+    value: €20 (₩31,200 · 아크로폴리스와 별도)
+  - label: 운영시간
+    value: 현지 확인
+  - label: 시간
+    value: 1.5–2시간
+  tips:
+  - text: 언덕을 먼저 보고 박물관에 오면 '아까 본 그 자리에 있던 것'이 바로 연결돼요. 일정표 순서 그대로가 좋아요.
+  - text: 파르테논 조각 중 영국박물관에 있는 부분은 하얀 석고 복제품으로 채워 두었어요. 그 빈자리도 볼거리예요.
+  - text: '공식 예매처: etickets.theacropolismuseum.gr'
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Acropolis_Museum_in_Athens_with_Acropolis_View.jpg/960px-Acropolis_Museum_in_Athens_with_Acropolis_View.jpg
+    page: https://commons.wikimedia.org/wiki/File:Acropolis_Museum_in_Athens_with_Acropolis_View.jpg
+    author: Pinterpandai.com
+    license: CC BY-SA 3.0
+- id: agora
+  name: 고대 아고라 · 헤파이스토스 신전
+  en: Ancient Agora & Temple of Hephaestus
+  rating: rec
+  event: d2-agora
+  lead: 고대 아테네의 시장이자 정치와 철학의 무대예요. 가장 온전하게 남은 그리스 신전이 있어요.
+  desc: 소크라테스가 사람들과 토론하던 광장이에요. 언덕 위 헤파이스토스 신전은 기원전 5세기 신전 중 가장 온전하게 남은 것으로 꼽히고, 복원된 아탈로스 주랑(스토아) 안에 이곳에서 나온 유물을 모은 작은 박물관이 있어요.
+  facts:
+  - label: 입장료
+    value: €20 (₩31,200 · 박물관 포함)
+  - label: 운영시간
+    value: 겨울 08:00–16:30 (화요일은 10:00 개장)
+  - label: 시간
+    value: 1–1.5시간
+  tips:
+  - text: 2025년 4월에 여러 유적을 묶은 통합권과 겨울 반값이 없어져서, 지금은 유적마다 따로 사야 해요.
+  - text: 아크로폴리스에서 걸어서 10분쯤이라 내려오는 길에 들르기 좋아요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Temple_of_Hephaestus_viewed_from_the_Stoa_of_Attalos_in_Athens%2C_Greece.jpg/960px-Temple_of_Hephaestus_viewed_from_the_Stoa_of_Attalos_in_Athens%2C_Greece.jpg
+    page: https://commons.wikimedia.org/wiki/File:Temple_of_Hephaestus_viewed_from_the_Stoa_of_Attalos_in_Athens,_Greece.jpg
+    author: Julian Lupyan
+    license: CC0
+- id: syntagma
+  name: 신타그마 광장 · 국립정원
+  en: Syntagma Square & National Garden
+  rating: opt
+  event: d2-syntagma
+  lead: 국회의사당 앞 광장이에요. 전통 복장 근위병의 교대식을 볼 수 있어요.
+  desc: 국회의사당 앞 무명용사 기념비를 대통령 근위대(에브조네스)가 지키는데, 매시 정각에 느린 걸음과 다리를 높이 차올리는 독특한 동작으로 교대해요. 바로 옆 국립정원은 그늘진 산책로가 있는 도심 정원이에요.
+  facts:
+  - label: 입장료
+    value: 무료
+  - label: 운영시간
+    value: 교대식 매시 정각
+  - label: 시간
+    value: 30분–1시간
+  tips:
+  - text: 15:00 정각 교대식을 보고 16:30에 공항으로 출발하면 동선이 깔끔해요.
+  - text: 신타그마역에서 공항 가는 지하철(3호선)을 탈 수 있어요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Evzones_at_Changing_of_the_Guard%2C_Syntagma_Square%2C_Athens.JPG/960px-Evzones_at_Changing_of_the_Guard%2C_Syntagma_Square%2C_Athens.JPG
+    page: https://commons.wikimedia.org/wiki/File:Evzones_at_Changing_of_the_Guard,_Syntagma_Square,_Athens.JPG
+    author: Marshallhenrie
+    license: CC BY-SA 4.0
+- id: stadium
+  name: 판아테나이코 경기장
+  en: Panathenaic Stadium
+  rating: opt
+  event: d2-syntagma
+  whenNote: 신타그마 대신
+  lead: 전부 대리석으로 만든 경기장이에요. 1896년 첫 근대 올림픽이 열렸어요.
+  desc: 고대 경기장 자리에 19세기 말 대리석으로 다시 지은 곳이에요. 지금도 올림픽 성화를 그리스에서 개최국으로 넘기는 행사가 여기서 열려요. 트랙을 걸어 보고 관중석 꼭대기까지 올라갈 수 있어요.
+  facts:
+  - label: 입장료
+    value: €12 (₩18,700 · 오디오가이드 포함)
+  - label: 운영시간
+    value: 겨울 08:00–17:00
+  - label: 시간
+    value: 45분
+  tips:
+  - text: 입구 밖에서도 경기장 모양이 거의 다 보여요. 시간이 빠듯하면 겉만 보고 지나가도 돼요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Panathenaic_Stadium_-_panoramio_%281%29.jpg/960px-Panathenaic_Stadium_-_panoramio_%281%29.jpg
+    page: https://commons.wikimedia.org/wiki/File:Panathenaic_Stadium_-_panoramio_(1).jpg
+    author: Mister No
+    license: CC BY 3.0
+- id: khufu
+  name: 쿠푸 대피라미드
+  en: Great Pyramid of Khufu
+  rating: must
+  event: d3-khufu
+  lead: 고대 세계 7대 불가사의 중 유일하게 남은 것. 약 4,500년 전 쿠푸 왕의 무덤이에요.
+  desc: 원래 높이 약 146m로, 3,800년 가까이 세계에서 가장 높은 건축물이었어요. 약 230만 개의 돌블록을 쌓아 만들었어요. 바깥 둘레를 걷기만 해도 크기가 실감 나고, 별도 티켓을 사면 안쪽의 대회랑과 '왕의 방'까지 올라갈 수 있어요.
+  facts:
+  - label: 입장료
+    value: 기자 지역 입장 EGP 700 (₩17,500) · 내부는 EGP 1,000 (₩25,000) 별도
+  - label: 운영시간
+    value: 지역 08:00–16:00 (공식 사이트 기준)
+  - label: 시간
+    value: 외부 30분, 내부 포함 1시간
+  tips:
+  - text: 내부는 허리를 굽혀야 하는 좁고 가파른 통로에, 덥고 습해요. 왕의 방에는 빈 석관 하나뿐이라 답답한 곳이 싫으면 빼도 돼요.
+  - text: 내부 입장은 하루 인원 제한이 있다는 안내가 많아요. 들어갈 거면 일찍 사세요.
+  - text: 낙타·말·'공짜 사진' 호객이 많아요. 타기 전에 총액과 통화를 정하고, 원치 않으면 단호하게 거절하세요.
+  - text: 매표소는 카드 결제 위주예요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg/960px-Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg
+    page: https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg
+    author: Douwe C. van der Zee
+    license: CC BY-SA 4.0
+- id: panorama
+  name: 파노라마 포인트
+  en: Giza Panorama Point
+  rating: rec
+  event: d3-panorama
+  lead: 세 대피라미드와 작은 왕비 피라미드들이 한 화면에 들어오는 사막 언덕이에요.
+  desc: 피라미드 단지 남서쪽 언덕의 전망 지점이에요. 엽서에서 보던 '피라미드가 나란히 선' 구도가 여기서 나와요. 피라미드 바로 앞에서는 오히려 크기 때문에 전체 모습이 안 보여서, 이곳에서 한 번 물러나서 보는 게 좋아요.
+  facts:
+  - label: 입장료
+    value: 기자 지역 입장권에 포함
+  - label: 운영시간
+    value: 기자 지역과 같음
+  - label: 시간
+    value: 20–40분
+  tips:
+  - text: 대피라미드에서 꽤 떨어져 있어서 보통 차로 이동해요.
+  - text: 낙타 사진을 찍는 곳이라 호객이 가장 심한 곳 중 하나예요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Pyramids_of_the_Giza_Necropolis.jpg/960px-Pyramids_of_the_Giza_Necropolis.jpg
+    page: https://commons.wikimedia.org/wiki/File:Pyramids_of_the_Giza_Necropolis.jpg
+    author: KennyOMG
+    license: CC BY-SA 4.0
+- id: sphinx
+  name: 스핑크스 · 카프라 피라미드 · 계곡 신전
+  en: Great Sphinx, Khafre Pyramid & Valley Temple
+  rating: must
+  event: d3-sphinx
+  lead: 사람 머리에 사자 몸을 한 거대 석상과, 그 뒤의 두 번째 피라미드예요.
+  desc: 스핑크스는 길이 약 73m로, 바위 언덕을 통째로 깎아 만든 석상이에요. 카프라 왕의 피라미드 단지 일부로 여겨져요. 스핑크스를 가까이 보러 가는 길에 거대한 화강암 기둥으로 된 계곡 신전을 지나요. 카프라 피라미드는 꼭대기에 원래 겉면 석재가 조금 남아 있어서 멀리서도 알아볼 수 있어요.
+  facts:
+  - label: 입장료
+    value: 기자 지역 입장권에 포함
+  - label: 운영시간
+    value: 기자 지역과 같음
+  - label: 시간
+    value: 1시간
+  tips:
+  - text: 스핑크스 앞 전망 데크는 단체 관광객으로 금방 붐벼요. 오전 일찍이 나아요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Pyramid_of_Khafre_and_Sphinx%2C_Giza%2C_Greater_Cairo%2C_Egypt.jpg/960px-Pyramid_of_Khafre_and_Sphinx%2C_Giza%2C_Greater_Cairo%2C_Egypt.jpg
+    page: https://commons.wikimedia.org/wiki/File:Pyramid_of_Khafre_and_Sphinx,_Giza,_Greater_Cairo,_Egypt.jpg
+    author: M1chu
+    license: CC BY-SA 3.0
+- id: gem
+  name: 대이집트박물관 (GEM)
+  en: Grand Egyptian Museum
+  rating: must
+  event: d3-gem
+  lead: 2025년 11월에 전면 개관한 박물관이에요. 투탕카멘 유물을 처음으로 한곳에 모았어요.
+  desc: 피라미드에서 약 2km 떨어져 있어요. 입구 홀에 높이 약 11m의 람세스 2세 석상이 서 있고, 조각상이 줄지어 놓인 대계단을 끝까지 오르면 창 너머로 피라미드가 보여요. 핵심은 황금 마스크를 포함한 투탕카멘 무덤 유물 5,000여 점 전시관과, 쿠푸 왕의 배(태양선)를 전시한 별관이에요.
+  facts:
+  - label: 입장료
+    value: 외국인 성인 EGP 1,830 (₩45,800) · 학생 EGP 920 (₩23,000). 2026년 11월 1일 인상
+  - label: 운영시간
+    value: 매일 09:00–18:00, 수·토 21:00까지
+  - label: 시간
+    value: 3–4시간
+  tips:
+  - text: 현장 판매가 없어요. tickets.gem.eg에서 시간대를 골라 미리 사야 해요.
+  - text: 11/20(금)–21(토)에 GEM에서 UTH 페스티벌이 열린다는 발표가 있어요. 예매할 때 그날 운영과 혼잡을 확인하세요.
+  - text: 투탕카멘 전시관부터 먼저 보고, 남는 시간에 대계단과 다른 전시실을 보는 게 효율적이에요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Grand_Egyptian_Museum_Grand_Staircase.jpg/960px-Grand_Egyptian_Museum_Grand_Staircase.jpg
+    page: https://commons.wikimedia.org/wiki/File:Grand_Egyptian_Museum_Grand_Staircase.jpg
+    author: Slyronit
+    license: CC BY-SA 4.0
+  - src: https://upload.wikimedia.org/wikipedia/commons/d/d6/The_golden_mask_of_Tutankhamun_inside_the_Grand_Egyptian_Museum.jpg
+    page: https://commons.wikimedia.org/wiki/File:The_golden_mask_of_Tutankhamun_inside_the_Grand_Egyptian_Museum.jpg
+    author: Egyptiankeng
+    license: CC BY-SA 4.0
+- id: djoser
+  name: 사카라 · 조세르 계단식 피라미드
+  en: Saqqara — Step Pyramid of Djoser
+  rating: must
+  event: d4-saqqara
+  lead: 세계 최초의 거대 석조 건축물이자, 기자보다 약 100년 앞선 첫 피라미드예요.
+  desc: 기원전 27세기 건축가 임호테프가 설계한 6단 계단식 피라미드예요. 사카라는 고대 수도 멤피스의 공동묘지라, 주변에 귀족들의 무덤이 흩어져 있어요. 무덤 벽에는 농사, 사냥, 시장 같은 4,000여 년 전 일상이 정교하게 새겨져 있어요. 기자보다 사람이 훨씬 적어요.
+  facts:
+  - label: 입장료
+    value: 사카라 지역 EGP 600 (₩15,000) · 조세르 내부 +280 (₩7,000) · 메레루카 무덤 +200 (₩5,000) · 귀족·신왕국 무덤 +400 (₩10,000)
+  - label: 운영시간
+    value: 08:00–16:00
+  - label: 시간
+    value: 2–3시간
+  tips:
+  - text: 무덤마다 티켓이 따로예요. 기사나 가이드와 어디에 들어갈지 미리 정하면 돈과 시간을 아껴요.
+  - text: 통합권(EGP 1,400, ₩35,000)도 있지만 세라페움은 포함되지 않아요.
+  - text: 중앙(조세르)·북서(세라페움)·북동(메레루카) 구역마다 주차장이 있어요. 구역 사이는 차로 옮기고, 구역 안에서만 걸어요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Sakkara_01.jpg/960px-Sakkara_01.jpg
+    page: https://commons.wikimedia.org/wiki/File:Sakkara_01.jpg
+    author: Olaf Tausch
+    license: CC BY 3.0
+- id: serapeum
+  name: 세라페움
+  en: Serapeum of Saqqara
+  rating: opt
+  event: d4-saqqara
+  whenNote: 사카라 안
+  lead: 신성한 황소(아피스)를 묻은 지하 회랑과 거대한 화강암 석관들이에요.
+  desc: 바위를 파서 만든 긴 지하 통로 양옆 방마다, 한 덩어리 화강암으로 만든 석관이 하나씩 들어 있어요(24개). 석관 하나가 수십 톤이라 어떻게 옮겼는지가 지금도 화제가 돼요.
+  facts:
+  - label: 입장료
+    value: EGP 340 (₩8,500 · 사카라 지역권과 별도)
+  - label: 운영시간
+    value: 사카라와 같음
+  - label: 시간
+    value: 30–45분
+  tips:
+  - text: 지하라 조금 답답할 수 있지만 길은 평탄해요.
+  - text: 사카라만으로도 볼 게 많아서, 시간이 빠듯하면 가장 먼저 뺄 수 있는 곳이에요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Serapeum_corridor.jpg/960px-Serapeum_corridor.jpg
+    page: https://commons.wikimedia.org/wiki/File:Serapeum_corridor.jpg
+    author: Happa
+    license: CC BY 3.0
+- id: dahshur
+  name: 다슈르 · 굴절 피라미드 · 붉은 피라미드
+  en: Dahshur — Bent & Red Pyramids
+  rating: rec
+  event: d4-dahshur
+  lead: 피라미드를 '실패하고 다시 지은' 과정이 보이는 곳이에요. 붉은 피라미드는 안까지 들어가요.
+  desc: 쿠푸의 아버지 스네프루 왕이 지었어요. 굴절 피라미드는 짓는 도중에 경사를 바꿔서 중간이 꺾인 모양이 됐고, 이어서 지은 붉은 피라미드가 처음으로 면이 매끈한 '진짜 피라미드'가 됐어요. 사카라(계단식) → 다슈르(굴절 → 매끈) → 기자로 이어지는 발전 순서를 직접 확인할 수 있어요.
+  facts:
+  - label: 입장료
+    value: EGP 200 (₩5,000 · 붉은 피라미드 내부 추가 요금 없음)
+  - label: 운영시간
+    value: 08:00–17:00
+  - label: 시간
+    value: 1–1.5시간
+  tips:
+  - text: 붉은 피라미드 내부는 약 60m 길이의 낮고 가파른 통로를 허리를 숙이고 내려가야 해요. 다음 날 허벅지가 아플 수 있어요.
+  - text: 주변에 상점이나 호객이 거의 없어서 조용해요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Bent_Pyramid_%E6%9B%B2%E6%8A%98%E9%87%91%E5%AD%97%E5%A1%94_-_panoramio.jpg/960px-Bent_Pyramid_%E6%9B%B2%E6%8A%98%E9%87%91%E5%AD%97%E5%A1%94_-_panoramio.jpg
+    page: https://commons.wikimedia.org/wiki/File:Bent_Pyramid_%E6%9B%B2%E6%8A%98%E9%87%91%E5%AD%97%E5%A1%94_-_panoramio.jpg
+    author: lienyuan lee
+    license: CC BY 3.0
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Rote_Pyramide_%28Dahschur%29_04.jpg/960px-Rote_Pyramide_%28Dahschur%29_04.jpg
+    page: https://commons.wikimedia.org/wiki/File:Rote_Pyramide_(Dahschur)_04.jpg
+    author: Olaf Tausch
+    license: CC BY 3.0
+- id: citadel
+  name: 시타델 · 무함마드 알리 모스크
+  en: Cairo Citadel — Mosque of Muhammad Ali
+  rating: rec
+  event: d4-citadel
+  lead: 무카탐 언덕 위에서 카이로를 내려다보는 중세 성채와, 그 꼭대기의 거대한 돔 모스크예요.
+  desc: 12세기 살라딘이 십자군에 맞서 쌓기 시작한 성채로, 이후 수백 년 동안 이집트 통치자들이 머물렀어요. 성채 안의 무함마드 알리 모스크는 1830–1848년 이스탄불 아야소피아에 견줄 만하게 지은 오스만 양식 모스크예요. 아래층과 앞마당을 설화석고로 덮어서 '설화석고 모스크'라고도 불러요. 성벽 테라스에서 카이로 시내가 한눈에 보이고, 날이 맑으면 멀리 기자 피라미드까지 보여요.
+  facts:
+  - label: 입장료
+    value: EGP 550 (₩13,750 · 모스크 포함) · 차량 EGP 25 (₩625)
+  - label: 운영시간
+    value: 08:00–17:00 (무함마드 알리 모스크는 16:00까지)
+  - label: 시간
+    value: 1–1.5시간
+  tips:
+  - text: 모스크가 성채보다 1시간 일찍 닫아요. 도착하면 모스크부터 보세요.
+  - text: 모스크에 들어갈 땐 신발을 벗어요. 어깨와 무릎을 가리는 옷이 좋아요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Muhammad_Ali_Mosque%2C_Citadel%2C_Cairo%2C_Egypt3.jpg/960px-Muhammad_Ali_Mosque%2C_Citadel%2C_Cairo%2C_Egypt3.jpg
+    page: https://commons.wikimedia.org/wiki/File:Muhammad_Ali_Mosque,_Citadel,_Cairo,_Egypt3.jpg
+    author: Diego Delso
+    license: CC BY-SA 3.0
+- id: sultanhassan
+  name: 술탄 하산 · 알 리파이 모스크
+  en: Mosque-Madrasa of Sultan Hassan & Al-Rifa'i Mosque
+  rating: rec
+  event: d4-sultan-hassan
+  lead: 시타델 바로 아래 광장에 마주 선 두 거대 모스크예요. 술탄 하산은 이집트에서 손꼽히게 큰 모스크예요.
+  desc: 술탄 하산 모스크는 14세기 맘루크 시대에 지은 모스크 겸 학교(마드라사)예요. 높은 벽에 둘러싸인 안뜰과 사방으로 열린 거대한 아치 홀이 압도적이에요. 맞은편 알 리파이 모스크는 술탄 하산과 짝을 이루게 19–20세기에 지었고, 이집트 왕족과 마지막 이란 국왕(샤)의 무덤이 있어요.
+  facts:
+  - label: 입장료
+    value: 통합권 EGP 220 (₩5,500 · 두 모스크)
+  - label: 운영시간
+    value: 09:00–17:00
+  - label: 시간
+    value: 45분–1시간
+  tips:
+  - text: 시타델 정문(바브 알 아잡) 바로 북쪽 광장이라 시타델에서 걸어 내려가면 돼요.
+  - text: 금요일에는 예배 때문에 닫는 시간이 있지만, 11/21은 토요일이에요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Sultan_Hassan_%26_Rifai_Mosques_-_Cairo.jpg/960px-Sultan_Hassan_%26_Rifai_Mosques_-_Cairo.jpg
+    page: https://commons.wikimedia.org/wiki/File:Sultan_Hassan_%26_Rifai_Mosques_-_Cairo.jpg
+    author: Mustafa Waad Saeed
+    license: CC BY-SA 4.0
+- id: azharpark
+  name: 알아즈하르 공원
+  en: Al-Azhar Park
+  rating: rec
+  event: d4-azhar-park
+  lead: 구시가지와 시타델 사이 언덕 위 공원이에요. 해 질 녘 카이로 스카이라인을 보기 좋은 곳이에요.
+  desc: 수백 년 동안 쓰레기 더미였던 언덕을 2005년 아가 칸 재단이 30헥타르 넓이의 이슬람식 정원으로 바꿨어요. 높은 테라스에서 시타델과 모스크 첨탑이 늘어선 구시가지가 한눈에 보이고, 공원 가장자리에는 12세기 아이유브 왕조 성벽이 남아 있어요.
+  facts:
+  - label: 입장료
+    value: 약 EGP 40 (₩1,000 · 주말 요금)
+  - label: 운영시간
+    value: 09:00–23:00
+  - label: 시간
+    value: 1.5–2시간 (저녁 포함)
+  tips:
+  - text: 11월 말 카이로는 17:00쯤 해가 져요. 16:50쯤 도착하면 일몰과 조명이 켜지는 것까지 볼 수 있어요.
+  - text: 공원 안 Citadel View 레스토랑 테라스에서 시타델 쪽 전망을 보며 저녁을 먹을 수 있어요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Al-Azhar_Park_Cairo_01-2006.jpg/960px-Al-Azhar_Park_Cairo_01-2006.jpg
+    page: https://commons.wikimedia.org/wiki/File:Al-Azhar_Park_Cairo_01-2006.jpg
+    author: Błażej Pindor
+    license: CC BY 3.0
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Al-Azhar_Sunset.jpg/960px-Al-Azhar_Sunset.jpg
+    page: https://commons.wikimedia.org/wiki/File:Al-Azhar_Sunset.jpg
+    author: Waynemowery
+    license: CC BY-SA 4.0
+- id: obelisk
+  name: 미완성 오벨리스크
+  en: Unfinished Obelisk
+  rating: opt
+  event: d5-obelisk
+  lead: 채석장 바위에 붙은 채 버려진, 역사상 가장 큰 오벨리스크예요.
+  desc: 완성됐다면 길이 약 42m, 무게 1,000톤이 넘었을 거라고 해요. 깎는 도중 금이 가서 포기했어요. 바위에서 떼어 내기 전 상태로 남아 있어서, 고대 이집트인이 돌을 어떻게 잘라 냈는지 작업 흔적을 직접 볼 수 있어요.
+  facts:
+  - label: 입장료
+    value: EGP 220 (₩5,500)
+  - label: 운영시간
+    value: 07:00–16:00
+  - label: 시간
+    value: 30–45분
+  tips:
+  - text: 볼거리는 오벨리스크 하나라 짧게 보고 나와요. 그늘이 거의 없어요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Obelisco_inacabado%2C_Asu%C3%A1n%2C_Egipto%2C_2022-04-01%2C_DD_153.jpg/960px-Obelisco_inacabado%2C_Asu%C3%A1n%2C_Egipto%2C_2022-04-01%2C_DD_153.jpg
+    page: https://commons.wikimedia.org/wiki/File:Obelisco_inacabado,_Asu%C3%A1n,_Egipto,_2022-04-01,_DD_153.jpg
+    author: Diego Delso
+    license: CC BY-SA 4.0
+- id: highdam
+  name: 아스완 하이댐
+  en: Aswan High Dam
+  rating: skip
+  event: d5-dam
+  lead: 1960년대에 나일강을 막아 만든 거대한 댐과 나세르 호수예요.
+  desc: 매년 범람하던 나일강을 다스리고 전기를 만들려고 지었어요. 댐 위에서 한쪽은 거대한 인공호수인 나세르 호수, 반대쪽은 나일강이 보여요. 이 댐 때문에 물에 잠길 뻔한 아부심벨과 필레 신전을 유네스코가 다른 곳으로 옮겼어요.
+  facts:
+  - label: 입장료
+    value: 소액 (현장 확인)
+  - label: 운영시간
+    value: 현지 확인
+  - label: 시간
+    value: 15–30분
+  tips:
+  - text: 경치 말고는 볼거리가 많지 않아요. 피곤하면 가장 먼저 빼도 되는 곳이에요.
+  - text: 필레 가는 길에 있어서 차로 잠깐 들르는 정도면 충분해요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/View_of_Lake_Nasser_from_Aswan_High_Dam%2C_Aswan%2C_AG%2C_EGY_%2848027083016%29.jpg/960px-View_of_Lake_Nasser_from_Aswan_High_Dam%2C_Aswan%2C_AG%2C_EGY_%2848027083016%29.jpg
+    page: https://commons.wikimedia.org/wiki/File:View_of_Lake_Nasser_from_Aswan_High_Dam,_Aswan,_AG,_EGY_(48027083016).jpg
+    author: Warren LeMay
+    license: CC0
+- id: philae
+  name: 필레 신전
+  en: Philae — Temple of Isis
+  rating: must
+  event: d5-philae
+  lead: 나일강 섬 위에 떠 있는 이시스 여신의 신전이에요. 배를 타고 들어가요.
+  desc: 고대 이집트 신앙이 가장 늦게까지 이어진 곳으로, 지금까지 알려진 마지막 상형문자 비문(서기 394년)이 여기 있어요. 옛 아스완 댐 때문에 해마다 물에 잠기다가, 1977–1980년에 유네스코가 신전 전체를 해체해서 근처의 더 높은 아길키아섬으로 옮겨 다시 세웠어요. 배를 타고 섬에 다가갈 때의 풍경이 가장 큰 볼거리예요.
+  facts:
+  - label: 입장료
+    value: EGP 550 (₩13,800) + 배 왕복 (보트 한 척 단위, 별도)
+  - label: 운영시간
+    value: 07:00–16:00
+  - label: 시간
+    value: 1.5–2시간
+  tips:
+  - text: 입장권을 먼저 사고 선착장에서 배를 타요. 배는 한 척 단위로 값을 정하니, 출발 전에 왕복과 대기 시간을 포함한 총액을 확정하세요.
+  - text: 신전 안 테라스 전망(파노라마)은 EGP 200 (₩5,000) 별도예요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/1977_bis_1980_wurde_die_Tempel_auf_der_Insel_Philae_auf_die_h%C3%B6her_gelegene_Insel_Agilka_versetzt._01.jpg/960px-1977_bis_1980_wurde_die_Tempel_auf_der_Insel_Philae_auf_die_h%C3%B6her_gelegene_Insel_Agilka_versetzt._01.jpg
+    page: https://commons.wikimedia.org/wiki/File:1977_bis_1980_wurde_die_Tempel_auf_der_Insel_Philae_auf_die_h%C3%B6her_gelegene_Insel_Agilka_versetzt._01.jpg
+    author: Holger Uwe Schmitt
+    license: CC BY-SA 4.0
+- id: felucca
+  name: 펠루카 · 엘레판티네섬
+  en: Felucca around Elephantine Island
+  rating: rec
+  event: d5-felucca
+  lead: 돛 하나로 가는 나일강 전통 범선을 타고 섬 사이를 도는 일몰 뱃놀이예요.
+  desc: 아스완의 나일강은 검은 화강암 바위섬과 사막 언덕 사이로 흘러서 풍경이 특히 좋아요. 엘레판티네섬에는 고대 유적과 누비아 마을이 있고, 서쪽 언덕 위로는 귀족 무덤과 아가 칸 영묘가 보여요.
+  facts:
+  - label: 입장료
+    value: 배 한 척 · 시간당 흥정
+  - label: 운영시간
+    value: 일몰 전후
+  - label: 시간
+    value: 1–1.5시간
+  tips:
+  - text: 11월 말 아스완은 17시 전후에 해가 져요.
+  - text: 가격은 '한 척 · 몇 시간 · 총액'으로 정하고, 내릴 때 내요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Felucca_R02.jpg/960px-Felucca_R02.jpg
+    page: https://commons.wikimedia.org/wiki/File:Felucca_R02.jpg
+    author: Marc Ryckaert (MJJR)
+    license: CC BY 3.0
+- id: nubian
+  name: 누비아 마을 (가르브 소헤일)
+  en: Nubian Village — Gharb Soheil
+  rating: opt
+  event: d5-nubian
+  lead: 파랑, 노랑 벽에 그림을 그린 집들이 모인 누비아 사람들의 마을이에요.
+  desc: 아스완 남쪽 나일강 서안에 있어요. 하이댐 때문에 고향을 잃은 누비아 사람들의 문화와 집 장식을 볼 수 있고, 지금은 게스트하우스, 식당, 기념품 가게가 많은 관광 마을이에요.
+  facts:
+  - label: 입장료
+    value: 마을은 무료 (배 별도)
+  - label: 운영시간
+    value: 저녁까지
+  - label: 시간
+    value: 2–3시간 (저녁 포함)
+  tips:
+  - text: 관광객 대상 가게가 많아서 상업적인 분위기가 있어요.
+  - text: 새끼 악어를 데리고 사진을 찍게 하는 집이 있어요. 동물 복지가 마음에 걸리면 피하세요.
+  - text: 다음 날 03:45에 일어나야 해서 저녁은 일찍 끝내는 게 좋아요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Art_on_Nubian_house%2C_Nagaa_Suhayl_Gharb%2C_Egypt.jpg/960px-Art_on_Nubian_house%2C_Nagaa_Suhayl_Gharb%2C_Egypt.jpg
+    page: https://commons.wikimedia.org/wiki/File:Art_on_Nubian_house,_Nagaa_Suhayl_Gharb,_Egypt.jpg
+    author: Petar Milošević
+    license: CC BY-SA 4.0
+- id: abusimbel
+  name: 아부심벨 대신전 · 네페르타리 신전
+  en: Abu Simbel Temples
+  rating: must
+  event: d6-temples
+  lead: 람세스 2세의 20m짜리 석상 네 개가 입구에 앉아 있는 암굴 신전이에요. 이번 여행의 하이라이트예요.
+  desc: 기원전 13세기에 람세스 2세가 수단 국경 가까운 바위산을 통째로 파서 만든 신전이에요. 1960년대에 하이댐으로 물에 잠기게 되자, 유네스코 주도로 신전을 1,000개가 넘는 블록으로 잘라 약 65m 높은 곳으로 옮겨 다시 지었어요. 옆의 작은 신전은 왕비 네페르타리와 하토르 여신에게 바친 곳으로, 왕비 석상이 왕과 같은 크기로 서 있는 드문 예예요.
+  facts:
+  - label: 입장료
+    value: EGP 750 (₩18,800)
+  - label: 운영시간
+    value: 06:00–17:00
+  - label: 시간
+    value: 현장 2시간 (아스완에서 왕복 약 7시간)
+  tips:
+  - text: 아스완에서 사막 도로로 편도 3시간 반쯤 걸려요. 새벽은 쌀쌀하니 얇은 겉옷과 간단한 아침거리를 챙기세요.
+  - text: 작은 신전(네페르타리)도 꼭 들어가 보세요. 큰 신전만 보고 서두르는 사람이 많아요.
+  - text: 햇빛이 신전 맨 안쪽 성소까지 들어오는 '태양 축제'는 2월 22일, 10월 22일이라 이번엔 해당이 없어요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Abu_Simbel%2C_fa%C3%A7ade_of_the_Great_Temple_%286201194723%29.jpg/960px-Abu_Simbel%2C_fa%C3%A7ade_of_the_Great_Temple_%286201194723%29.jpg
+    page: https://commons.wikimedia.org/wiki/File:Abu_Simbel,_fa%C3%A7ade_of_the_Great_Temple_(6201194723).jpg
+    author: Arian Zwegers
+    license: CC BY 2.0
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Templo_de_Nefertari%2C_Abu_Simbel%2C_Egipto%2C_2022-04-02%2C_DD_153.jpg/960px-Templo_de_Nefertari%2C_Abu_Simbel%2C_Egipto%2C_2022-04-02%2C_DD_153.jpg
+    page: https://commons.wikimedia.org/wiki/File:Templo_de_Nefertari,_Abu_Simbel,_Egipto,_2022-04-02,_DD_153.jpg
+    author: Diego Delso
+    license: CC BY-SA 4.0
+- id: nubianmuseum
+  name: 누비아 박물관
+  en: Nubian Museum
+  rating: rec
+  event: d6-museum
+  lead: 댐 때문에 물에 잠긴 누비아 지역의 역사를 보여 주는 박물관이에요.
+  desc: 유네스코와 함께 1997년에 문을 열었어요. 선사시대부터 파라오, 기독교, 이슬람 시대, 그리고 하이댐으로 마을이 수몰되기까지를 다루고, 아부심벨과 필레를 옮긴 기록도 있어요. 이틀 동안 본 것을 정리하기 좋은 곳이에요.
+  facts:
+  - label: 입장료
+    value: EGP 400 (₩10,000)
+  - label: 운영시간
+    value: 09:00–17:00 (매표 16:00 마감) · 목·금은 18:00–21:00도 열어요
+  - label: 시간
+    value: 1–1.5시간
+  tips:
+  - text: 일정표는 11/23(월) 16:00 도착인데 매표가 16:00에 끝나요. 아부심벨 밴이 15:00쯤 돌아오니 점심을 미루고 바로 가거나, 이번엔 쉬는 걸로 정하세요.
+    flag: 일정 확인
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Aswan_Nubian_Museum_entrance.jpg/960px-Aswan_Nubian_Museum_entrance.jpg
+    page: https://commons.wikimedia.org/wiki/File:Aswan_Nubian_Museum_entrance.jpg
+    author: Marc Ryckaert
+    license: CC BY 3.0
+- id: souk
+  name: 아스완 시장 (수크)
+  en: Aswan Souk
+  rating: opt
+  event: d6-souq
+  lead: 향신료, 말린 히비스커스, 누비아 공예품이 있는 긴 시장 거리예요.
+  desc: 아스완 역 근처에서 나일강과 나란히 이어지는 시장 거리예요. 카이로보다 호객이 덜하고 분위기가 느긋해서 저녁 산책하기 좋아요. 히비스커스(카르카데), 향신료, 대추야자가 많이 보여요.
+  facts:
+  - label: 입장료
+    value: 무료
+  - label: 운영시간
+    value: 저녁까지
+  - label: 시간
+    value: 1–2시간
+  tips:
+  - text: 향신료는 무게 단위로 흥정해요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Aswan_souk_Egypt_6.jpg/960px-Aswan_souk_Egypt_6.jpg
+    page: https://commons.wikimedia.org/wiki/File:Aswan_souk_Egypt_6.jpg
+    author: Karelj
+    license: 퍼블릭 도메인
+- id: komombo
+  name: 콤옴보 신전
+  en: Temple of Kom Ombo
+  rating: rec
+  event: d7-kom-ombo
+  lead: 악어 신 소베크와 매 신 하로에리스를 함께 모신 '쌍둥이 신전'이에요. 악어 미라 박물관이 붙어 있어요.
+  desc: 프톨레마이오스 왕조 때 나일강가 언덕 위에 지은 신전으로, 입구부터 성소까지 모든 것이 좌우로 두 개씩 있어요. 수술 도구처럼 보이는 부조로 유명하고, 옆 악어 박물관에는 이곳에서 나온 악어 미라들이 있어요.
+  facts:
+  - label: 입장료
+    value: EGP 450 (₩11,300 · 악어 박물관 포함)
+  - label: 운영시간
+    value: 07:00–21:00
+  - label: 시간
+    value: 1시간
+  tips:
+  - text: 강가 바로 옆이라 나일강 크루즈 배가 많이 서요. 크루즈 손님과 겹치면 붐벼요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Kom_Ombo_Portal_04.jpg/960px-Kom_Ombo_Portal_04.jpg
+    page: https://commons.wikimedia.org/wiki/File:Kom_Ombo_Portal_04.jpg
+    author: Olaf Tausch
+    license: CC BY 3.0
+- id: edfu
+  name: 에드푸 신전 (호루스 신전)
+  en: Temple of Edfu
+  rating: must
+  event: d7-edfu
+  lead: 이집트에서 보존 상태가 가장 좋은 신전이에요. 지붕까지 거의 그대로 남아 있어요.
+  desc: 매의 신 호루스에게 바친 신전으로, 기원전 237년부터 약 180년에 걸쳐 지었어요. 오랫동안 모래에 묻혀 있던 덕분에 거대한 탑문, 기둥 홀, 지붕 덮인 성소, 둘레 벽의 부조까지 고대 신전의 원래 모습을 가장 온전하게 볼 수 있어요.
+  facts:
+  - label: 입장료
+    value: EGP 550 (₩13,800)
+  - label: 운영시간
+    value: 07:00–17:00
+  - label: 시간
+    value: 1–1.5시간
+  tips:
+  - text: 신전을 하나만 봐야 한다면 여기를 고르라는 말이 나올 정도예요. 콤옴보보다 시간을 넉넉히 두세요.
+  - text: 선착장 쪽에서 마차 호객이 있지만, 이번엔 합승 투어 차로 가니 따로 탈 필요는 없어요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Temple_of_Edfu%2C_Pylon%2C_Egypt.jpg/960px-Temple_of_Edfu%2C_Pylon%2C_Egypt.jpg
+    page: https://commons.wikimedia.org/wiki/File:Temple_of_Edfu,_Pylon,_Egypt.jpg
+    author: Vyacheslav Argenberg
+    license: CC BY 4.0
+- id: luxortemple
+  name: 룩소르 신전 · 스핑크스 대로 (야경)
+  en: Luxor Temple & Avenue of Sphinxes
+  rating: must
+  event: d7-luxor-temple
+  lead: 도시 한가운데 있는 신전이에요. 밤 조명이 특히 아름다워요.
+  desc: 아멘호테프 3세와 람세스 2세가 주로 지었어요. 입구에 람세스 2세 좌상과 오벨리스크 하나가 서 있는데, 짝이었던 나머지 하나는 지금 파리 콩코르드 광장에 있어요. 입구 앞에서 카르낙 신전까지 약 2.7km 이어지는 스핑크스 대로가 2021년에 복원되어 공개됐어요.
+  facts:
+  - label: 입장료
+    value: EGP 500 (₩12,500)
+  - label: 운영시간
+    value: 06:00–20:00 (공식 사이트 기준)
+  - label: 시간
+    value: 1–1.5시간
+  tips:
+  - text: 해가 지고 조명이 켜질 때가 가장 예뻐요. 마지막 입장이 마감보다 이를 수 있으니 19:00 전에는 들어가세요.
+  - text: 신전 안쪽 높은 곳에 13세기 모스크(아부 알 하가그)가 그대로 얹혀 있는 것도 볼거리예요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Luxor_Temple_at_night%2C_Luxor%2C_Egypt.jpg/960px-Luxor_Temple_at_night%2C_Luxor%2C_Egypt.jpg
+    page: https://commons.wikimedia.org/wiki/File:Luxor_Temple_at_night,_Luxor,_Egypt.jpg
+    author: Vyacheslav Argenberg
+    license: CC BY 4.0
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/1300_Sphinxen_s%C3%A4umten_urspr%C3%BCnglich_die_Allee._07.jpg/960px-1300_Sphinxen_s%C3%A4umten_urspr%C3%BCnglich_die_Allee._07.jpg
+    page: https://commons.wikimedia.org/wiki/File:1300_Sphinxen_s%C3%A4umten_urspr%C3%BCnglich_die_Allee._07.jpg
+    author: Holger Uwe Schmitt
+    license: CC BY-SA 4.0
+- id: vok
+  name: 왕가의 계곡
+  en: Valley of the Kings
+  rating: must
+  event: d8-kings
+  lead: 신왕국 파라오들이 묻힌 계곡이에요. 화려하게 채색된 지하 무덤 안으로 들어가요.
+  desc: 약 500년 동안 파라오들이 피라미드 대신 이 계곡의 바위를 깊이 파서 무덤을 만들었어요. 지금까지 60개가 넘는 무덤이 발견됐고, 그중 일부를 돌아가며 공개해요. 벽과 천장을 덮은 저승 여행 그림의 색이 3,000년이 지났는데도 선명해요.
+  facts:
+  - label: 입장료
+    value: 기본 EGP 750 (₩18,800 · 공개 무덤 중 3곳) · 투탕카멘 +700 (₩17,500) · 세티 1세 +2,000 (₩50,000)
+  - label: 운영시간
+    value: 06:00–16:00 (겨울)
+  - label: 시간
+    value: 2–3시간
+  tips:
+  - text: 투탕카멘 무덤은 작고, 부장품은 GEM에 있어요. 안에는 미라와 석관, 벽화가 있는 방 하나뿐이라 GEM을 봤다면 건너뛰어도 돼요.
+  - text: 세티 1세 무덤은 가장 길고 장식이 화려한 무덤으로 꼽혀요. 하나만 추가한다면 여기예요.
+  - text: 무덤 안은 덥고 줄이 생겨요. 이를수록 좋아요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Tumba_de_Rams%C3%A9s_V_y_de_Rams%C3%A9s_VI%2C_Valle_de_las_Reyes%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_69.jpg/960px-Tumba_de_Rams%C3%A9s_V_y_de_Rams%C3%A9s_VI%2C_Valle_de_las_Reyes%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_69.jpg
+    page: https://commons.wikimedia.org/wiki/File:Tumba_de_Rams%C3%A9s_V_y_de_Rams%C3%A9s_VI,_Valle_de_las_Reyes,_Luxor,_Egipto,_2022-04-03,_DD_69.jpg
+    author: Diego Delso
+    license: CC BY-SA 4.0
+- id: hatshepsut
+  name: 하트셉수트 장제전
+  en: Mortuary Temple of Hatshepsut
+  rating: rec
+  event: d8-hatshepsut
+  lead: 절벽 아래 3층 테라스로 지은, 여성 파라오를 기리는 신전이에요.
+  desc: 기원전 15세기 여성 파라오 하트셉수트의 장제전이에요. 깎아지른 절벽과 수평으로 펼쳐진 테라스가 어우러져서 현대 건축처럼 보여요. 벽에는 먼 남쪽 나라 '푼트'로 떠난 교역 원정 장면이 새겨져 있어요.
+  facts:
+  - label: 입장료
+    value: EGP 440 (₩11,000)
+  - label: 운영시간
+    value: 06:00–16:00 (겨울)
+  - label: 시간
+    value: 1시간
+  tips:
+  - text: 그늘이 거의 없어서 한낮엔 뜨거워요. 모자와 물을 챙기세요.
+  - text: 주차장에서 입구까지 꽤 걸어요. 소액을 내고 타는 작은 전동차가 있어요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Templo_funerario_de_Hatshepsut%2C_Valle_de_las_Reyes%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_118.jpg/960px-Templo_funerario_de_Hatshepsut%2C_Valle_de_las_Reyes%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_118.jpg
+    page: https://commons.wikimedia.org/wiki/File:Templo_funerario_de_Hatshepsut,_Valle_de_las_Reyes,_Luxor,_Egipto,_2022-04-03,_DD_118.jpg
+    author: Diego Delso
+    license: CC BY-SA 4.0
+- id: habu
+  name: 메디나트 하부 (람세스 3세 장제전)
+  en: Medinet Habu
+  rating: rec
+  event: d8-habu
+  lead: 덜 붐비지만 색이 많이 남은 깊은 부조로 유명한 거대한 신전이에요.
+  desc: 람세스 3세의 장제전으로, 성채 같은 입구를 지나면 원래 채색이 남아 있는 기둥과 천장이 나와요. 바깥벽에는 '바다 민족'과 싸운 전쟁 장면이 크게 새겨져 있어요. 사람이 적어서 천천히 둘러보기 좋아요.
+  facts:
+  - label: 입장료
+    value: EGP 220 (₩5,500)
+  - label: 운영시간
+    value: 06:00–17:00
+  - label: 시간
+    value: 1시간
+  tips:
+  - text: 표는 유적지가 아니라 서안 문화재 감독청 매표소에서 카드로만 팔아요. 데이르 엘 메디나 표도 같이 사세요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Thebes%2C_Medinet_Habu%2C_Egypt%2C_Temple_of_Ramesses_III%2C_First_Pylon%2C_Ancient_Egypt.jpg/960px-Thebes%2C_Medinet_Habu%2C_Egypt%2C_Temple_of_Ramesses_III%2C_First_Pylon%2C_Ancient_Egypt.jpg
+    page: https://commons.wikimedia.org/wiki/File:Thebes,_Medinet_Habu,_Egypt,_Temple_of_Ramesses_III,_First_Pylon,_Ancient_Egypt.jpg
+    author: Vyacheslav Argenberg
+    license: CC BY 4.0
+- id: memnon
+  name: 멤논 거상
+  en: Colossi of Memnon
+  rating: opt
+  event: d8-memnon
+  lead: 길가에 앉아 있는 높이 약 18m의 아멘호테프 3세 석상 두 개예요.
+  desc: 원래는 거대한 장제전 입구를 지키던 석상인데, 신전은 거의 사라지고 석상만 남았어요. 그리스·로마 시대에는 새벽에 소리를 낸다고 해서 유명한 관광지였어요.
+  facts:
+  - label: 입장료
+    value: 무료
+  - label: 운영시간
+    value: 상시
+  - label: 시간
+    value: 10–15분
+  tips:
+  - text: 차를 세우고 사진만 찍고 가는 곳이에요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Colossi_of_Memnon_May_2015_2.JPG/960px-Colossi_of_Memnon_May_2015_2.JPG
+    page: https://commons.wikimedia.org/wiki/File:Colossi_of_Memnon_May_2015_2.JPG
+    author: MusikAnimal
+    license: CC BY-SA 4.0
+- id: karnak
+  name: 카르낙 신전
+  en: Karnak Temple Complex
+  rating: must
+  event: d8-karnak
+  lead: 2,000년 동안 계속 덧지은, 세계에서 가장 큰 고대 신전 단지 중 하나예요.
+  desc: 테베의 주신 아문을 모신 곳으로, 30명이 넘는 파라오가 증축했어요. 가장 유명한 대열주실에는 높이 최대 약 21m의 돌기둥 134개가 숲처럼 서 있어요. 오벨리스크, 신성한 호수, 거대한 탑문까지 다 보려면 하루로도 모자랄 만큼 넓어요.
+  facts:
+  - label: 입장료
+    value: EGP 600 (₩15,000 · 야외 박물관 포함 · 무트 신전은 +200, ₩5,000)
+  - label: 운영시간
+    value: 06:00–17:00
+  - label: 시간
+    value: 2–3시간
+  tips:
+  - text: 17:00에 닫아요. 이날은 14:00에 들어가서 2시간 반쯤 볼 수 있어요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Luxor%2C_Egypt%2C_Karnak%2C_Great_Hypostyle_Hall.jpg/960px-Luxor%2C_Egypt%2C_Karnak%2C_Great_Hypostyle_Hall.jpg
+    page: https://commons.wikimedia.org/wiki/File:Luxor,_Egypt,_Karnak,_Great_Hypostyle_Hall.jpg
+    author: Vyacheslav Argenberg
+    license: CC BY 4.0
+- id: luxormuseum
+  name: 룩소르 박물관
+  en: Luxor Museum
+  rating: opt
+  event: d8-museum
+  lead: 작지만 전시가 좋은 박물관이에요. 이 지역에서 나온 걸작 위주예요.
+  desc: 테베 지역에서 나온 조각과 유물 중 좋은 것만 골라 조명을 잘 갖춰 전시했어요. 1989년 룩소르 신전 땅속에서 무더기로 발견된 석상들을 모은 별관, 투탕카멘 무덤 유물 일부, 왕의 미라 두 구가 있어요.
+  facts:
+  - label: 입장료
+    value: EGP 400 (₩10,000)
+  - label: 운영시간
+    value: 겨울 09:00–13:00, 17:00–20:00
+  - label: 시간
+    value: 1–1.5시간
+  tips:
+  - text: 05:15 출발부터 이어진 긴 하루의 끝이라, 피곤하면 빼고 쉬는 게 나아요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Luxor_Museum_1.JPG/960px-Luxor_Museum_1.JPG
+    page: https://commons.wikimedia.org/wiki/File:Luxor_Museum_1.JPG
+    author: Charlesdrakew
+    license: 퍼블릭 도메인
+- id: deirmedina
+  name: 데이르 엘 메디나
+  en: Deir el-Medina
+  rating: rec
+  event: d8-deir
+  lead: 왕의 무덤을 만든 장인들의 마을과, 그들이 자기 가족을 위해 만든 작고 화려한 무덤이에요.
+  desc: 왕가의 계곡 무덤을 판 석공과 화가들이 살던 마을 터예요. 그들이 자기 가족을 위해 만든 무덤은 작지만 실력 좋은 화가들의 솜씨라 색이 매우 선명해요. 노란 바탕 벽화로 유명한 센네젬 무덤이 대표적이에요.
+  facts:
+  - label: 입장료
+    value: EGP 220 (₩5,500)
+  - label: 운영시간
+    value: 06:00–17:00
+  - label: 시간
+    value: 45분–1시간
+  tips:
+  - text: 표는 유적지가 아니라 서안 문화재 감독청 매표소에서 카드로만 팔아요. 메디나트 하부 표 살 때 같이 사세요.
+  - text: 파셰두 무덤(TT3)은 매표소에서 추가 표가 필요하고, 닫혀 있을 때도 있어요.
+  - text: 무덤 입구가 좁고 계단이 가팔라요.
+  - text: 사람이 적어서 무덤 안을 여유 있게 볼 수 있어요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Deir_el-Medina-08-Grab_1-Sennedjem-18.-20.Dyn-1982-gje.jpg/960px-Deir_el-Medina-08-Grab_1-Sennedjem-18.-20.Dyn-1982-gje.jpg
+    page: https://commons.wikimedia.org/wiki/File:Deir_el-Medina-08-Grab_1-Sennedjem-18.-20.Dyn-1982-gje.jpg
+    author: Gerd Eichmann
+    license: CC BY-SA 4.0
+- id: dendera
+  name: 덴데라 하토르 신전
+  en: Dendera Temple of Hathor
+  rating: must
+  event: d9-dendera
+  lead: 천장의 파란 별자리 그림과 색이 가장 잘 남은 신전 중 하나예요.
+  desc: 사랑과 음악의 여신 하토르의 신전으로, 지금 모습은 주로 프톨레마이오스·로마 시대에 지었어요. 기둥마다 하토르 얼굴이 새겨진 홀의 천장이 최근 청소로 짙은 파랑과 금색을 되찾았어요. 지붕 위 예배당에는 유명한 덴데라 황도대 부조의 복제품이 있고(진품은 루브르 박물관), 좁은 지하 묘실 벽에도 부조가 남아 있어요.
+  facts:
+  - label: 입장료
+    value: EGP 300 (₩7,500) · 지붕(파노라마) +100 (₩2,500) · 지하 묘실 +100 (₩2,500)
+  - label: 운영시간
+    value: 07:00–17:00
+  - label: 시간
+    value: 1.5–2시간
+  tips:
+  - text: 지붕과 지하 묘실은 입장권과 따로 사야 해요. 둘 다 보면 합계 EGP 500 (₩12,500)이에요.
+  - text: 신전 뒤쪽 바깥벽에 클레오파트라와 아들 카이사리온 부조가 있어요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Temple_of_Hathor%2C_Ceiling%2C_Dendera%2C_Egypt.jpg/960px-Temple_of_Hathor%2C_Ceiling%2C_Dendera%2C_Egypt.jpg
+    page: https://commons.wikimedia.org/wiki/File:Temple_of_Hathor,_Ceiling,_Dendera,_Egypt.jpg
+    author: Vyacheslav Argenberg
+    license: CC BY 4.0
+- id: reef
+  name: 후르가다 해변 · 하우스리프
+  en: Hurghada beach & house reef
+  rating: rec
+  event: d10-swim
+  lead: 발표가 끝나고 숙소 앞바다에서 바로 하는 수영과 스노클링이에요.
+  desc: 홍해는 산호초가 해안 가까이 붙어 있어서, 리조트 앞 '하우스리프'에 걸어 들어가 스노클만 써도 산호와 열대어를 볼 수 있어요. 11월 말에도 바닷물은 수영할 만한 편이에요.
+  facts:
+  - label: 입장료
+    value: 숙소에 따라 다름
+  - label: 운영시간
+    value: 낮 동안
+  - label: 시간
+    value: 반나절
+  tips:
+  - text: 하우스리프가 있는지는 숙소마다 달라요. 숙소를 고를 때 '하우스리프'나 스노클링용 부두가 있는지 확인하세요.
+  - text: 산호는 만지거나 밟으면 안 되고, 날카로워서 베일 수 있어요. 아쿠아슈즈가 있으면 편해요.
+  - text: 체험 스쿠버를 하면 다음 날 비행까지 18–24시간을 띄워야 해요. 일정표대로면 괜찮아요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Coral_reefs_in_Hurghada.JPG/960px-Coral_reefs_in_Hurghada.JPG
+    page: https://commons.wikimedia.org/wiki/File:Coral_reefs_in_Hurghada.JPG
+    author: Aymangabalawy
+    license: CC BY-SA 3.0
+- id: giftun
+  name: 기프툰섬 스노클링 투어
+  en: Giftun Islands National Park
+  rating: rec
+  event: d11-giftun
+  lead: 후르가다 앞바다의 해양 국립공원이에요. 보트로 산호 포인트 2–3곳과 섬 해변에 가요.
+  desc: 후르가다 해안에서 약 8km 떨어진 큰 기프툰, 작은 기프툰 두 섬과 주변 산호초가 국립공원이에요. 마리나에서 보트로 45분쯤 나가 포인트마다 스노클링을 하고, 하얀 모래 해변에서 쉬는 하루짜리 투어가 보통이에요.
+  facts:
+  - label: 입장료
+    value: 투어비 + 국립공원 입장료 약 $5 (₩6,600 · 투어에 빠진 경우가 많음)
+  - label: 운영시간
+    value: 보통 08:00 출발
+  - label: 시간
+    value: 하루 (약 8시간)
+  tips:
+  - text: 국립공원 입장료가 투어에 포함인지 예약할 때 확인하고, 소액 현금을 챙기세요.
+  - text: 오후에는 바람이 세지는 편이라 아침 출발이 나아요.
+  - text: 이날 밤 21:05 비행기라 16:00 전에 돌아오는 투어로 고르세요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Giftun_Soraya01.JPG/960px-Giftun_Soraya01.JPG
+    page: https://commons.wikimedia.org/wiki/File:Giftun_Soraya01.JPG
+    author: vberger
+    license: 퍼블릭 도메인
+- id: marina
+  name: 후르가다 마리나
+  en: Hurghada Marina
+  rating: opt
+  event: d9-dinner
+  whenNote: 11/27 저녁에도
+  lead: 요트 선착장을 따라 식당과 카페가 모인 산책로예요.
+  desc: 후르가다 시내 쪽 정박장으로, 기프툰 투어 보트가 출발하는 곳이기도 해요. 저녁에 산책하며 해산물 식당이나 카페에 가기 좋아요.
+  facts:
+  - label: 입장료
+    value: 무료
+  - label: 운영시간
+    value: 저녁까지
+  - label: 시간
+    value: 1–2시간
+  tips:
+  - text: 관광지 가격이라 비싼 편이에요.
+  - text: 메뉴 가격에 세금과 봉사료가 따로 붙는 경우가 많으니 주문 전에 확인하세요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Hurghada_Marina_005.jpg/960px-Hurghada_Marina_005.jpg
+    page: https://commons.wikimedia.org/wiki/File:Hurghada_Marina_005.jpg
+    author: Amr F.Nagy
+    license: 퍼블릭 도메인
+sources:
+- label: 이집트 유적 입장료·운영시간 · 이집트 관광유물부 공식 사이트 (2026-11-13 확인)
+  url: https://egymonuments.gov.eg/en/archaeological-sites/
+- label: 시타델 입장료·차량 요금 · 이집트 관광유물부 (2026-11-17 확인)
+  url: https://egymonuments.gov.eg/en/archaeological-sites/cairo-citadel/
+- label: 무함마드 알리 모스크 운영시간 · 이집트 관광유물부 (2026-11-17 확인)
+  url: https://egymonuments.gov.eg/en/monuments/muhammad-ali-mosque
+- label: 무함마드 알리 모스크 건립 · Années de Pèlerinage
+  url: https://www.annees-de-pelerinage.com/?p=9331
+- label: 술탄 하산 운영시간 · 이집트 관광유물부 (2026-11-17 확인)
+  url: https://egymonuments.gov.eg/monuments/mosque-and-madrasa-of-sultan-hasan/
+- label: 술탄 하산·알 리파이 통합권 · Sem Elegant Voyage (2026-03 갱신)
+  url: https://semelegantvoyage.com/en-us/al-azhar-mosque-islamic-cairo-guide/
+- label: 알 리파이 모스크 위치·금요일 운영 · AAA
+  url: https://www.aaa.com/tripcanvas/attraction/al-rifai-mosque-%28masjid-al-rifa%27i%29-VA22130
+- label: 알아즈하르 공원 운영시간·레스토랑 · Egyptra
+  url: https://egyptra.pro/al-azhar-park
+- label: 알아즈하르 공원 주말 요금 · Kidzapp
+  url: https://kidzapp.com/eg/kids-activities/cairo/outdoor-nature/al-azhar-park-60932
+- label: 사카라 구역별 주차장 · Sailing Stone Travel
+  url: https://sailingstonetravel.com/saqqara-the-ultimate-guide/
+- label: GEM 가격 인상·UTH 페스티벌 · Egyptian Streets (2026-10-27)
+  url: https://egyptianstreets.com/?p=105530
+- label: 룩소르 박물관·메디나트 하부·데이르 엘 메디나 요금, 하트셉수트 겨울 운영시간 · Explore Luxor (2026-10 갱신)
+  url: https://exploreluxor.org/luxor-entrance-fees
+- label: 콤옴보 악어 박물관 포함 여부 · travel2egypt
+  url: https://travel2egypt.org/ticket-prices-for-attractions-in-aswan/
+- label: 아크로폴리스 운영시간 · Hellenic Heritage
+  url: https://www.hh.gr/en/?p=1582
+- label: 아크로폴리스 가격 개편 · Proto Thema (2025-04)
+  url: https://en.protothema.gr/2025/04/14/what-tourists-say-about-the-e30-ticket-for-the-acropolis-new-prices-for-museums-and-archaeological-sites/
+- label: 고대 아고라 · 그리스 문화부
+  url: https://archaeologicalmuseums.culture.gov.gr/en/museum/5df34af3deca5e2d79e8c180
+- label: 판아테나이코 경기장 · Vacatis (2026-11)
+  url: https://vacatis.com/panathenaic-stadium
+- label: 아테네 일몰 시각 · Athens Tourism
+  url: https://www.athenstourism.org/?p=982
+- label: 왕가의 계곡 겨울 운영시간 · Wikivoyage
+  url: https://en.wikivoyage.org/wiki/Valley_of_the_Kings
+- label: 데이르 엘 메디나 매표소(카드만) · Atlas Obscura
+  url: https://atlasobscura.com/places/deir-el-medina
+- label: 파셰두 무덤 추가 표 · Earth Trekkers
+  url: https://earthtrekkers.com/?p=38437
+- label: 기프툰 국립공원 입장료 · Pure Nile Tours
+  url: https://pureniletours.com/?p=18319
+- label: ISIC 실물 카드 · Egypt Tours Plus
+  url: https://www.egypttoursplus.com/how-much-to-visit-pyramids-in-egypt/

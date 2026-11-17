@@ -1,0 +1,73 @@
+{% comment %}
+  날짜별 일정. 장소 카드가 붙은 일정 항목(_data/egypt_trip_places.yml의 event)은 사진 카드로,
+  나머지(이동·식사·체크인 등)는 얇은 줄로 그린다.
+{% endcomment %}
+{% for day in include.trip.days %}
+  {% assign date_parts = day.date | split: "-" %}
+  <section class="day" id="day-{{ day.id }}" data-day="{{ day.id }}" aria-labelledby="day-{{ day.id }}-title">
+    <header class="dayhead">
+      <p class="date">{{ date_parts[1] | plus: 0 }}/{{ date_parts[2] | plus: 0 }} ({{ day.weekday }}) · {{ day.id }}일째 · {{ day.city }}</p>
+      <h2 id="day-{{ day.id }}-title">{{ day.title }}</h2>
+      <p class="lead">{{ day.summary }}</p>
+      <p class="stay">오늘 밤 <b>{{ day.stay }}</b></p>
+    </header>
+
+    {% if day.stops.size > 0 %}
+      <details class="day-map-box" data-day="{{ day.id }}">
+        <summary>이날 지도 <span>장소 {{ day.stops.size }}곳</span></summary>
+        <div class="day-map" id="day-map-{{ day.id }}" data-day="{{ day.id }}" role="region" aria-label="{{ date_parts[1] | plus: 0 }}월 {{ date_parts[2] | plus: 0 }}일 이동 지도"></div>
+      </details>
+    {% endif %}
+
+    <ol class="tl">
+      {% for event in day.events %}
+        {% assign go_url = "" %}
+        {% if event.directions %}
+          {% assign go_from = include.trip.stops | where: "id", event.directions.origin | first %}
+          {% assign go_to = include.trip.stops | where: "id", event.directions.destination | first %}
+          {% capture go_url %}https://www.google.com/maps/dir/?api=1&amp;origin={{ go_from.query | url_encode }}&amp;destination={{ go_to.query | url_encode }}&amp;travelmode={{ event.directions.mode }}{% endcapture %}
+          {% assign go_label = "길찾기" %}
+        {% elsif event.stops %}
+          {% assign first_stop_id = event.stops | first %}
+          {% assign go_stop = include.trip.stops | where: "id", first_stop_id | first %}
+          {% capture go_url %}https://www.google.com/maps/search/?api=1&amp;query={{ go_stop.query | url_encode }}{% endcapture %}
+          {% assign go_label = "지도 앱에서 열기" %}
+        {% endif %}
+        {% assign event_places = include.guide.places | where: "event", event.id %}
+
+        {% if event_places.size > 0 %}
+          <li class="cards">
+            {% for place in event_places %}
+              {% include egypt_trip/place_card.html place=place event=event day_id=day.id ratings=include.guide.ratings first=forloop.first go_url=go_url go_label=go_label %}
+            {% endfor %}
+          </li>
+        {% else %}
+          <li class="row kind-{{ event.kind }}{% if event.minor %} is-minor{% endif %}{% if event.optional %} is-optional{% endif %}{% if event.highlight %} is-highlight{% endif %}" data-event="{{ event.id }}">
+            <p class="row-time"><time datetime="{{ event.start }}">{{ event.time }}</time>{% if event.until %}<span class="until">–{{ event.until }}</span>{% endif %}{% if event.zone %}<span class="zone">{{ event.zone }}</span>{% endif %}</p>
+            <div class="row-body">
+              <h3>{% if event.optional %}<span class="flag-opt">선택</span> {% endif %}{{ event.title }}</h3>
+              {% if event.text %}<p class="row-text">{{ event.text }}</p>{% endif %}
+              {% if event.tags %}
+                <ul class="tags">{% for tag in event.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+              {% endif %}
+              {% if event.stops or go_url != "" %}
+                <p class="actions">
+                  {% if event.stops %}<button type="button" class="show-on-map" data-day="{{ day.id }}" data-stops="{{ event.stops | join: ' ' }}">지도에서 보기</button>{% endif %}
+                  {% if go_url != "" %}<a class="go" href="{{ go_url }}" target="_blank" rel="noreferrer">{{ go_label }}</a>{% endif %}
+                </p>
+              {% endif %}
+            </div>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ol>
+
+    {% if day.note %}
+      <aside class="day-note" aria-labelledby="day-{{ day.id }}-note">
+        <h3 id="day-{{ day.id }}-note">{{ day.note.title }}</h3>
+        <ul>{% for item in day.note.items %}<li>{{ item }}</li>{% endfor %}</ul>
+        {% if day.note.text %}<p>{{ day.note.text }}</p>{% endif %}
+      </aside>
+    {% endif %}
+  </section>
+{% endfor %}

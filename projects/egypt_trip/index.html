@@ -1,0 +1,266 @@
+---
+layout: null
+sitemap: false
+---
+{% assign trip = site.data.egypt_trip %}
+{% assign guide = site.data.egypt_trip_places %}
+{% assign asset_version = site.github.build_revision %}
+{% unless asset_version %}
+  {% assign asset_version = site.time | date: "%s" %}
+{% endunless %}
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f3c88">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{{ trip.trip.title }}</title>
+  <meta name="description" content="2026년 11월 아테네, 카이로, 아스완, 룩소르, 후르가다 여행 일정과 장소 가이드.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=Nanum+Myeongjo:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="assets/css/trip.css?v={{ asset_version }}">
+</head>
+<body>
+  <a class="skip" href="#days">일정으로 건너뛰기</a>
+
+  <header class="mast">
+    <div class="wrap">
+      <a class="home" href="/">On JungWoan</a>
+      <p class="kicker">겨울 휴가 · 2026년 11월</p>
+      <h1>{{ trip.trip.title }}</h1>
+      <p class="sub">아테네에서 1박 반을 보내고 카이로, 아스완, 룩소르를 지나 후르가다 바다에서 마무리하는 10박 11일이에요. 날짜별 일정 사이사이에 장소마다 무엇을 보는 곳인지, 얼마나 걸리고 얼마인지, 가기 전에 알아둘 점을 붙였어요.</p>
+      <ul class="meta">
+        <li>기간 <b>11/18–11/29</b></li>
+        <li>장소 <b>{{ guide.places.size }}곳</b></li>
+        <li>입장료·운영시간 조사 <b>2026-11-13</b></li>
+        <li>사진은 인터넷에 연결돼 있을 때 보여요</li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="grid2 lead-grid">
+      <section class="now" aria-labelledby="now-title">
+        <p class="now-date" id="now-date">여행 일정</p>
+        <p class="now-label" id="now-label">첫 일정</p>
+        <p class="now-time" id="now-time">03:30</p>
+        <h2 class="now-title" id="now-title">Gloucester Green 버스 정류장 도착</h2>
+        <p class="now-meta">
+          <span id="now-countdown">11월 18일 수요일</span>
+          <a class="now-go" id="now-go" href="#" target="_blank" rel="noreferrer" hidden>길찾기</a>
+          <a class="now-day" id="now-day" href="#day-1" hidden>오늘 일정 보기</a>
+          <a class="now-day now-wallet" href="wallet/" data-wallet>지갑 · 탑승권·QR</a>
+        </p>
+        <p class="now-current" id="now-current" hidden></p>
+
+        <div class="river" aria-hidden="true">
+          <div class="river-line"><span class="river-flow" id="river-flow"></span><span class="river-dot" id="river-dot"></span></div>
+          <ol class="river-regions">
+            {% for region in trip.trip.regions %}
+              {% assign region_start = region.from | minus: 1 | times: 100.0 | divided_by: trip.days.size %}
+              {% assign region_span = region.to | minus: region.from | plus: 1 | times: 100.0 | divided_by: trip.days.size %}
+              <li style="left:{{ region_start }}%;width:{{ region_span }}%">{{ region.name }}</li>
+            {% endfor %}
+          </ol>
+        </div>
+
+        <dl class="clocks">
+          {% for clock in trip.trip.clocks %}
+            <div><dt>{{ clock.label }}</dt><dd data-clock="{{ clock.zone }}">--:--</dd></div>
+          {% endfor %}
+        </dl>
+      </section>
+
+      <section class="panel alert" aria-labelledby="checks-title">
+        <h2 id="checks-title">일정표와 안 맞는 부분</h2>
+        <ol>
+          {% for check in guide.checks %}
+            <li>{% if check.place %}<a href="#p-{{ check.place }}">{{ check.label }}</a>{% endif %}{{ check.text }}</li>
+          {% endfor %}
+        </ol>
+      </section>
+    </div>
+
+    <section class="panel route" aria-labelledby="route-title">
+      <div class="route-map" id="route-map" role="region" aria-label="여행 전체 동선 지도"></div>
+      <div class="route-body">
+        <h2 id="route-title">동선</h2>
+        <p class="small">아테네에서 카이로로 날아가, 밤 비행기로 아스완까지 내려간 뒤 나일강을 따라 룩소르로 올라오고, 홍해에서 마무리해요. 도시 이름을 누르면 그날 일정으로 가요.</p>
+        <ol class="journey">
+          {% for step in trip.journey %}
+            {% if step.place %}
+              <li class="journey-place">
+                <a href="#day-{{ step.days[0] }}">
+                  <strong>{{ step.place }}</strong>
+                  <span class="journey-when">{{ step.when }}{% if step.stay %}, {{ step.stay }}{% endif %}</span>
+                  {% if step.extra %}<span class="journey-extra">{{ step.extra }}</span>{% endif %}
+                </a>
+              </li>
+            {% else %}
+              <li class="journey-leg"><span class="journey-mode">{{ step.leg }}</span> {{ step.detail }}</li>
+            {% endif %}
+          {% endfor %}
+        </ol>
+        <p class="small">지도 선은 일정 파악용 개략선이에요. 실제 길은 각 일정의 길찾기 링크로 확인하세요.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="bar">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="장소를 추천도로 거르기">
+        <button type="button" data-f="all" aria-pressed="true">전체 <span>{{ guide.places.size }}</span></button>
+        {% for rating in guide.ratings %}
+          {% assign rated = guide.places | where: "rating", rating.id %}
+          <button type="button" data-f="{{ rating.id }}" aria-pressed="false">{{ rating.label }} <span>{{ rated.size }}</span></button>
+        {% endfor %}
+      </div>
+      <a class="wallet-go" href="wallet/" data-wallet>지갑</a>
+      <nav class="daynav" aria-label="날짜로 이동">
+        {% for day in trip.days %}
+          {% assign date_parts = day.date | split: "-" %}
+          <a href="#day-{{ day.id }}" data-day="{{ day.id }}"><b>{{ date_parts[1] | plus: 0 }}/{{ date_parts[2] | plus: 0 }}</b><span>{{ day.city }}</span></a>
+        {% endfor %}
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap" id="days">
+    <section class="board" aria-labelledby="board-title">
+      <h2 id="board-title">한눈에 보기</h2>
+      <ul class="legend">
+        {% for rating in guide.ratings %}
+          <li><span class="chip {{ rating.id }}">{{ rating.label }}</span>{{ rating.text }}</li>
+        {% endfor %}
+      </ul>
+      {% for day in trip.days %}
+        {% assign date_parts = day.date | split: "-" %}
+        {% capture pills %}{% for event in day.events %}{% assign event_places = guide.places | where: "event", event.id %}{% for place in event_places %}<a class="pill {{ place.rating }}" data-rating="{{ place.rating }}" href="#p-{{ place.id }}">{{ place.name }}</a>{% endfor %}{% endfor %}{% endcapture %}
+        {% assign pills = pills | strip %}
+        {% if pills != "" %}
+          <div class="brow">
+            <div class="bdate"><b>{{ date_parts[1] | plus: 0 }}/{{ date_parts[2] | plus: 0 }} ({{ day.weekday }})</b><span>{{ day.title }}</span></div>
+            <div class="bpills">{{ pills }}</div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </section>
+
+    {% include egypt_trip/schedule.html trip=trip guide=guide %}
+
+    <p class="empty" id="empty" hidden>이 추천도에 해당하는 장소가 없어요.</p>
+
+    <section class="prep" aria-label="예약과 준비">
+      <section class="panel" aria-labelledby="fees-title">
+        <h2 id="fees-title">입장료 합계 (성인 기본 티켓)</h2>
+        <table class="money">
+          <tr><th scope="col">고르는 범위</th><td class="num">아테네</td><td class="num">이집트</td></tr>
+          {% for row in guide.fees.rows %}
+            <tr><th scope="row">{{ row.label }}</th><td class="num">{{ row.athens }}<span>{{ row.athensKrw }}</span></td><td class="num">{{ row.egypt }}<span>{{ row.egyptKrw }}</span></td></tr>
+          {% endfor %}
+        </table>
+        <p class="small">{{ guide.fees.note }}</p>
+      </section>
+
+      <section class="panel bookings" aria-labelledby="bookings-title">
+        <h2 id="bookings-title">예약 정보</h2>
+        <p class="small">예약을 마치면 <code>_data/egypt_trip.yml</code>의 <code>bookings</code>에 채워 주세요. 사이트가 공개라서 여기 적은 값은 누구나 볼 수 있어요.</p>
+        <div class="booking-groups">
+          {% assign booking_groups = trip.bookings | group_by: "group" %}
+          {% for group in booking_groups %}
+            <section class="booking-group" aria-labelledby="booking-group-{{ forloop.index }}">
+              <h3 id="booking-group-{{ forloop.index }}">{{ group.name }}</h3>
+              <ul class="booking-list">
+                {% for item in group.items %}
+                  <li class="booking">
+                    <p class="booking-title">{{ item.title }}</p>
+                    <p class="booking-when">{{ item.when }}</p>
+                    <dl class="booking-fields">
+                      {% for field in item.fields %}
+                        <div>
+                          <dt>{{ field.label }}</dt>
+                          <dd>
+                            {% if field.value == "" %}
+                              <span class="none">아직 없음</span>
+                            {% elsif field.href %}
+                              <a href="{{ field.href }}" target="_blank" rel="noreferrer">{{ field.value }}</a>
+                            {% else %}
+                              <span class="value">{{ field.value }}</span>
+                            {% endif %}
+                            {% if field.copy and field.value != "" %}
+                              <button type="button" class="copy" data-copy="{{ field.value | escape }}" aria-label="{{ field.label }} 복사">복사</button>
+                            {% endif %}
+                          </dd>
+                        </div>
+                      {% endfor %}
+                    </dl>
+                  </li>
+                {% endfor %}
+              </ul>
+            </section>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="panel todo" aria-labelledby="todo-title">
+        <div class="todo-head">
+          <h2 id="todo-title">할 일과 챙길 것</h2>
+          <button type="button" class="todo-reset">처음 상태로</button>
+        </div>
+        <p class="small">예약이 끝난 것은 미리 체크해 뒀어요. 체크는 이 브라우저에만 저장돼요.</p>
+        <div class="todo-groups">
+          {% for group in trip.checklist %}
+            <section class="todo-group" aria-labelledby="todo-group-{{ forloop.index }}">
+              <h3 id="todo-group-{{ forloop.index }}">{{ group.group }} <span class="todo-count" data-todo-count>0/{{ group.items.size }}</span></h3>
+              <ul>
+                {% for item in group.items %}
+                  <li>
+                    <label class="todo-item">
+                      <input type="checkbox" data-todo="{{ item.id }}"{% if item.done %} checked{% endif %}>
+                      <span><strong>{{ item.title }}</strong> <small>{{ item.description }}</small></span>
+                    </label>
+                  </li>
+                {% endfor %}
+              </ul>
+            </section>
+          {% endfor %}
+        </div>
+      </section>
+    </section>
+
+    <footer class="foot">
+      <h2>출처</h2>
+      <h3>일정·교통</h3>
+      <ul>
+        {% for source in trip.sources %}
+          <li>{% if source.url %}<a href="{{ source.url }}" target="_blank" rel="noreferrer">{{ source.label }}</a>{% else %}{{ source.label }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+      <h3>장소 정보</h3>
+      <ul>
+        {% for source in guide.sources %}
+          <li><a href="{{ source.url }}" target="_blank" rel="noreferrer">{{ source.label }}</a></li>
+        {% endfor %}
+      </ul>
+      <h2>사진</h2>
+      <p>모든 사진은 위키미디어 공용(Wikimedia Commons)의 자유 라이선스 사진이에요. 각 사진 아래에 저작자와 라이선스를 적고 원본 페이지를 연결했어요. 요금과 시간은 자주 바뀌니 가기 직전에 한 번 더 확인하세요.</p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live-status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="assets/js/trip-data.js?v={{ asset_version }}"></script>
+  <script src="assets/js/trip-access.js?v={{ asset_version }}"></script>
+  <script src="assets/js/trip.js?v={{ asset_version }}"></script>
+  <script src="assets/js/trip-wallet.js?v={{ asset_version }}"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+    }
+  </script>
+</body>
+</html>

@@ -170,6 +170,7 @@ exclude:
   - scripts
   - old # 2026-11-06: 옛 홈 두 벌(/old/). 게시하지 않고 파일만 남긴다(백로그 A3·B3)
   - projects/japan_trip/plan.md
+  - projects/egypt_trip/plan.md
   - "*.sublime-project"
   - "*.sublime-workspace"
   - vendor

@@ -1,0 +1,910 @@
+---
+layout: null
+sitemap: false
+---
+{% raw %}<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#1f3c88">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="지갑">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" href="icon-192.png">
+  <title>지갑 · 아테네·이집트 여행</title>
+  <script>if (/[?&]embed\b/.test(location.search)) document.documentElement.classList.add("embed");</script>
+  <style>
+    :root {
+      --paper: #f3f4f7;
+      --ink: #15171c;
+      --muted: #5a6171;
+      --line: #e0e3ea;
+      --card: #ffffff;
+      --lapis: #1f3c88;
+      --flight: #1f3c88;
+      --bus: #9a3412;
+      --ticket: #9c6d18;
+      --local: #1f7a6f;
+      --warn: #9a3412;
+      --warn-bg: #fff3ea;
+      --focus: #2f6fed;
+      --radius: 18px;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "IBM Plex Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    body { margin: 0; min-height: 100vh; min-height: 100dvh; background: var(--paper); word-break: keep-all; overflow-wrap: break-word; }
+    button { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .wrap { max-width: 560px; margin: 0 auto; padding: calc(20px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom)); }
+    .back { display: inline-block; margin-bottom: 18px; color: var(--muted); font-size: 14px; font-weight: 650; text-decoration: none; }
+    .back:hover { color: var(--lapis); }
+    .close-btn { display: none; }
+    .embed .back { display: none; }
+    .embed .close-btn { display: inline-flex; }
+    .embed .wrap { padding-top: 16px; }
+    .lock .close-btn { position: absolute; top: 16px; right: 16px; border-color: rgba(255, 255, 255, .5); background: transparent; color: #fff; }
+    .eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .14em; }
+    h1 { margin: 0; font-size: 34px; line-height: 1.1; letter-spacing: -.02em; }
+    .msg { min-height: 1.5em; margin: 12px 2px 0; color: var(--muted); font-size: 14px; }
+    .msg.err { color: #b42318; }
+
+    /* Lock */
+    .lock { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 24px; background: var(--lapis); color: #fff; }
+    .lock .eyebrow, .lock .lead { color: rgba(255, 255, 255, .78); }
+    .lock .msg { color: rgba(255, 255, 255, .78); }
+    .lock .msg.err { color: #f7c95c; }
+    .lock .btn-primary { background: #fff; color: var(--lapis); }
+    .lock .back { color: rgba(255, 255, 255, .78); }
+    .lock-card { width: 100%; max-width: 360px; }
+    .lead { margin: 12px 0 24px; color: var(--muted); line-height: 1.55; }
+    .lock-field { display: flex; gap: 8px; }
+    .lock-field input { flex: 1; min-width: 0; padding: 14px 16px; border: 1px solid rgba(255, 255, 255, .5); border-radius: 12px; background: rgba(255, 255, 255, .1); color: #fff; font-size: 24px; letter-spacing: .25em; font-variant-numeric: tabular-nums; }
+    .lock-field input:focus { border-color: #fff; outline: none; }
+    .btn-primary { min-height: 52px; padding: 0 20px; border: 0; border-radius: 14px; background: var(--ink); color: #fff; font-size: 16px; font-weight: 650; cursor: pointer; }
+    .btn-primary:disabled { opacity: .55; cursor: progress; }
+
+    /* Header */
+    .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+    .top-actions { display: flex; gap: 8px; }
+    .btn { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--card); font-size: 14px; font-weight: 650; text-decoration: none; cursor: pointer; }
+    .btn-warn { border-color: #efc58c; background: var(--warn-bg); color: var(--warn); }
+    .btn-danger { color: #b42318; }
+    .meta { margin: 6px 2px 20px; color: var(--muted); font-size: 13px; }
+    .sec { margin: 0 2px 10px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .08em; }
+
+    /* Passes */
+    .cards { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .pass { overflow: hidden; border: 1px solid rgba(0, 0, 0, .05); border-radius: var(--radius); background: var(--card); box-shadow: 0 1px 0 rgba(0, 0, 0, .03), 0 10px 24px -18px rgba(40, 30, 10, .45); }
+    .k-flight { --k: var(--flight); }
+    .k-bus { --k: var(--bus); }
+    .k-ticket { --k: var(--ticket); }
+    .k-local { --k: var(--local); }
+    .pass-head { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; width: 100%; padding: 14px 16px 16px; border-top: 6px solid var(--k); cursor: pointer; }
+    .pass-head:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+    .tagline { display: flex; grid-column: 1 / -1; align-items: center; gap: 8px; color: var(--muted); font-size: 12.5px; font-weight: 650; }
+    .tag { color: var(--k); letter-spacing: .04em; }
+    .next-badge { padding: 2px 8px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 11px; }
+    .title { grid-column: 1; margin-top: 4px; font-size: 20px; font-weight: 750; line-height: 1.25; letter-spacing: -.01em; }
+    .sub { grid-column: 1; color: var(--muted); font-size: 14px; }
+    .chip { grid-row: 2 / 4; grid-column: 2; align-self: center; padding: 6px 10px; border: 1.5px solid var(--k); border-radius: 10px; color: var(--k); font-size: 15px; font-weight: 750; font-variant-numeric: tabular-nums; }
+    .pending { grid-column: 1 / -1; justify-self: start; margin-top: 8px; padding: 4px 8px; border-radius: 8px; background: var(--warn-bg); color: var(--warn); font-size: 13px; font-weight: 650; }
+    .pass-body { padding: 0 16px 16px; }
+    .perf { position: relative; height: 0; margin: 0 -16px 16px; border-top: 2px dashed var(--line); }
+    .perf::before, .perf::after { content: ""; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--paper); }
+    .perf::before { left: -10px; }
+    .perf::after { right: -10px; }
+    .code { all: unset; box-sizing: border-box; display: block; width: 100%; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; text-align: center; cursor: zoom-in; }
+    .code + .code, .code + .local-row { margin-top: 10px; }
+    .code:focus-visible { outline: 3px solid var(--focus); }
+    .code img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+    .code.qr img { width: min(240px, 72%); image-rendering: pixelated; }
+    .code.wide img { width: 100%; image-rendering: pixelated; }
+    .code.photo img { max-height: 320px; width: auto; }
+    .code-hint { display: block; margin-top: 10px; color: var(--muted); font-size: 13px; }
+    .local-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; color: var(--muted); font-size: 13px; }
+    .fields { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 16px 0 0; font-size: 15px; }
+    .fields dt { padding-top: 2px; color: var(--muted); font-size: 13px; white-space: nowrap; }
+    .fields dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    .note { margin: 14px 0 0; padding: 10px 12px; border-radius: 12px; background: #f5f0e6; color: #3d3933; font-size: 14px; line-height: 1.55; }
+    .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    details.past { margin-top: 24px; }
+    details.past > summary { padding: 8px 2px; color: var(--muted); font-weight: 650; list-style: none; cursor: pointer; }
+    details.past > summary::-webkit-details-marker { display: none; }
+    details.past .pass { opacity: .72; }
+
+    /* Reference numbers */
+    .refs { margin-top: 28px; }
+    .ref-group { margin-bottom: 14px; padding: 4px 16px; border-radius: var(--radius); background: var(--card); }
+    .ref-group h3 { margin: 12px 0 2px; font-size: 15px; }
+    .ref { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .ref:last-child { border-bottom: 0; }
+    .ref-name { font-weight: 650; }
+    .ref-when { color: var(--muted); font-size: 13px; text-align: right; white-space: nowrap; }
+    .ref-detail { grid-column: 1 / -1; color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .ref-code { display: flex; grid-column: 1 / -1; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
+    .copy { all: unset; padding: 4px 8px; border-radius: 8px; background: #f2eee4; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; cursor: pointer; }
+    .copy:focus-visible { outline: 3px solid var(--focus); }
+    .tel { color: var(--flight); font-size: 13px; }
+    footer { margin-top: 28px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+    /* Full-screen viewer */
+    .viewer { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; background: #fff; }
+    .viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; border-bottom: 1px solid #eee; }
+    .viewer-bar b { display: block; font-size: 16px; }
+    .viewer-bar span { color: var(--muted); font-size: 13px; }
+    .viewer-stage { position: relative; flex: 1; overflow: hidden; }
+    .viewer-stage img { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    .viewer-stage.is-code img { image-rendering: pixelated; }
+    .viewer-stage.is-doc { overflow: auto; background: #f3f3f3; }
+    .viewer-stage.is-doc img { position: static; display: block; width: 100%; height: auto; transform: none; }
+    .viewer-foot { padding: 8px 16px calc(12px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 13px; text-align: center; }
+
+    /* Add dialog */
+    dialog { width: min(440px, calc(100vw - 24px)); padding: 0; border: 0; border-radius: 20px; background: var(--card); color: var(--ink); }
+    dialog::backdrop { background: rgba(20, 18, 14, .45); }
+    .dlg { padding: 20px; }
+    .dlg h2 { margin: 0 0 6px; font-size: 20px; }
+    .dlg p { margin: 0 0 8px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .dlg label { display: block; margin: 12px 0 6px; font-size: 13px; font-weight: 650; }
+    .dlg input, .dlg textarea { width: 100%; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; font: inherit; font-size: 16px; }
+    .dlg textarea { min-height: 64px; resize: vertical; }
+    .dlg-acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .pass-body { animation: open .18s ease-out; }
+      @keyframes open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="lock" id="lock" aria-labelledby="lock-title">
+      <button class="btn close-btn" type="button" data-close aria-label="지갑 닫기">닫기</button>
+      <form class="lock-card" id="lock-form" autocomplete="on" novalidate>
+        <a class="back" href="../">← 아테네·이집트 여행</a>
+        <p class="eyebrow">아테네·이집트 여행</p>
+        <h1 id="lock-title">지갑</h1>
+        <p class="lead">탑승권, 입장권, 버스표와 예약번호를 모아 둔 곳이에요. 여행 일정과 같은 비밀번호예요.</p>
+        <input type="text" name="username" autocomplete="username" value="egypt-trip" hidden>
+        <label class="sr-only" for="pw">비밀번호</label>
+        <div class="lock-field">
+          <input id="pw" name="password" type="password" inputmode="numeric" autocomplete="current-password" enterkeyhint="go" aria-describedby="lock-msg">
+          <button class="btn-primary" id="unlock" type="submit">열기</button>
+        </div>
+        <p class="msg" id="lock-msg" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="wallet" hidden aria-labelledby="wallet-title">
+      <a class="back" href="../">← 아테네·이집트 여행 일정</a>
+      <header class="top">
+        <div>
+          <p class="eyebrow">아테네·이집트 여행</p>
+          <h1 id="wallet-title">지갑</h1>
+        </div>
+        <div class="top-actions">
+          <button class="btn" id="add-btn" type="button">추가</button>
+          <button class="btn" id="lock-btn" type="button">잠그기</button>
+          <button class="btn close-btn" type="button" data-close aria-label="지갑 닫기">닫기</button>
+        </div>
+      </header>
+      <p class="meta" id="meta"></p>
+      <h2 class="sec">패스</h2>
+      <ol class="cards" id="list"></ol>
+      <details class="past" id="past-wrap" hidden>
+        <summary id="past-sum">지난 것</summary>
+        <ol class="cards" id="past"></ol>
+      </details>
+      <section class="refs" id="refs" aria-labelledby="refs-title">
+        <h2 class="sec" id="refs-title">예약번호</h2>
+        <div id="ref-groups"></div>
+      </section>
+      <footer>
+        카드를 누르면 QR·바코드가 열리고, 바코드를 누르면 화면 가득 커져요. 직원에게 보여 줄 때는 화면 밝기를 올려 주세요.<br>
+        내용은 비밀번호로 암호화돼 있어요. 한 번 열면 이 탭에서는 여행 일정과 지갑을 오갈 때 다시 묻지 않아요. ‘추가’로 넣은 파일은 이 기기 브라우저에만 저장돼요. 홈 화면에 추가해 두면 인터넷 없이도 열려요.
+      </footer>
+    </section>
+  </main>
+
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="v-title" hidden>
+    <div class="viewer-bar">
+      <div><b id="v-title"></b><span id="v-sub"></span></div>
+      <button class="btn" id="v-close" type="button">닫기</button>
+    </div>
+    <div class="viewer-stage" id="v-stage"><img id="v-img" alt=""></div>
+    <p class="viewer-foot" id="v-foot"></p>
+  </div>
+
+  <dialog id="add-dlg" aria-labelledby="add-h">
+    <form class="dlg" id="add-form" novalidate>
+      <h2 id="add-h">추가하기</h2>
+      <p id="add-lead"></p>
+      <label for="add-file">파일 (사진·스크린샷·PDF)</label>
+      <input id="add-file" type="file" accept="image/*,application/pdf">
+      <div id="add-meta">
+        <label for="add-name">이름</label>
+        <input id="add-name" type="text" placeholder="예: 카이로 공항 픽업 바우처">
+        <label for="add-when">날짜·시간 (선택)</label>
+        <input id="add-when" type="datetime-local">
+      </div>
+      <label for="add-note">메모 (선택)</label>
+      <textarea id="add-note"></textarea>
+      <p class="msg" id="add-msg" aria-live="polite"></p>
+      <div class="dlg-acts">
+        <button class="btn" id="add-cancel" type="button">취소</button>
+        <button class="btn-primary" id="add-save" type="submit">저장</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var MAGIC = "WLT1";
+    var EMBED = document.documentElement.classList.contains("embed");
+    var SESSION = "egypt-trip-key";
+    var state = { key: null, password: "", salt: "", iterations: 0, data: null, local: [], open: {}, keyCache: {}, attachTo: "" };
+    var vaultRequest = null;
+    var wakeLock = null;
+    var lastFocus = null;
+
+    function $(id) { return document.getElementById(id); }
+
+    function el(tag, props, children) {
+      var node = document.createElement(tag);
+      Object.keys(props || {}).forEach(function (name) {
+        var value = props[name];
+        if (value === undefined || value === null || value === false) return;
+        if (name === "text") node.textContent = value;
+        else if (name === "class") node.className = value;
+        else if (name.slice(0, 2) === "on") node.addEventListener(name.slice(2), value);
+        else node.setAttribute(name, value === true ? "" : value);
+      });
+      (children || []).forEach(function (child) {
+        if (child) node.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
+      });
+      return node;
+    }
+
+    function toB64(bytes) {
+      var view = new Uint8Array(bytes), out = "";
+      for (var i = 0; i < view.length; i += 0x8000) out += String.fromCharCode.apply(null, view.subarray(i, i + 0x8000));
+      return btoa(out);
+    }
+
+    function fromB64(text) {
+      var bin = atob(text), out = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    /* ---------- Vault ---------- */
+
+    function getVault() {
+      if (!vaultRequest) {
+        vaultRequest = fetch("vault.bin", { cache: "no-cache" }).then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.arrayBuffer();
+        }).then(function (buffer) {
+          var bytes = new Uint8Array(buffer);
+          if (String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]) !== MAGIC) throw new Error("format");
+          return {
+            iterations: new DataView(buffer).getUint32(4, false),
+            salt: bytes.slice(8, 24),
+            iv: bytes.slice(24, 36),
+            data: bytes.slice(36)
+          };
+        });
+        vaultRequest.catch(function () { vaultRequest = null; });
+      }
+      return vaultRequest;
+    }
+
+    function deriveKey(password, salt, iterations) {
+      return crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]).then(function (base) {
+        return crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt: salt, iterations: iterations, hash: "SHA-256" },
+          base,
+          { name: "AES-GCM", length: 256 },
+          true,
+          ["encrypt", "decrypt"]
+        );
+      });
+    }
+
+    function rememberKey(key) {
+      return crypto.subtle.exportKey("raw", key).then(function (raw) {
+        try { sessionStorage.setItem(SESSION, JSON.stringify({ salt: state.salt, key: toB64(raw) })); } catch (error) {}
+      }).catch(function () {});
+    }
+
+    async function openWith(vault, key, password) {
+      var plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: vault.iv }, key, vault.data);
+      state.key = key;
+      state.password = password || "";
+      state.salt = toB64(vault.salt);
+      state.iterations = vault.iterations;
+      state.keyCache = {};
+      state.keyCache[state.salt] = key;
+      state.data = JSON.parse(new TextDecoder().decode(plain));
+      await loadLocal();
+    }
+
+    async function unlockFromSession() {
+      var saved = null;
+      try { saved = JSON.parse(sessionStorage.getItem(SESSION) || "null"); } catch (error) { saved = null; }
+      if (!saved) return false;
+      var vault = await getVault();
+      if (saved.salt !== toB64(vault.salt)) return false;
+      var key = await crypto.subtle.importKey("raw", fromB64(saved.key), { name: "AES-GCM" }, true, ["encrypt", "decrypt"]);
+      await openWith(vault, key, "");
+      return true;
+    }
+
+    async function unlock(password) {
+      var vault;
+      try {
+        vault = await getVault();
+      } catch (error) {
+        throw new Error("network");
+      }
+      var key = await deriveKey(password, vault.salt, vault.iterations);
+      try {
+        await openWith(vault, key, password);
+      } catch (error) {
+        throw new Error("password");
+      }
+      await rememberKey(key);
+    }
+
+    function tellParent(type) {
+      if (EMBED && window.parent !== window) window.parent.postMessage({ type: type }, location.origin);
+    }
+
+    function lock() {
+      try { sessionStorage.removeItem(SESSION); } catch (error) {}
+      if (EMBED) { tellParent("wallet:locked"); return; }
+      state.key = null;
+      state.password = "";
+      state.data = null;
+      state.local = [];
+      state.keyCache = {};
+      closeViewer();
+      $("list").textContent = "";
+      $("past").textContent = "";
+      $("ref-groups").textContent = "";
+      $("wallet").hidden = true;
+      $("lock").hidden = false;
+      $("pw").value = "";
+      $("lock-msg").textContent = "";
+      $("pw").focus();
+    }
+
+    /* ---------- Items added on this device (IndexedDB, encrypted) ---------- */
+
+    function openDb() {
+      return new Promise(function (resolve, reject) {
+        var request = indexedDB.open("jw-wallet", 1);
+        request.onupgradeneeded = function () { request.result.createObjectStore("items", { keyPath: "id" }); };
+        request.onsuccess = function () { resolve(request.result); };
+        request.onerror = function () { reject(request.error); };
+      });
+    }
+
+    function store(mode, action) {
+      return openDb().then(function (db) {
+        return new Promise(function (resolve, reject) {
+          var tx = db.transaction("items", mode);
+          var request = action(tx.objectStore("items"));
+          tx.oncomplete = function () { resolve(request && request.result); };
+          tx.onerror = function () { reject(tx.error); };
+        });
+      });
+    }
+
+    async function keyForSalt(salt) {
+      if (!state.keyCache[salt] && !state.password) throw new Error("no password");
+      if (!state.keyCache[salt]) state.keyCache[salt] = await deriveKey(state.password, fromB64(salt), state.iterations);
+      return state.keyCache[salt];
+    }
+
+    async function loadLocal() {
+      state.local = [];
+      var records = [];
+      try {
+        records = (await store("readonly", function (s) { return s.getAll(); })) || [];
+      } catch (error) {
+        return;
+      }
+      for (var i = 0; i < records.length; i++) {
+        var record = records[i];
+        try {
+          var key = await keyForSalt(record.salt);
+          var plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: record.iv }, key, record.data);
+          var item = JSON.parse(new TextDecoder().decode(plain));
+          item.id = record.id;
+          item.created = record.created;
+          state.local.push(item);
+        } catch (error) {
+          state.local.push({ id: record.id, created: record.created, broken: true });
+        }
+      }
+      state.local.sort(function (a, b) { return a.created - b.created; });
+    }
+
+    async function saveLocal(item) {
+      var iv = crypto.getRandomValues(new Uint8Array(12));
+      var data = await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, state.key, new TextEncoder().encode(JSON.stringify(item)));
+      var id = "local-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+      await store("readwrite", function (s) { return s.put({ id: id, salt: state.salt, iv: iv, data: data, created: Date.now() }); });
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+    }
+
+    async function removeLocal(id) {
+      if (!window.confirm("이 항목을 이 기기에서 지울까요?")) return;
+      await store("readwrite", function (s) { return s.delete(id); });
+      await loadLocal();
+      render();
+    }
+
+    function readFile(file) {
+      return new Promise(function (resolve, reject) {
+        var reader = new FileReader();
+        reader.onload = function () { resolve(reader.result); };
+        reader.onerror = function () { reject(reader.error); };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function shrinkImage(dataUrl) {
+      return new Promise(function (resolve) {
+        var img = new Image();
+        img.onload = function () {
+          var max = 2200, w = img.naturalWidth, h = img.naturalHeight, scale = Math.min(1, max / Math.max(w, h));
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.round(w * scale);
+          canvas.height = Math.round(h * scale);
+          var ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#fff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", 0.9));
+        };
+        img.onerror = function () { resolve(dataUrl); };
+        img.src = dataUrl;
+      });
+    }
+
+    /* ---------- Rendering ---------- */
+
+    function time(value) {
+      var t = value ? Date.parse(value) : NaN;
+      return isNaN(t) ? null : t;
+    }
+
+    function localWhen(value) {
+      if (!value) return "";
+      var d = new Date(value);
+      if (isNaN(d)) return "";
+      var days = ["일", "월", "화", "수", "목", "금", "토"];
+      var hh = String(d.getHours()).padStart(2, "0"), mm = String(d.getMinutes()).padStart(2, "0");
+      return (d.getMonth() + 1) + "/" + d.getDate() + "(" + days[d.getDay()] + ") " + hh + ":" + mm;
+    }
+
+    function collectItems() {
+      var items = (state.data.items || []).map(function (item) { return Object.assign({ attached: [] }, item); });
+      var byId = {};
+      items.forEach(function (item) { byId[item.id] = item; });
+      state.local.forEach(function (entry) {
+        if (entry.attachTo && byId[entry.attachTo]) {
+          byId[entry.attachTo].attached.push(entry);
+          return;
+        }
+        items.push({
+          id: entry.id,
+          kind: "local",
+          label: entry.broken ? "열 수 없음" : "직접 추가",
+          title: entry.broken ? "열 수 없는 항목" : (entry.name || "이름 없음"),
+          sub: "이 기기에만 저장",
+          when: entry.broken ? "" : localWhen(entry.when),
+          start: entry.when || "",
+          end: time(entry.when) !== null ? new Date(time(entry.when) + 3 * 3600 * 1000).toISOString() : "",
+          note: entry.broken ? "비밀번호가 바뀌기 전에 저장한 항목이라 열 수 없어요." : entry.note,
+          attached: entry.broken ? [] : [entry],
+          own: entry
+        });
+      });
+      return items;
+    }
+
+    function codeButton(title, sub, src, format) {
+      var cls = (format === "QR" || format === "AZTEC") ? "qr" : (format === "PDF417" ? "wide" : "photo");
+      var label = format === "IMAGE" ? "사진" : (format === "AZTEC" ? "Aztec 코드" : format);
+      return el("button", {
+        type: "button",
+        class: "code " + cls,
+        "aria-label": title + " " + label + " 크게 보기",
+        onclick: function () { openCode(title, sub, src, format); }
+      }, [
+        el("img", { src: src, alt: title + " " + label }),
+        el("span", { class: "code-hint", text: "눌러서 크게 보기" })
+      ]);
+    }
+
+    function attachedBlock(entry, parent) {
+      var nodes = [];
+      var title = entry.name || parent.title;
+      if (entry.mime && entry.mime.indexOf("image/") === 0) {
+        nodes.push(codeButton(title, parent.sub || "", entry.src, "IMAGE"));
+      }
+      var actions = [];
+      if (entry.mime === "application/pdf") {
+        actions.push(el("button", { type: "button", class: "btn", text: "PDF 열기", onclick: function () { openPdf(entry.src); } }));
+      }
+      actions.push(el("button", { type: "button", class: "btn btn-danger", text: "지우기", onclick: function () { removeLocal(entry.id); } }));
+      var info = "직접 넣음" + (entry.fileName ? " · " + entry.fileName : "") + " · " + new Date(entry.created).toLocaleDateString("ko-KR");
+      nodes.push(el("div", { class: "local-row" }, [el("span", { text: info }), el("span", { class: "acts", style: "margin:0" }, actions)]));
+      return nodes;
+    }
+
+    function card(item, isNext) {
+      var kind = item.kind || "ticket";
+      var hasPass = !!item.code || item.attached.some(function (a) { return a.mime && a.mime.indexOf("image/") === 0; });
+      var open = Object.prototype.hasOwnProperty.call(state.open, item.id) ? state.open[item.id] : isNext;
+      var bodyId = "body-" + item.id;
+
+      var head = el("button", {
+        type: "button",
+        class: "pass-head",
+        "aria-expanded": open ? "true" : "false",
+        "aria-controls": bodyId
+      }, [
+        el("span", { class: "tagline" }, [
+          el("span", { class: "tag", text: item.label || "" }),
+          el("span", { text: item.when || "" }),
+          isNext ? el("span", { class: "next-badge", text: "다음" }) : null
+        ]),
+        el("span", { class: "title", text: item.title }),
+        item.chip && !item.pending ? el("span", { class: "chip", text: item.chip }) : null,
+        el("span", { class: "sub", text: item.sub || "" }),
+        item.pending && !hasPass ? el("span", { class: "pending", text: item.pending }) : null
+      ]);
+
+      var body = [el("div", { class: "perf", "aria-hidden": "true" })];
+      if (item.code) body.push(codeButton(item.title, item.sub || "", item.code.src, item.code.format));
+      item.attached.forEach(function (entry) {
+        if (!entry.broken) attachedBlock(entry, item).forEach(function (node) { body.push(node); });
+      });
+      if (item.fields && item.fields.length) {
+        var dl = el("dl", { class: "fields" });
+        item.fields.forEach(function (pair) {
+          dl.appendChild(el("dt", { text: pair[0] }));
+          dl.appendChild(el("dd", { text: pair[1] }));
+        });
+        body.push(dl);
+      }
+      if (item.note) body.push(el("p", { class: "note", text: item.note }));
+
+      var acts = [];
+      if (item.pending && !item.own) {
+        acts.push(el("button", {
+          type: "button",
+          class: "btn " + (hasPass ? "" : "btn-warn"),
+          text: hasPass ? "탑승권 더 넣기" : "탑승권 넣기",
+          onclick: function () { openAdd(item); }
+        }));
+      }
+      (item.pages || []).forEach(function (page) {
+        acts.push(el("button", { type: "button", class: "btn", text: page.label, onclick: function () { openDoc(item.title, page.label, page.src); } }));
+      });
+      (item.links || []).forEach(function (link) {
+        acts.push(el("a", { class: "btn", href: link.url, target: "_blank", rel: "noopener noreferrer", text: link.label + " ↗" }));
+      });
+      if (item.own && item.own.broken) {
+        acts.push(el("button", { type: "button", class: "btn btn-danger", text: "지우기", onclick: function () { removeLocal(item.id); } }));
+      }
+      if (acts.length) body.push(el("div", { class: "acts" }, acts));
+
+      var bodyNode = el("div", { class: "pass-body", id: bodyId }, body);
+      bodyNode.hidden = !open;
+      head.addEventListener("click", function () {
+        var next = bodyNode.hidden;
+        bodyNode.hidden = !next;
+        head.setAttribute("aria-expanded", next ? "true" : "false");
+        state.open[item.id] = next;
+      });
+
+      return el("li", {}, [el("article", { class: "pass k-" + kind }, [head, bodyNode])]);
+    }
+
+    function render() {
+      if (!state.data) return;
+      var now = Date.now();
+      var items = collectItems();
+      var upcoming = items.filter(function (i) { var end = time(i.end); return end === null || end > now; });
+      var past = items.filter(function (i) { var end = time(i.end); return end !== null && end <= now; });
+      var byStart = function (a, b) { return (time(a.start) || Infinity) - (time(b.start) || Infinity); };
+      upcoming.sort(byStart);
+      past.sort(function (a, b) { return byStart(b, a); });
+
+      var list = $("list");
+      list.textContent = "";
+      upcoming.forEach(function (item, index) { list.appendChild(card(item, index === 0)); });
+      if (!upcoming.length) list.appendChild(el("li", { class: "meta", text: "남은 패스가 없어요." }));
+
+      var pastList = $("past");
+      pastList.textContent = "";
+      past.forEach(function (item) { pastList.appendChild(card(item, false)); });
+      $("past-wrap").hidden = !past.length;
+      $("past-sum").textContent = "지난 것 " + past.length + "개";
+
+      var groups = $("ref-groups");
+      groups.textContent = "";
+      (state.data.refs || []).forEach(function (group) {
+        var box = el("div", { class: "ref-group" }, [el("h3", { text: group.title })]);
+        group.rows.forEach(function (row) {
+          var codeBtn = el("button", { type: "button", class: "copy", "aria-label": row.name + " 예약번호 " + row.code + " 복사", text: row.code });
+          codeBtn.addEventListener("click", function () { copy(codeBtn, row.code); });
+          box.appendChild(el("div", { class: "ref" }, [
+            el("span", { class: "ref-name", text: row.name }),
+            el("span", { class: "ref-when", text: row.when || "" }),
+            row.detail ? el("span", { class: "ref-detail", text: row.detail }) : null,
+            el("span", { class: "ref-code" }, [
+              codeBtn,
+              row.tel ? el("a", { class: "tel", href: "tel:" + row.tel, text: "전화" }) : null
+            ])
+          ]));
+        });
+        groups.appendChild(box);
+      });
+      $("refs").hidden = !(state.data.refs || []).length;
+
+      var updated = state.data.updated ? new Date(state.data.updated).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+      var parts = ["패스 " + upcoming.length + "개 남음"];
+      if (updated) parts.push("업데이트 " + updated);
+      if (!navigator.onLine) parts.push("오프라인 · 저장된 사본");
+      $("meta").textContent = parts.join(" · ");
+    }
+
+    function copy(button, text) {
+      var done = function () {
+        var original = button.textContent;
+        button.textContent = "복사됨 ✓";
+        setTimeout(function () { button.textContent = original; }, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      }
+    }
+
+    /* ---------- Viewer ---------- */
+
+    function keepAwake() {
+      if ("wakeLock" in navigator) {
+        navigator.wakeLock.request("screen").then(function (lock) { wakeLock = lock; }).catch(function () {});
+      }
+    }
+
+    function releaseAwake() {
+      if (wakeLock) {
+        wakeLock.release().catch(function () {});
+        wakeLock = null;
+      }
+    }
+
+    function showViewer(title, sub, foot) {
+      lastFocus = document.activeElement;
+      $("v-title").textContent = title;
+      $("v-sub").textContent = sub || "";
+      $("v-foot").textContent = foot || "";
+      $("viewer").hidden = false;
+      document.body.style.overflow = "hidden";
+      $("v-close").focus();
+    }
+
+    function openCode(title, sub, src, format) {
+      var stage = $("v-stage");
+      stage.className = "viewer-stage " + (format === "IMAGE" ? "is-photo" : "is-code");
+      var img = $("v-img");
+      img.alt = title + " " + (format === "AZTEC" ? "Aztec 코드" : format);
+      img.onload = fitCode;
+      img.src = src;
+      showViewer(title, sub, format === "PDF417" ? "세로 화면에서는 바코드를 돌려서 크게 보여 줘요." : "화면 밝기를 올리면 더 잘 읽혀요.");
+      fitCode();
+      keepAwake();
+    }
+
+    function fitCode() {
+      var stage = $("v-stage"), img = $("v-img");
+      if ($("viewer").hidden || stage.classList.contains("is-doc") || !img.naturalWidth) return;
+      var pad = 24;
+      var sw = stage.clientWidth - pad * 2, sh = stage.clientHeight - pad * 2;
+      var iw = img.naturalWidth, ih = img.naturalHeight;
+      var wide = iw / ih > 1.8;
+      var rotate = wide && sh > sw;
+      var scale = rotate ? Math.min(sh / iw, sw / ih) : Math.min(sw / iw, sh / ih);
+      var w = iw * scale, h = ih * scale;
+      if (!wide && !stage.classList.contains("is-photo")) {
+        var cap = Math.min(sw, sh) * 0.94;
+        if (w > cap) { h *= cap / w; w = cap; }
+      }
+      img.style.width = w + "px";
+      img.style.height = h + "px";
+      img.style.transform = "translate(-50%, -50%)" + (rotate ? " rotate(90deg)" : "");
+    }
+
+    function openDoc(title, label, src) {
+      var stage = $("v-stage"), img = $("v-img");
+      stage.className = "viewer-stage is-doc";
+      img.onload = null;
+      img.removeAttribute("style");
+      img.alt = title + " " + label;
+      img.src = src;
+      stage.scrollTop = 0;
+      showViewer(title, label, "두 손가락으로 확대할 수 있어요.");
+    }
+
+    function openPdf(dataUrl) {
+      fetch(dataUrl).then(function (res) { return res.blob(); }).then(function (blob) {
+        var url = URL.createObjectURL(blob);
+        window.open(url, "_blank", "noopener");
+        setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+      });
+    }
+
+    function closeViewer() {
+      if ($("viewer").hidden) return;
+      $("viewer").hidden = true;
+      $("v-img").removeAttribute("src");
+      document.body.style.overflow = "";
+      releaseAwake();
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    /* ---------- Add dialog ---------- */
+
+    function openAdd(parent) {
+      state.attachTo = parent ? parent.id : "";
+      $("add-form").reset();
+      $("add-msg").textContent = "";
+      $("add-msg").className = "msg";
+      $("add-meta").hidden = !!parent;
+      $("add-h").textContent = parent ? "탑승권 넣기" : "추가하기";
+      $("add-lead").textContent = parent
+        ? "‘" + parent.title + " · " + (parent.sub || "") + "’ 카드에 붙여요. 앱 탑승권 스크린샷이나 PDF를 고르세요."
+        : "바우처, 비자, 탑승권처럼 보여 줘야 하는 것을 넣어 두세요. 이 기기에만 암호화해서 저장돼요.";
+      var dialog = $("add-dlg");
+      if (dialog.showModal) dialog.showModal(); else dialog.setAttribute("open", "");
+      $("add-file").focus();
+    }
+
+    function closeAdd() {
+      var dialog = $("add-dlg");
+      if (dialog.close) dialog.close(); else dialog.removeAttribute("open");
+    }
+
+    $("add-form").addEventListener("submit", async function (event) {
+      event.preventDefault();
+      var file = $("add-file").files[0];
+      var msg = $("add-msg");
+      if (!file) {
+        msg.textContent = "파일을 골라 주세요.";
+        msg.className = "msg err";
+        return;
+      }
+      $("add-save").disabled = true;
+      msg.className = "msg";
+      msg.textContent = "암호화해서 저장하는 중…";
+      try {
+        var src = await readFile(file);
+        if (file.type.indexOf("image/") === 0 && file.size > 3 * 1024 * 1024) src = await shrinkImage(src);
+        var mime = src.slice(5, src.indexOf(";"));
+        await saveLocal({
+          attachTo: state.attachTo || "",
+          name: state.attachTo ? "" : ($("add-name").value.trim() || file.name),
+          when: state.attachTo ? "" : $("add-when").value,
+          note: $("add-note").value.trim(),
+          fileName: file.name,
+          mime: mime,
+          src: src
+        });
+        if (state.attachTo) state.open[state.attachTo] = true;
+        await loadLocal();
+        render();
+        closeAdd();
+      } catch (error) {
+        msg.textContent = "저장하지 못했어요. 파일이 너무 크거나 이 브라우저가 저장을 막고 있어요.";
+        msg.className = "msg err";
+      } finally {
+        $("add-save").disabled = false;
+      }
+    });
+
+    /* ---------- Wiring ---------- */
+
+    $("lock-form").addEventListener("submit", async function (event) {
+      event.preventDefault();
+      var input = $("pw"), msg = $("lock-msg"), button = $("unlock");
+      var password = input.value.trim();
+      if (!password) {
+        msg.textContent = "비밀번호를 입력하세요.";
+        msg.className = "msg err";
+        input.focus();
+        return;
+      }
+      button.disabled = true;
+      button.textContent = "여는 중…";
+      msg.className = "msg";
+      msg.textContent = "";
+      try {
+        await unlock(password);
+        showWallet();
+      } catch (error) {
+        msg.className = "msg err";
+        msg.textContent = error.message === "password"
+          ? "비밀번호가 맞지 않아요."
+          : (error.message === "network" ? "지갑 파일을 받지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요." : "이 브라우저에서는 열 수 없어요.");
+        input.select();
+      } finally {
+        button.disabled = false;
+        button.textContent = "열기";
+      }
+    });
+
+    function showWallet() {
+      $("lock").hidden = true;
+      $("wallet").hidden = false;
+      state.open = {};
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    $("lock-btn").addEventListener("click", lock);
+    $("add-btn").addEventListener("click", function () { openAdd(null); });
+    $("add-cancel").addEventListener("click", closeAdd);
+    $("v-close").addEventListener("click", closeViewer);
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      if (!$("viewer").hidden) closeViewer();
+      else if (!$("add-dlg").open) tellParent("wallet:close");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-close]"), function (button) {
+      button.addEventListener("click", function () { tellParent("wallet:close"); });
+    });
+    window.addEventListener("resize", fitCode);
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") {
+        if (!$("viewer").hidden) keepAwake();
+        if (state.data) render();
+      }
+    });
+    window.addEventListener("online", render);
+    window.addEventListener("offline", render);
+
+    if (!window.crypto || !crypto.subtle) {
+      $("lock-msg").textContent = "이 브라우저는 암호 해제를 지원하지 않아요. Safari나 Chrome으로 열어 주세요.";
+      $("lock-msg").className = "msg err";
+    }
+    unlockFromSession().then(function (opened) {
+      if (opened) showWallet(); else if (!EMBED) $("pw").focus();
+    }).catch(function () { if (!EMBED) $("pw").focus(); });
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () { navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(function () {}); });
+    }
+  }());
+  </script>
+</body>
+</html>
+{% endraw %}

@@ -1,0 +1,2428 @@
+---
+# 아테네·이집트 여행 페이지(/projects/egypt_trip/)의 일정 데이터입니다. 장소 카드는 _data/egypt_trip_places.yml에 있어요. 편집 방법은 projects/egypt_trip/plan.md를 보세요.
+# 시각은 시간대를 붙여 적습니다. 영국 +00:00, 아테네·이집트 +02:00 (11월에는 영국보다 2시간 빠름).
+trip:
+  title: 아테네·이집트 여행
+  start: '2026-11-18'
+  end: '2026-11-29'
+  timezone: Africa/Cairo
+  overviewBounds: [[21.9, 23.2], [38.4, 34.3]]
+  regions:
+  - name: 아테네
+    from: 1
+    to: 2
+  - name: 카이로
+    from: 3
+    to: 4
+  - name: 나일강
+    from: 5
+    to: 8
+  - name: 홍해
+    from: 9
+    to: 11
+  clocks:
+  - label: 이집트
+    zone: Africa/Cairo
+  - label: 영국
+    zone: Europe/London
+  - label: 한국
+    zone: Asia/Seoul
+
+# '동선' 화면의 도시 흐름. place는 머무는 곳, leg는 그 사이 이동입니다. days는 그 도시에 있는 날짜 범위입니다.
+journey:
+- place: 옥스퍼드
+  hub: uk
+  days: [1, 1]
+  when: 11/18 03:40 버스로 출발
+- leg: 비행기
+  detail: 개트윅 북쪽 터미널 08:05 출발, 아테네 13:50 도착
+- place: 아테네
+  hub: athens
+  days: [1, 2]
+  when: 11/18–19
+  stay: 1박
+- leg: 비행기
+  detail: 19:55 출발, 카이로 21:55 도착
+- place: 카이로·기자
+  hub: cairo
+  days: [2, 4]
+  when: 11/19–21
+  stay: 2박
+- leg: 비행기
+  detail: 카이로 3터미널 22:00 출발, 아스완 23:25 도착
+- place: 아스완
+  hub: aswan
+  days: [4, 7]
+  when: 11/21–24
+  stay: 3박
+  extra: 11/23 아부심벨 당일치기
+- leg: 합승 투어
+  detail: 08:00 픽업, 콤옴보·에드푸 경유해 16:00쯤 도착
+- place: 룩소르
+  hub: luxor
+  days: [7, 9]
+  when: 11/24–26
+  stay: 2박
+- leg: 전용 차량
+  detail: 10:00 픽업, 덴데라 경유해 16:00쯤 도착
+- place: 후르가다
+  hub: hurghada
+  days: [9, 11]
+  when: 11/26–28
+  stay: 2박
+  extra: 11/27 세미나 발표
+- leg: 비행기
+  detail: 21:05 출발, 런던 루턴 01:05 도착 (영국 시간)
+- place: 런던 루턴
+  hub: uk
+  days: [12, 12]
+  when: 11/29 새벽 도착
+  extra: 12/1 개트윅에서 한국행
+
+# 지도를 넓게 볼 때 보이는 도시 표시. via: true는 경유지(작은 점), labelSide는 이름표를 붙일 쪽입니다.
+hubs:
+- id: uk
+  name: 옥스퍼드·런던
+  lat: 51.62
+  lng: -0.72
+  days: [1, 12]
+  note: 출발과 귀환
+  labelSide: right
+- id: athens
+  name: 아테네
+  lat: 37.9755
+  lng: 23.7348
+  days: [1, 2]
+  note: 아크로폴리스·플라카
+  labelSide: right
+- id: cairo
+  name: 카이로·기자
+  lat: 30.0
+  lng: 31.2
+  days: [2, 3, 4]
+  note: 피라미드·GEM·사카라
+  labelSide: left
+- id: aswan
+  name: 아스완
+  lat: 24.0889
+  lng: 32.8998
+  days: [4, 5, 6, 7]
+  note: 필레 신전·누비아 마을
+  labelSide: right
+- id: abu-simbel
+  name: 아부심벨
+  lat: 22.3372
+  lng: 31.6258
+  days: [6]
+  note: 새벽 당일치기
+  labelSide: left
+- id: kom-ombo
+  name: 콤옴보
+  lat: 24.4521
+  lng: 32.9284
+  days: [7]
+  note: 경유
+  via: true
+- id: edfu
+  name: 에드푸
+  lat: 24.9779
+  lng: 32.8735
+  days: [7]
+  note: 경유
+  via: true
+- id: luxor
+  name: 룩소르
+  lat: 25.6995
+  lng: 32.6391
+  days: [7, 8, 9]
+  note: 카르낙·왕가의 계곡
+  labelSide: left
+- id: dendera
+  name: 덴데라
+  lat: 26.1418
+  lng: 32.6703
+  days: [9]
+  note: 경유
+  via: true
+- id: hurghada
+  name: 후르가다
+  lat: 27.2579
+  lng: 33.8116
+  days: [9, 10, 11]
+  note: 홍해·기프툰섬
+  labelSide: right
+
+# 지도 선을 중간 지점을 거쳐 그릴 구간. 키는 "출발 장소 ID>도착 장소 ID"입니다.
+paths:
+  dendera>hurghada-marina: [[26.16, 32.72], [26.45, 33.25], [26.74, 33.93], [27.0, 33.9]]
+
+# 날짜별 일정. stops는 그날 지도에 찍을 장소, path는 선을 그을 순서(없으면 stops 순서)입니다.
+# 일정 항목: time·until은 화면에 보이는 현지 시각, start·end·departAt은 '지금/다음 일정' 계산용입니다.
+# kind: flight, train, move, meal, stay, visit, seminar / minor: 작게 표시 / highlight: 강조
+days:
+- id: 1
+  date: '2026-11-18'
+  weekday: 수
+  city: 아테네
+  title: 런던을 떠나 아테네 구시가지로
+  summary: 오후에 아테네에 내려 구시가지 골목을 걷고, 언덕에서 해 지는 걸 봐요.
+  stay: 템피 호텔 (아테네) 1박
+  stops:
+  - gloucester-green
+  - gatwick
+  - athens-airport
+  - plaka-anafiotika
+  - areopagus
+  - philopappou
+  - monastiraki
+  path:
+  - gloucester-green
+  - gatwick
+  - athens-airport
+  - plaka-anafiotika
+  - areopagus
+  - monastiraki
+  events:
+  - id: d1-bus-stop
+    start: '2026-11-18T03:30:00+00:00'
+    end: '2026-11-18T03:40:00+00:00'
+    time: '03:30'
+    zone: 영국 시간
+    title: Gloucester Green 버스 정류장 도착
+    place: Gloucester Green 버스 정류장
+    kind: move
+    minor: true
+    stops:
+    - gloucester-green
+    text: Bay 5/6에서 타요
+  - id: d1-bus
+    start: '2026-11-18T03:40:00+00:00'
+    end: '2026-11-18T06:10:00+00:00'
+    departAt: '2026-11-18T03:40:00+00:00'
+    time: '03:40'
+    zone: 영국 시간
+    title: 옥스퍼드 → 개트윅공항
+    place: 런던 개트윅공항 북쪽 터미널
+    kind: move
+    stops:
+    - gloucester-green
+    - gatwick
+    directions:
+      origin: gloucester-green
+      destination: gatwick
+      mode: transit
+    tags:
+    - the airline 버스 예약 완료
+    - 편도 £31.50 (₩55,800)
+    text: 개트윅 북쪽 터미널에 06:10 도착
+  - id: d1-security
+    start: '2026-11-18T06:10:00+00:00'
+    end: '2026-11-18T06:40:00+00:00'
+    time: '06:10'
+    zone: 영국 시간
+    title: 북쪽 터미널 도착, 보안검색
+    place: 개트윅공항 북쪽 터미널
+    kind: move
+    minor: true
+    text: 기내 가방만 있으니 짐 부칠 필요 없이 바로 보안검색
+  - id: d1-flight
+    start: '2026-11-18T08:05:00+00:00'
+    end: '2026-11-18T13:50:00+02:00'
+    departAt: '2026-11-18T08:05:00+00:00'
+    time: '08:05'
+    zone: 영국 시간
+    title: 런던 개트윅 → 아테네
+    place: 아테네 국제공항
+    kind: flight
+    stops:
+    - gatwick
+    - athens-airport
+    tags:
+    - easyJet EZY8181
+    - 13:50 아테네 도착 (현지 시간)
+    text: 가장 싼 요금은 좌석 밑 작은 가방만 포함 (45×36×20cm)
+  - id: d1-city
+    start: '2026-11-18T14:30:00+02:00'
+    end: '2026-11-18T15:30:00+02:00'
+    departAt: '2026-11-18T14:30:00+02:00'
+    time: '14:30'
+    until: '15:30'
+    title: 지하철로 시내 이동, 템피 호텔 체크인
+    place: 템피 호텔
+    kind: move
+    minor: true
+    text: 모나스티라키역에서 걸어서 5분. 체크인 12:00부터
+  - id: d1-plaka
+    start: '2026-11-18T16:00:00+02:00'
+    end: '2026-11-18T17:30:00+02:00'
+    departAt: '2026-11-18T15:40:00+02:00'
+    time: '16:00'
+    until: '17:30'
+    title: 플라카와 아나피오티카 골목
+    place: 아나피오티카
+    kind: visit
+    stops:
+    - plaka-anafiotika
+    text: 아크로폴리스 언덕 아래 하얀 골목 산책
+  - id: d1-sunset
+    start: '2026-11-18T17:00:00+02:00'
+    end: '2026-11-18T18:15:00+02:00'
+    time: '17:00'
+    title: 아크로폴리스 너머로 지는 해
+    place: 아레오파고스 언덕
+    kind: visit
+    stops:
+    - areopagus
+    - philopappou
+    directions:
+      origin: plaka-anafiotika
+      destination: areopagus
+      mode: walking
+    text: 아레오파고스 언덕이나 필로파푸 언덕에서
+  - id: d1-dinner
+    start: '2026-11-18T18:30:00+02:00'
+    end: '2026-11-18T20:30:00+02:00'
+    departAt: '2026-11-18T18:15:00+02:00'
+    time: '18:30'
+    title: 모나스티라키 저녁과 아크로폴리스 야경
+    place: 모나스티라키 광장
+    kind: meal
+    stops:
+    - monastiraki
+    directions:
+      origin: areopagus
+      destination: monastiraki
+      mode: walking
+    text: 광장 근처에서 저녁 먹고 아크로폴리스 야경 보기
+- id: 2
+  date: '2026-11-19'
+  weekday: 목
+  city: 아테네
+  title: 아크로폴리스를 보고 카이로로
+  summary: 아침 일찍 아크로폴리스를 보고, 저녁 비행기로 카이로에 가요.
+  stay: 쉐 라미 (기자) 2박 · 밤 11시 넘어 도착
+  stops:
+  - acropolis
+  - acropolis-museum
+  - ancient-agora
+  - syntagma
+  - athens-airport
+  - cairo-airport
+  events:
+  - id: d2-checkout
+    start: '2026-11-19T07:30:00+02:00'
+    end: '2026-11-19T07:50:00+02:00'
+    time: '07:30'
+    title: 템피 호텔 체크아웃, 짐 맡기기
+    place: 템피 호텔
+    kind: stay
+    minor: true
+    text: 16:00까지 짐 보관 요청해 둠
+  - id: d2-acropolis
+    start: '2026-11-19T08:00:00+02:00'
+    end: '2026-11-19T10:30:00+02:00'
+    departAt: '2026-11-19T07:40:00+02:00'
+    time: '08:00'
+    until: '10:30'
+    title: 아크로폴리스와 파르테논 신전
+    place: 아크로폴리스
+    kind: visit
+    stops:
+    - acropolis
+    tags:
+    - 08:00 입장권 온라인 예매
+    text: 문 여는 시간에 맞춰 가야 사람이 적음
+  - id: d2-museum
+    start: '2026-11-19T10:30:00+02:00'
+    end: '2026-11-19T12:30:00+02:00'
+    departAt: '2026-11-19T10:30:00+02:00'
+    time: '10:30'
+    until: '12:30'
+    title: 아크로폴리스 박물관
+    place: 아크로폴리스 박물관
+    kind: visit
+    stops:
+    - acropolis-museum
+    directions:
+      origin: acropolis
+      destination: acropolis-museum
+      mode: walking
+  - id: d2-lunch
+    start: '2026-11-19T12:30:00+02:00'
+    end: '2026-11-19T13:30:00+02:00'
+    time: '12:30'
+    until: '13:30'
+    title: 점심
+    place: 점심
+    kind: meal
+    minor: true
+  - id: d2-agora
+    start: '2026-11-19T13:30:00+02:00'
+    end: '2026-11-19T15:00:00+02:00'
+    departAt: '2026-11-19T13:20:00+02:00'
+    time: '13:30'
+    until: '15:00'
+    title: 고대 아고라와 헤파이스토스 신전
+    place: 고대 아고라
+    kind: visit
+    stops:
+    - ancient-agora
+  - id: d2-syntagma
+    start: '2026-11-19T15:00:00+02:00'
+    end: '2026-11-19T16:00:00+02:00'
+    departAt: '2026-11-19T15:00:00+02:00'
+    time: '15:00'
+    until: '16:00'
+    title: 신타그마 광장과 국립정원
+    place: 신타그마 광장
+    kind: visit
+    stops:
+    - syntagma
+    directions:
+      origin: ancient-agora
+      destination: syntagma
+      mode: walking
+    text: 또는 판아테나이코 경기장
+  - id: d2-airport
+    start: '2026-11-19T16:30:00+02:00'
+    end: '2026-11-19T17:30:00+02:00'
+    departAt: '2026-11-19T16:30:00+02:00'
+    time: '16:30'
+    title: 짐 찾아 공항으로 출발
+    place: 아테네 국제공항
+    kind: move
+    stops:
+    - athens-airport
+    directions:
+      origin: syntagma
+      destination: athens-airport
+      mode: transit
+    text: 템피 호텔에서 짐 찾고 모나스티라키역에서 지하철, 약 45분~1시간
+  - id: d2-flight
+    start: '2026-11-19T19:55:00+02:00'
+    end: '2026-11-19T21:55:00+02:00'
+    departAt: '2026-11-19T19:55:00+02:00'
+    time: '19:55'
+    until: '21:55'
+    title: 아테네 → 카이로
+    place: 카이로 국제공항
+    kind: flight
+    stops:
+    - athens-airport
+    - cairo-airport
+    tags:
+    - 이집트항공 MS750
+    - 위탁수하물 23kg 1개 포함
+    text: 카이로 3터미널 도착. 아테네와 이집트는 같은 시간대
+  - id: d2-immigration
+    start: '2026-11-19T22:00:00+02:00'
+    end: '2026-11-19T22:45:00+02:00'
+    time: '22:00'
+    until: '22:45'
+    title: 입국심사
+    place: 카이로 국제공항
+    kind: move
+    minor: true
+    text: 디지털 도착비자(카드 $36, ₩47,800, 앱이나 공항 키오스크) 또는 기존 창구 현금 $30 (₩39,800). 나와서 은행 ATM에서 약 10,000 EGP (₩250,000), 2~3번 나눠서
+  - id: d2-transfer
+    start: '2026-11-19T23:00:00+02:00'
+    end: '2026-11-20T00:00:00+02:00'
+    departAt: '2026-11-19T23:00:00+02:00'
+    time: '23:00'
+    until: '00:00'
+    title: 쉐 라미로 이동, 체크인
+    place: 쉐 라미
+    kind: move
+    minor: true
+    text: 쉐 라미 픽업 차량(1,200 EGP, ₩30,000 현금). 기사와 연락이 안 되면 우버. 24시간 프런트, 현금 보증금 $20 (₩26,500)
+- id: 3
+  date: '2026-11-20'
+  weekday: 금
+  city: 기자
+  title: 기자 피라미드와 대이집트박물관
+  summary: 오전엔 기자 고원, 오후엔 대이집트박물관이에요.
+  stay: 쉐 라미 (기자)
+  stops:
+  - great-pyramid
+  - panorama-point
+  - khafre-pyramid
+  - sphinx
+  - gem
+  events:
+  - id: d3-breakfast
+    start: '2026-11-20T08:00:00+02:00'
+    end: '2026-11-20T08:30:00+02:00'
+    time: '08:00'
+    title: 옥상에서 조식
+    place: 쉐 라미
+    kind: meal
+    minor: true
+    text: 피라미드가 보이는 옥상, 조식 포함. 전날 늦게 도착했으니 여유 있게
+  - id: d3-khufu
+    start: '2026-11-20T08:30:00+02:00'
+    end: '2026-11-20T09:30:00+02:00'
+    departAt: '2026-11-20T08:20:00+02:00'
+    time: '08:30'
+    until: '09:30'
+    title: 쿠푸 대피라미드
+    place: 쿠푸 대피라미드
+    kind: visit
+    stops:
+    - great-pyramid
+    tags:
+    - 내부 관람은 별도 티켓
+  - id: d3-panorama
+    start: '2026-11-20T09:30:00+02:00'
+    end: '2026-11-20T10:30:00+02:00'
+    departAt: '2026-11-20T09:30:00+02:00'
+    time: '09:30'
+    until: '10:30'
+    title: 파노라마 포인트
+    place: 파노라마 포인트
+    kind: visit
+    stops:
+    - panorama-point
+    text: 피라미드들이 한 번에 보이는 전망대
+  - id: d3-sphinx
+    start: '2026-11-20T10:30:00+02:00'
+    end: '2026-11-20T11:30:00+02:00'
+    departAt: '2026-11-20T10:30:00+02:00'
+    time: '10:30'
+    until: '11:30'
+    title: 카프라 피라미드 → 스핑크스
+    place: 스핑크스
+    kind: visit
+    stops:
+    - khafre-pyramid
+    - sphinx
+    text: 스핑크스 옆 계곡 신전까지
+  - id: d3-lunch
+    start: '2026-11-20T12:00:00+02:00'
+    end: '2026-11-20T13:00:00+02:00'
+    time: '12:00'
+    until: '13:00'
+    title: 점심
+    place: 점심
+    kind: meal
+    minor: true
+  - id: d3-gem
+    start: '2026-11-20T13:30:00+02:00'
+    end: '2026-11-20T17:30:00+02:00'
+    departAt: '2026-11-20T13:00:00+02:00'
+    time: '13:30'
+    until: '17:30'
+    title: 대이집트박물관 (GEM)
+    place: 대이집트박물관
+    kind: visit
+    stops:
+    - gem
+    tags:
+    - 13:00–15:00 입장 슬롯
+    - 현장 판매 없음
+    text: 투탕카멘관과 대계단
+  - id: d3-dinner
+    start: '2026-11-20T19:00:00+02:00'
+    end: '2026-11-20T20:30:00+02:00'
+    time: '19:00'
+    title: 저녁
+    place: 저녁
+    kind: meal
+    minor: true
+- id: 4
+  date: '2026-11-21'
+  weekday: 토
+  city: 카이로
+  title: 사카라·다슈르, 시타델, 그리고 아스완행 비행기
+  summary: 기사 딸린 차로 사카라와 다슈르를 보고, 시타델과 알아즈하르 공원에서 카이로를 내려다본 뒤 밤 비행기로 아스완에 가요.
+  stay: 치바 호텔 (아스완) 3박 · 00:30쯤 체크인
+  stops:
+  - saqqara
+  - red-pyramid
+  - bent-pyramid
+  - citadel
+  - sultan-hassan
+  - al-azhar-park
+  - cairo-airport
+  - aswan-airport
+  path:
+  - saqqara
+  - bent-pyramid
+  - red-pyramid
+  - citadel
+  - sultan-hassan
+  - al-azhar-park
+  - cairo-airport
+  - aswan-airport
+  events:
+  - id: d4-checkout
+    start: '2026-11-21T08:00:00+02:00'
+    end: '2026-11-21T08:45:00+02:00'
+    departAt: '2026-11-21T08:00:00+02:00'
+    time: '08:00'
+    title: 체크아웃, 차량 출발
+    place: 사카라
+    kind: move
+    minor: true
+    text: 기사 딸린 차량(쉐 라미 하루 대절 08:00–20:00, 4,500 EGP (₩112,500), 바뀐 동선 확인 중)에 짐 싣고 출발
+  - id: d4-saqqara
+    start: '2026-11-21T08:45:00+02:00'
+    end: '2026-11-21T11:30:00+02:00'
+    time: '08:45'
+    until: '11:30'
+    title: 사카라
+    place: 사카라
+    kind: visit
+    stops:
+    - saqqara
+    tags:
+    - 조세르 계단식 피라미드
+    - 세라페움
+    - 귀족 무덤
+    text: 구역마다 주차장이 있어서 차로 옮겨 다니고, 구역 안에서만 걸어요
+  - id: d4-dahshur
+    start: '2026-11-21T11:50:00+02:00'
+    end: '2026-11-21T13:00:00+02:00'
+    departAt: '2026-11-21T11:30:00+02:00'
+    time: '11:50'
+    until: '13:00'
+    title: 다슈르
+    place: 다슈르
+    kind: visit
+    stops:
+    - bent-pyramid
+    - red-pyramid
+    directions:
+      origin: saqqara
+      destination: bent-pyramid
+      mode: driving
+    tags:
+    - 굴절 피라미드
+    - 붉은 피라미드
+    text: 붉은 피라미드는 내부 입장 가능
+  - id: d4-to-citadel
+    start: '2026-11-21T13:00:00+02:00'
+    end: '2026-11-21T14:15:00+02:00'
+    departAt: '2026-11-21T13:00:00+02:00'
+    time: '13:00'
+    until: '14:15'
+    title: 시타델로 이동
+    place: 시타델
+    kind: move
+    minor: true
+    directions:
+      origin: red-pyramid
+      destination: citadel
+      mode: driving
+    text: 약 1시간. 점심은 차에서 간단히 (먹을 것 미리 챙기기)
+  - id: d4-citadel
+    start: '2026-11-21T14:15:00+02:00'
+    end: '2026-11-21T15:45:00+02:00'
+    time: '14:15'
+    until: '15:45'
+    title: 시타델 · 무함마드 알리 모스크
+    place: 시타델
+    kind: visit
+    stops:
+    - citadel
+    text: 16:00에 닫는 모스크부터 보고, 성벽 테라스에서 카이로 전경. 차량 입장 EGP 25 (₩625)
+  - id: d4-sultan-hassan
+    start: '2026-11-21T15:45:00+02:00'
+    end: '2026-11-21T16:40:00+02:00'
+    time: '15:45'
+    until: '16:40'
+    title: 술탄 하산 · 알 리파이 모스크
+    place: 술탄 하산 모스크
+    kind: visit
+    stops:
+    - sultan-hassan
+    text: 시타델 정문 바로 아래 광장이라 걸어서 내려가요
+  - id: d4-azhar-park
+    start: '2026-11-21T16:50:00+02:00'
+    end: '2026-11-21T18:45:00+02:00'
+    departAt: '2026-11-21T16:40:00+02:00'
+    time: '16:50'
+    until: '18:45'
+    title: 알아즈하르 공원
+    place: 알아즈하르 공원
+    kind: visit
+    stops:
+    - al-azhar-park
+    directions:
+      origin: sultan-hassan
+      destination: al-azhar-park
+      mode: driving
+    text: 17:00쯤 언덕 테라스에서 일몰, 공원 안 레스토랑에서 저녁
+  - id: d4-to-airport
+    start: '2026-11-21T18:45:00+02:00'
+    end: '2026-11-21T19:45:00+02:00'
+    departAt: '2026-11-21T18:45:00+02:00'
+    time: '18:45'
+    until: '19:45'
+    title: 카이로 공항 3터미널로 이동
+    place: 카이로 국제공항 3터미널
+    kind: move
+    stops:
+    - cairo-airport
+    directions:
+      origin: al-azhar-park
+      destination: cairo-airport
+      mode: driving
+    text: 짐은 차에 실어 둠. 40분~1시간
+  - id: d4-checkin
+    start: '2026-11-21T20:00:00+02:00'
+    end: '2026-11-21T22:00:00+02:00'
+    time: '20:00'
+    title: 국내선 체크인
+    place: 카이로 국제공항 3터미널
+    kind: move
+    minor: true
+    text: 국내선도 여권 필수
+  - id: d4-flight
+    start: '2026-11-21T22:00:00+02:00'
+    end: '2026-11-21T23:25:00+02:00'
+    departAt: '2026-11-21T22:00:00+02:00'
+    time: '22:00'
+    until: '23:25'
+    title: 카이로 → 아스완
+    place: 아스완 국제공항
+    kind: flight
+    stops:
+    - cairo-airport
+    - aswan-airport
+    tags:
+    - 이집트항공 MS80
+    - 위탁수하물 23kg 1개 포함
+    text: 카이로 3터미널 출발, 1시간 25분 비행
+  - id: d4-to-hotel
+    start: '2026-11-21T23:45:00+02:00'
+    end: '2026-11-22T00:30:00+02:00'
+    time: '23:45'
+    title: 치바 호텔로 이동
+    place: 치바 호텔
+    kind: move
+    minor: true
+    text: 치바 호텔 픽업 차량($25, ₩33,200, 호텔에서 현금, 확정)으로 약 30분, 안 되면 inDrive·택시. 00:30쯤 체크인
+- id: 5
+  date: '2026-11-22'
+  weekday: 일
+  city: 아스완
+  title: 아스완, 나일강 위의 하루
+  summary: 전날 밤 도착했으니 늦게 시작해서 필레 신전과 펠루카, 누비아 마을을 봐요.
+  stay: 치바 호텔 (아스완)
+  stops:
+  - unfinished-obelisk
+  - high-dam
+  - philae
+  - elephantine
+  - gharb-soheil
+  note:
+    title: 아스완 시내 이동
+    items:
+    - 아스완은 우버가 안 돼서 inDrive나 택시를 써요.
+    - 11/23 아부심벨 버스와 11/24 합승 투어는 업체가 치바 호텔로 데리러 와요.
+  events:
+  - id: d5-breakfast
+    start: '2026-11-22T09:00:00+02:00'
+    end: '2026-11-22T10:00:00+02:00'
+    time: '09:00'
+    title: 늦은 아침
+    place: 아스완 숙소
+    kind: meal
+    minor: true
+    text: 전날 자정쯤 도착했으니 여유 있게
+  - id: d5-obelisk
+    start: '2026-11-22T10:30:00+02:00'
+    end: '2026-11-22T11:30:00+02:00'
+    departAt: '2026-11-22T10:15:00+02:00'
+    time: '10:30'
+    until: '11:30'
+    title: 미완성 오벨리스크
+    place: 미완성 오벨리스크
+    kind: visit
+    stops:
+    - unfinished-obelisk
+  - id: d5-dam
+    start: '2026-11-22T11:45:00+02:00'
+    end: '2026-11-22T12:15:00+02:00'
+    departAt: '2026-11-22T11:30:00+02:00'
+    time: '11:45'
+    until: '12:15'
+    title: 아스완 하이댐
+    place: 아스완 하이댐
+    kind: visit
+    stops:
+    - high-dam
+    directions:
+      origin: unfinished-obelisk
+      destination: high-dam
+      mode: driving
+    text: 잠깐 들르기
+  - id: d5-philae
+    start: '2026-11-22T12:30:00+02:00'
+    end: '2026-11-22T14:30:00+02:00'
+    departAt: '2026-11-22T12:15:00+02:00'
+    time: '12:30'
+    until: '14:30'
+    title: 필레 신전
+    place: 필레 신전
+    kind: visit
+    stops:
+    - philae
+    text: 보트를 타고 섬으로 들어감
+  - id: d5-lunch
+    start: '2026-11-22T14:30:00+02:00'
+    end: '2026-11-22T15:30:00+02:00'
+    time: '14:30'
+    until: '15:30'
+    title: 점심
+    place: 점심
+    kind: meal
+    minor: true
+  - id: d5-felucca
+    start: '2026-11-22T15:30:00+02:00'
+    end: '2026-11-22T17:00:00+02:00'
+    time: '15:30'
+    until: '17:00'
+    title: 펠루카를 타고 엘레판티네섬 주변
+    place: 엘레판티네섬
+    kind: visit
+    stops:
+    - elephantine
+    text: 배 위에서 일몰 (약 16:55)
+  - id: d5-nubian
+    start: '2026-11-22T17:00:00+02:00'
+    end: '2026-11-22T20:30:00+02:00'
+    departAt: '2026-11-22T17:00:00+02:00'
+    time: '17:00'
+    until: '20:30'
+    title: 누비아 마을 (가르브 소헤일)
+    place: 가르브 소헤일
+    kind: visit
+    stops:
+    - gharb-soheil
+    text: 보트로 이동해 마을 구경, 저녁
+  - id: d5-sleep
+    start: '2026-11-22T21:00:00+02:00'
+    end: '2026-11-22T21:30:00+02:00'
+    time: '21:00'
+    title: 일찍 취침
+    place: 아스완 숙소
+    kind: stay
+    minor: true
+    text: 다음 날 03:45 기상
+- id: 6
+  date: '2026-11-23'
+  weekday: 월
+  city: 아부심벨
+  title: 새벽 사막을 건너 아부심벨로
+  summary: 03:45에 일어나 가이드 없는 합승 버스로 아부심벨을 다녀오고, 늦은 오후엔 쉬거나 누비아 박물관에 가요.
+  stay: 치바 호텔 (아스완)
+  stops:
+  - abu-simbel
+  - nubian-museum
+  - aswan-souq
+  path:
+  - aswan
+  - abu-simbel
+  - nubian-museum
+  - aswan-souq
+  events:
+  - id: d6-wake
+    start: '2026-11-23T03:45:00+02:00'
+    end: '2026-11-23T04:00:00+02:00'
+    time: '03:45'
+    title: 기상
+    place: 아스완 숙소
+    kind: stay
+    minor: true
+  - id: d6-pickup
+    start: '2026-11-23T04:00:00+02:00'
+    end: '2026-11-23T04:30:00+02:00'
+    departAt: '2026-11-23T04:00:00+02:00'
+    time: '04:00'
+    until: '04:30'
+    title: 합승 버스 치바 호텔 픽업
+    place: 치바 호텔
+    kind: move
+    tags:
+    - Lokalee, 가이드 없음
+    - $28.09 (₩37,300) 결제 완료
+    text: GuideLouxor ☎ +20 122 712 6523. 치바 호텔 로비 픽업 확인, 체크인 후 방 번호 보내기, 정확한 시간은 답 대기
+  - id: d6-drive
+    start: '2026-11-23T04:30:00+02:00'
+    end: '2026-11-23T08:00:00+02:00'
+    time: '04:30'
+    until: '08:00'
+    title: 사막 도로로 아부심벨까지
+    place: 아부심벨 신전
+    kind: move
+    stops:
+    - abu-simbel
+    text: 중간에 검문소, 가는 길에 사막 일출
+  - id: d6-temples
+    start: '2026-11-23T08:00:00+02:00'
+    end: '2026-11-23T11:00:00+02:00'
+    time: '08:00'
+    until: '11:00'
+    title: 아부심벨 대신전·네페르타리 신전
+    place: 아부심벨 신전
+    kind: visit
+    stops:
+    - abu-simbel
+    tags:
+    - 혼자 관람
+    - 입장료 별도
+  - id: d6-return
+    start: '2026-11-23T11:00:00+02:00'
+    end: '2026-11-23T15:00:00+02:00'
+    time: '11:00'
+    until: '15:00'
+    title: 아스완으로 돌아가기
+    place: 아스완 숙소
+    kind: move
+    minor: true
+    text: 11:00–12:00에 출발(시간은 업체가 정함), 15:00쯤 숙소 도착
+  - id: d6-lunch
+    start: '2026-11-23T15:00:00+02:00'
+    end: '2026-11-23T16:00:00+02:00'
+    time: '15:00'
+    until: '16:00'
+    title: 늦은 점심
+    place: 점심
+    kind: meal
+    minor: true
+  - id: d6-museum
+    start: '2026-11-23T16:00:00+02:00'
+    end: '2026-11-23T18:00:00+02:00'
+    departAt: '2026-11-23T15:45:00+02:00'
+    time: '16:00'
+    until: '18:00'
+    title: 누비아 박물관 또는 휴식
+    place: 누비아 박물관
+    kind: visit
+    stops:
+    - nubian-museum
+    text: 운영시간 현지 확인
+  - id: d6-souq
+    start: '2026-11-23T18:30:00+02:00'
+    end: '2026-11-23T20:30:00+02:00'
+    departAt: '2026-11-23T18:00:00+02:00'
+    time: '18:30'
+    until: '20:30'
+    title: 아스완 시장 구경, 저녁
+    place: 아스완 시장
+    kind: visit
+    stops:
+    - aswan-souq
+    directions:
+      origin: nubian-museum
+      destination: aswan-souq
+      mode: driving
+- id: 7
+  date: '2026-11-24'
+  weekday: 화
+  city: 룩소르
+  title: 신전 두 곳을 지나 룩소르로
+  summary: 합승 투어로 콤옴보와 에드푸 신전을 들르며 룩소르로 올라가요.
+  stay: 세인트 조셉 호텔 (룩소르 동안) 2박
+  stops:
+  - kom-ombo-temple
+  - edfu-temple
+  - luxor-temple
+  path:
+  - aswan
+  - kom-ombo-temple
+  - edfu-temple
+  - luxor-temple
+  note:
+    title: 도착 시간
+    items:
+    - 시간은 같은 구간 차량 예약 사이트(Daytrip)의 예상 소요시간 기준이에요. 업체는 전체 6~7시간이라고 안내해서 더 일찍 도착할 수도 있어요.
+    - 해가 진 뒤에는 관광객 차량이 아스완–룩소르 도로를 달릴 수 없어서 일몰(약 17:00) 전에 도착하는 일정이에요.
+  events:
+  - id: d7-checkout
+    start: '2026-11-24T07:30:00+02:00'
+    end: '2026-11-24T08:00:00+02:00'
+    time: '07:30'
+    title: 체크아웃
+    place: 치바 호텔
+    kind: stay
+    minor: true
+  - id: d7-depart
+    start: '2026-11-24T08:00:00+02:00'
+    end: '2026-11-24T09:00:00+02:00'
+    departAt: '2026-11-24T08:00:00+02:00'
+    time: '08:00'
+    title: 합승 투어 치바 호텔 픽업
+    place: 치바 호텔
+    kind: move
+    tags:
+    - Lokalee 합승 투어
+    - $40 (₩53,100) 결제 완료
+    text: 콤옴보·에드푸를 들러 세인트 조셉 호텔까지. Go To Egypt ☎ +20 115 050 3666, 전날 WhatsApp으로 연락 옴
+  - id: d7-kom-ombo
+    start: '2026-11-24T09:00:00+02:00'
+    end: '2026-11-24T10:30:00+02:00'
+    time: '09:00'
+    until: '10:30'
+    title: 콤옴보 신전
+    place: 콤옴보 신전
+    kind: visit
+    stops:
+    - kom-ombo-temple
+    text: 악어 미라 박물관 포함
+  - id: d7-to-edfu
+    start: '2026-11-24T10:30:00+02:00'
+    end: '2026-11-24T12:10:00+02:00'
+    time: '10:30'
+    until: '12:10'
+    title: 에드푸로 이동
+    place: 에드푸 신전
+    kind: move
+    minor: true
+  - id: d7-edfu
+    start: '2026-11-24T12:10:00+02:00'
+    end: '2026-11-24T13:40:00+02:00'
+    time: '12:10'
+    until: '13:40'
+    title: 에드푸 신전
+    place: 에드푸 신전
+    kind: visit
+    stops:
+    - edfu-temple
+    text: 보존 상태가 가장 좋은 신전
+  - id: d7-to-luxor
+    start: '2026-11-24T13:40:00+02:00'
+    end: '2026-11-24T16:00:00+02:00'
+    time: '13:40'
+    until: '16:00'
+    title: 룩소르로 이동
+    place: 룩소르
+    kind: move
+    text: 바우처 기준 점심·간식 불포함(물과 커피·차만 포함). 먹을 것 챙기기
+  - id: d7-checkin
+    start: '2026-11-24T16:00:00+02:00'
+    end: '2026-11-24T17:00:00+02:00'
+    time: '16:00'
+    title: 세인트 조셉 호텔 도착, 체크인 (16:00쯤)
+    place: 세인트 조셉 호텔
+    kind: stay
+    minor: true
+  - id: d7-luxor-temple
+    start: '2026-11-24T17:30:00+02:00'
+    end: '2026-11-24T19:30:00+02:00'
+    departAt: '2026-11-24T17:15:00+02:00'
+    time: '17:30'
+    until: '19:30'
+    title: 룩소르 신전 야경과 스핑크스 대로
+    place: 룩소르 신전
+    kind: visit
+    stops:
+    - luxor-temple
+  - id: d7-dinner
+    start: '2026-11-24T20:00:00+02:00'
+    end: '2026-11-24T21:30:00+02:00'
+    time: '20:00'
+    title: 저녁
+    place: 저녁
+    kind: meal
+    minor: true
+- id: 8
+  date: '2026-11-25'
+  weekday: 수
+  city: 룩소르
+  title: 새벽 왕가의 계곡, 서안의 무덤과 신전, 카르낙
+  summary: 왕가의 계곡이 문 열 때 들어가 서안의 무덤과 신전을 보고, 오후에 동안의 카르낙을 봐요.
+  stay: 세인트 조셉 호텔 (룩소르)
+  stops:
+  - valley-of-the-kings
+  - hatshepsut
+  - medinet-habu
+  - deir-el-medina
+  - colossi-memnon
+  - karnak
+  - luxor-museum
+  note:
+    title: 룩소르 이동
+    items:
+    - 룩소르도 우버가 안 돼서 inDrive나 택시를 써요.
+    - 05:15 출발은 앱으로 잘 안 잡혀서, 전날 숙소에 기사 딸린 차로 서안을 도는 반나절 대절을 부탁해요. 안 되면 inDrive를 부르거나 유적지 주차장의 택시를 구간마다 잡아요.
+    - 열기구는 빼기로 했어요. 왕가의 계곡은 늦은 오전이면 단체 관광객이 몰려서, 문 여는 06:00에 들어가는 게 좋아요.
+    - 왕비의 계곡은 네페르타리 무덤이 2024년 3월부터 닫혀 있어서 뺐어요.
+  events:
+  - id: d8-depart
+    start: '2026-11-25T05:15:00+02:00'
+    end: '2026-11-25T06:00:00+02:00'
+    departAt: '2026-11-25T05:15:00+02:00'
+    time: '05:15'
+    title: 숙소 출발, 반나절 대절 차량으로 서안
+    place: 왕가의 계곡
+    kind: move
+    minor: true
+    stops:
+    - valley-of-the-kings
+    text: 전날 숙소에 부탁해 둔 기사 딸린 차로 (새벽엔 앱으로 잘 안 잡힘)
+  - id: d8-kings
+    start: '2026-11-25T06:00:00+02:00'
+    end: '2026-11-25T08:30:00+02:00'
+    time: '06:00'
+    until: '08:30'
+    title: 왕가의 계곡
+    place: 왕가의 계곡
+    kind: visit
+    stops:
+    - valley-of-the-kings
+    tags:
+    - 06:00 개장에 맞춰 입장
+    - 기본 티켓으로 무덤 3곳
+    - 투탕카멘·세티 1세 무덤은 별도
+  - id: d8-hatshepsut
+    start: '2026-11-25T08:45:00+02:00'
+    end: '2026-11-25T09:45:00+02:00'
+    departAt: '2026-11-25T08:30:00+02:00'
+    time: '08:45'
+    until: '09:45'
+    title: 하트셉수트 장제전
+    place: 하트셉수트 장제전
+    kind: visit
+    stops:
+    - hatshepsut
+    directions:
+      origin: valley-of-the-kings
+      destination: hatshepsut
+      mode: driving
+  - id: d8-tickets
+    start: '2026-11-25T10:00:00+02:00'
+    end: '2026-11-25T10:15:00+02:00'
+    departAt: '2026-11-25T09:45:00+02:00'
+    time: '10:00'
+    title: 감독청 매표소에서 메디나트 하부·데이르 엘 메디나 표 사기
+    place: 서안 문화재 감독청 매표소
+    kind: move
+    minor: true
+    tags:
+    - 카드만 됨
+    - 각 EGP 220 (₩5,500)
+    text: 두 곳 다 유적지에서는 표를 안 팔아요
+  - id: d8-habu
+    start: '2026-11-25T10:15:00+02:00'
+    end: '2026-11-25T11:15:00+02:00'
+    time: '10:15'
+    until: '11:15'
+    title: 메디나트 하부
+    place: 메디나트 하부
+    kind: visit
+    stops:
+    - medinet-habu
+  - id: d8-deir
+    start: '2026-11-25T11:30:00+02:00'
+    end: '2026-11-25T12:15:00+02:00'
+    departAt: '2026-11-25T11:15:00+02:00'
+    time: '11:30'
+    until: '12:15'
+    title: 데이르 엘 메디나
+    place: 데이르 엘 메디나
+    kind: visit
+    stops:
+    - deir-el-medina
+    directions:
+      origin: medinet-habu
+      destination: deir-el-medina
+      mode: driving
+    text: 무덤을 만든 장인들의 마을과 무덤
+  - id: d8-memnon
+    start: '2026-11-25T12:30:00+02:00'
+    end: '2026-11-25T12:45:00+02:00'
+    departAt: '2026-11-25T12:15:00+02:00'
+    time: '12:30'
+    title: 멤논 거상
+    place: 멤논 거상
+    kind: visit
+    stops:
+    - colossi-memnon
+    directions:
+      origin: deir-el-medina
+      destination: colossi-memnon
+      mode: driving
+    text: 잠깐 들르기
+  - id: d8-lunch
+    start: '2026-11-25T13:00:00+02:00'
+    end: '2026-11-25T14:00:00+02:00'
+    departAt: '2026-11-25T12:45:00+02:00'
+    time: '13:00'
+    until: '14:00'
+    title: 동안으로 돌아와 점심
+    place: 점심
+    kind: meal
+    minor: true
+  - id: d8-karnak
+    start: '2026-11-25T14:00:00+02:00'
+    end: '2026-11-25T16:30:00+02:00'
+    time: '14:00'
+    until: '16:30'
+    title: 카르낙 신전
+    place: 카르낙 신전
+    kind: visit
+    stops:
+    - karnak
+  - id: d8-museum
+    start: '2026-11-25T17:00:00+02:00'
+    end: '2026-11-25T19:00:00+02:00'
+    departAt: '2026-11-25T16:30:00+02:00'
+    time: '17:00'
+    until: '19:00'
+    title: (선택) 룩소르 박물관
+    place: 룩소르 박물관
+    kind: visit
+    optional: true
+    stops:
+    - luxor-museum
+    directions:
+      origin: karnak
+      destination: luxor-museum
+      mode: driving
+    text: 겨울엔 09:00–13:00, 17:00–20:00에 열어요. 현지 확인, 피곤하면 쉬기
+  - id: d8-dinner
+    start: '2026-11-25T19:30:00+02:00'
+    end: '2026-11-25T21:00:00+02:00'
+    time: '19:30'
+    title: 저녁
+    place: 저녁
+    kind: meal
+    minor: true
+- id: 9
+  date: '2026-11-26'
+  weekday: 목
+  city: 덴데라
+  title: 덴데라, 그리고 홍해
+  summary: 아침은 여유 있게 보내고, 10시 전용 차량으로 덴데라를 들러 후르가다로 가요. 저녁엔 발표 리허설.
+  stay: 보호 홈스 (후르가다) 2박
+  stops:
+  - dendera
+  - hurghada-marina
+  path:
+  - luxor
+  - dendera
+  - hurghada-marina
+  note:
+    title: 이동 시간
+    items:
+    - 덴데라까지 약 1시간 10분, 덴데라에서 후르가다까지 약 3시간이에요(Daytrip 예상 소요시간 기준).
+  events:
+  - id: d9-morning
+    start: '2026-11-26T08:00:00+02:00'
+    end: '2026-11-26T10:00:00+02:00'
+    time: '오전'
+    title: 늦잠, 짐 정리
+    place: 세인트 조셉 호텔
+    kind: stay
+    minor: true
+    text: 나갈 일정 없음
+  - id: d9-transfer
+    start: '2026-11-26T10:00:00+02:00'
+    end: '2026-11-26T11:10:00+02:00'
+    departAt: '2026-11-26T10:00:00+02:00'
+    time: '10:00'
+    title: 체크아웃, 덴데라 경유 전용 차량 세인트 조셉 호텔 픽업
+    place: 덴데라 신전
+    kind: move
+    tags:
+    - Lokalee 전용 차량
+    - $127 (₩168,500) 결제 완료
+    text: Egypt 1 Tours ☎ +20 100 769 8417
+  - id: d9-dendera
+    start: '2026-11-26T11:10:00+02:00'
+    end: '2026-11-26T12:40:00+02:00'
+    time: '11:10'
+    until: '12:40'
+    title: 덴데라 하토르 신전
+    place: 덴데라 신전
+    kind: visit
+    stops:
+    - dendera
+    text: 천장 벽화의 색이 잘 남아 있음. 지붕 위 예배당과 지하 묘실도
+  - id: d9-to-hurghada
+    start: '2026-11-26T12:40:00+02:00'
+    end: '2026-11-26T15:40:00+02:00'
+    departAt: '2026-11-26T12:40:00+02:00'
+    time: '12:40'
+    until: '15:40'
+    title: 후르가다로 이동
+    place: 후르가다
+    kind: move
+    minor: true
+    text: 약 3시간, 사막 도로, 중간에 점심
+  - id: d9-checkin
+    start: '2026-11-26T16:00:00+02:00'
+    end: '2026-11-26T16:40:00+02:00'
+    time: '16:00'
+    title: 보호 홈스 체크인 (16:00쯤)
+    place: 보호 홈스
+    kind: stay
+    minor: true
+  - id: d9-sunset
+    start: '2026-11-26T16:45:00+02:00'
+    end: '2026-11-26T17:30:00+02:00'
+    time: '16:45'
+    title: 바닷가에서 일몰
+    place: 후르가다 해변
+    kind: visit
+    minor: true
+  - id: d9-rehearsal
+    start: '2026-11-26T18:00:00+02:00'
+    end: '2026-11-26T18:30:00+02:00'
+    time: '18:00'
+    until: '18:30'
+    title: 발표 리허설·연결 테스트
+    place: 후르가다 숙소
+    kind: seminar
+    highlight: true
+    text: 숙소 와이파이와 이심 핫스팟으로 화상회의 연결 테스트
+  - id: d9-dinner
+    start: '2026-11-26T19:00:00+02:00'
+    end: '2026-11-26T20:30:00+02:00'
+    departAt: '2026-11-26T18:40:00+02:00'
+    time: '19:00'
+    title: 마리나 근처에서 저녁
+    place: 후르가다 마리나
+    kind: meal
+    stops:
+    - hurghada-marina
+    text: 일찍 쉬기
+- id: 10
+  date: '2026-11-27'
+  weekday: 금
+  city: 후르가다
+  title: 오전엔 발표, 오후엔 홍해
+  summary: 오전 10시(영국 8시)에 숙소에서 발표하고, 오후엔 홍해에서 수영해요.
+  stay: 보호 홈스 (후르가다)
+  stops:
+  - hurghada-marina
+  note:
+    title: 체험 스쿠버는 오늘 오후만
+    items:
+    - 다이빙 후 비행기까지 18~24시간을 띄워야 해요.
+    - 16:30쯤 끝나면 다음 날 21:05 비행기까지 28시간 남아요.
+  events:
+  - id: d10-breakfast
+    start: '2026-11-27T07:30:00+02:00'
+    end: '2026-11-27T08:30:00+02:00'
+    time: '07:30'
+    title: 아침
+    place: 후르가다 숙소
+    kind: meal
+    minor: true
+  - id: d10-prep
+    start: '2026-11-27T09:00:00+02:00'
+    end: '2026-11-27T09:50:00+02:00'
+    time: '09:00'
+    until: '09:50'
+    title: 발표 준비, 연결 다시 확인
+    place: 후르가다 숙소
+    kind: seminar
+    minor: true
+    text: 와이파이가 불안하면 바로 이심 핫스팟으로
+  - id: d10-seminar
+    start: '2026-11-27T10:00:00+02:00'
+    end: '2026-11-27T11:00:00+02:00'
+    departAt: '2026-11-27T10:00:00+02:00'
+    time: '10:00'
+    until: '11:00'
+    title: 세미나 발표
+    place: 화상회의
+    kind: seminar
+    highlight: true
+    tags:
+    - 영국 08:00
+    - 한국 17:00
+    text: 후르가다 숙소에서 화상으로 발표
+  - id: d10-lunch
+    start: '2026-11-27T11:30:00+02:00'
+    end: '2026-11-27T12:30:00+02:00'
+    time: '11:30'
+    until: '12:30'
+    title: 점심
+    place: 점심
+    kind: meal
+    minor: true
+  - id: d10-swim
+    start: '2026-11-27T13:00:00+02:00'
+    end: '2026-11-27T16:30:00+02:00'
+    time: '13:00'
+    until: '16:30'
+    title: 해변 수영·스노클링
+    place: 숙소 앞 해변
+    kind: visit
+    text: 숙소 앞 해변이나 하우스리프. 또는 체험 스쿠버 반나절
+  - id: d10-sunset
+    start: '2026-11-27T16:45:00+02:00'
+    end: '2026-11-27T17:30:00+02:00'
+    time: '16:45'
+    title: 바닷가에서 일몰
+    place: 후르가다 해변
+    kind: visit
+    minor: true
+  - id: d10-dinner
+    start: '2026-11-27T19:00:00+02:00'
+    end: '2026-11-27T20:30:00+02:00'
+    departAt: '2026-11-27T18:40:00+02:00'
+    time: '19:00'
+    title: 마리나 근처에서 저녁
+    place: 후르가다 마리나
+    kind: meal
+    stops:
+    - hurghada-marina
+- id: 11
+  date: '2026-11-28'
+  weekday: 토
+  city: 기프툰섬
+  title: 기프툰섬 스노클링, 그리고 런던으로
+  summary: 기프툰섬에서 스노클링하고 밤 비행기로 런던에 돌아가요.
+  stay: 기내 · 11/29 01:05 도착
+  stops:
+  - giftun-island
+  - hurghada-airport
+  - luton
+  path:
+  - hurghada
+  - giftun-island
+  - hurghada
+  - hurghada-airport
+  - luton
+  events:
+  - id: d11-giftun
+    start: '2026-11-28T08:00:00+02:00'
+    end: '2026-11-28T16:00:00+02:00'
+    time: '08:00'
+    until: '16:00'
+    title: 기프툰섬 보트 스노클링
+    place: 기프툰섬
+    kind: visit
+    stops:
+    - giftun-island
+    tags:
+    - 산호초 포인트 2~3곳
+    - 점심 포함인 경우가 많음
+    text: 산호초 포인트와 섬 해변
+  - id: d11-pack
+    start: '2026-11-28T16:30:00+02:00'
+    end: '2026-11-28T18:00:00+02:00'
+    time: '16:30'
+    until: '18:00'
+    title: 숙소에서 샤워, 짐 정리
+    place: 후르가다 숙소
+    kind: stay
+    minor: true
+    text: 늦은 체크아웃 미리 요청
+  - id: d11-airport
+    start: '2026-11-28T18:15:00+02:00'
+    end: '2026-11-28T18:40:00+02:00'
+    departAt: '2026-11-28T18:15:00+02:00'
+    time: '18:15'
+    title: 후르가다 공항으로 이동
+    place: 후르가다 국제공항
+    kind: move
+    stops:
+    - hurghada-airport
+    text: 우버로 약 20분
+  - id: d11-flight
+    start: '2026-11-28T21:05:00+02:00'
+    end: '2026-11-29T01:05:00+00:00'
+    departAt: '2026-11-28T21:05:00+02:00'
+    time: '21:05'
+    title: 후르가다 → 런던 루턴
+    place: 런던 루턴공항
+    kind: flight
+    stops:
+    - hurghada-airport
+    - luton
+    tags:
+    - 위즈에어 직항
+    - 11/29 01:05 도착 (영국 시간)
+    - 아직 예약 안 함 (보류 중)
+    text: 가장 싼 요금은 좌석 밑 작은 가방만 포함 (40×30×20cm)
+- id: 12
+  date: '2026-11-29'
+  weekday: 일
+  city: 옥스퍼드
+  title: 루턴 도착, 옥스퍼드로
+  summary: 새벽 1시에 루턴 도착. 옥스퍼드로 가서 한국행 짐을 싸요.
+  stay: 옥스퍼드
+  stops:
+  - luton
+  - oxford
+  note:
+    title: 한국행까지
+    items:
+    - 11/29–11/30 옥스퍼드에서 휴식, 한국행 짐 싸기
+    - 12/1 10:30 개트윅 북쪽 터미널에서 중국동방항공 MU202 출발, 상하이 거쳐 12/2 11:35 부산 도착
+  events:
+  - id: d12-arrive
+    start: '2026-11-29T01:05:00+00:00'
+    end: '2026-11-29T02:00:00+00:00'
+    time: '01:05'
+    zone: 영국 시간
+    title: 런던 루턴 도착
+    place: 런던 루턴공항
+    kind: move
+    stops:
+    - luton
+    - oxford
+    directions:
+      origin: luton
+      destination: oxford
+      mode: transit
+    text: 새벽엔 옥스퍼드행 교통편이 거의 없으니 공항 근처에서 묵거나 첫차까지 대기
+
+# 예약 정보. value가 비어 있으면 '아직 없음'으로 보입니다. copy: true면 복사 버튼이 생깁니다.
+# 저장소와 사이트가 공개라 여기 적은 값은 누구나 볼 수 있습니다.
+bookings:
+- id: flight-outbound
+  group: 항공
+  title: 런던 개트윅 → 아테네
+  when: 11월 18일 08:05 출발(영국 시간, 북쪽 터미널), 13:50 도착(아테네 시간)
+  fields:
+  - label: 항공사
+    value: easyJet 직항
+  - label: 편명
+    value: EZY8181
+    copy: true
+  - label: 예약번호
+    value: 예약 완료 (번호는 확인 메일에)
+  - label: 가방
+    value: 좌석 밑 작은 가방 45×36×20cm
+  - label: 가격
+    value: £53.99 (₩95,600), 결제 완료
+- id: bus-gatwick
+  group: 버스
+  title: 옥스퍼드 → 개트윅공항
+  when: 11월 18일 03:40 출발, 개트윅 북쪽 터미널 06:10 도착
+  fields:
+  - label: 버스
+    value: the airline (National Express)
+    href: https://www.theairline.co.uk
+  - label: 타는 곳
+    value: Gloucester Green 버스 정류장 Bay 5/6
+  - label: 예약번호
+    value: 예약 완료 (번호는 확인 메일에)
+  - label: 가격
+    value: £31.50 (₩55,800), 결제 완료 (수수료 £1.50 포함)
+- id: ticket-acropolis
+  group: 입장권
+  title: 아크로폴리스 입장권
+  when: 11월 19일 08:00–09:00 입장 (남쪽 사면 입구)
+  fields:
+  - label: 예약번호
+    value: 예약 완료 (번호는 확인 메일에)
+  - label: E-ticket
+    value: 메일로 받음
+  - label: 가격
+    value: €30 (약 ₩46,800), 결제 완료 · 환불 불가
+  - label: 예매
+    value: tickets.hh.gr
+    href: https://tickets.hh.gr/en/venues/acropolis-of-athens-tickets
+- id: flight-connect
+  group: 항공
+  title: 아테네 → 카이로
+  when: 11월 19일 19:55 출발, 21:55 도착(카이로 3터미널)
+  fields:
+  - label: 항공사
+    value: 이집트항공 직항
+  - label: 편명
+    value: MS750
+    copy: true
+  - label: 예약번호
+    value: 예약 완료 (번호는 e-ticket에)
+  - label: 가방
+    value: 위탁수하물 23kg 1개 포함
+  - label: 가격
+    value: £83.40 (₩147,600), 결제 완료
+- id: entry-egypt
+  group: 입국
+  title: 이집트 입국
+  when: 카이로 공항 디지털 도착비자 또는 기존 도착비자
+  fields:
+  - label: 비자
+    value: ‘Visa On Arrival’ 앱으로 디지털 비자(카드 $36, ₩47,800, 도착 48시간 전부터) 또는 공항 키오스크. 안 되면 기존 창구 현금 $30 (₩39,800), 비상용 파운드화 £30
+  - label: 현금
+    value: 입국 심사 후 공항 은행 ATM에서 약 10,000 EGP (₩250,000, 11/21 차량비 4,500 EGP와 11/21 밤 아스완 픽업까지 포함). 한 번에 2,000–8,000 EGP라 2~3번 나눠서, 5,950처럼 끝자리 금액으로. 소액권 300–500 EGP 따로
+  - label: e-Visa 번호
+    value: ''
+    copy: true
+- id: transfer-cairo-airport
+  group: 차량·투어
+  title: 카이로 공항 → 쉐 라미
+  when: 11월 19일 21:55 도착 후, 밤 11시쯤
+  fields:
+  - label: 픽업
+    value: 쉐 라미 픽업 예약됨 (11/16 진행 확인). 기사 번호는 받는 대로 전달받기로 함
+  - label: 가격
+    value: 1,200 EGP (₩30,000, 2명까지), 도착 후 현금
+  - label: 안 되면
+    value: 공항에서 우버, 약 300–500 EGP (₩7,500–12,500), 1시간 안팎
+  - label: 예약번호
+    value: ''
+    copy: true
+  - label: 기사 연락처
+    value: ''
+    copy: true
+- id: transfer-aswan-airport
+  group: 차량·투어
+  title: 아스완 공항 → 치바 호텔
+  when: 11월 21일 23:25 도착 후, 약 17km·30분
+  fields:
+  - label: 픽업
+    value: 치바 호텔 에어컨 개인 차량. 11/16 호텔이 확정 메일 보냄, 11/17 차량 담당자 번호 받음
+  - label: 가격
+    value: $25 (₩33,200), 호텔 도착 후 현금
+  - label: 안 되면
+    value: 공항에서 inDrive나 택시
+  - label: 예약번호
+    value: ''
+    copy: true
+  - label: 기사 연락처
+    value: '+20 115 162 6401'
+    copy: true
+- id: tour-abu-simbel
+  group: 차량·투어
+  title: 아부심벨 합승 버스
+  when: 11월 23일 04:00 치바 호텔 픽업, 가이드 없음
+  fields:
+  - label: 업체
+    value: Lokalee
+    href: https://www.lokalee.app/tours/abu-simbel-excursion-day-trip-from-aswan-sharing-bus-without-guide
+  - label: 예약번호
+    value: 결제 완료, 바우처 받음 (Lokalee 주문 페이지)
+  - label: 운영 업체
+    value: GuideLouxor (WhatsApp)
+  - label: 업체 연락처
+    value: +20 122 712 6523
+    copy: true
+  - label: 가격
+    value: $28.09 (₩37,300), 입장료 별도
+  - label: 확인할 것
+    value: 11/16 업체가 치바 호텔 로비 04:00 픽업 확인, 요청한 여권 사진(통행 허가용) 보냄. 11/21 체크인 후 방 번호 보내기, 정확한 픽업 시간은 답 대기. 출발 24시간 전까지 전액 환불
+- id: tour-aswan-luxor
+  group: 차량·투어
+  title: 아스완 → 룩소르 합승 투어
+  when: 11월 24일 08:00 치바 호텔 픽업 → 세인트 조셉 호텔, 콤옴보·에드푸 경유
+  fields:
+  - label: 업체
+    value: Lokalee
+    href: https://www.lokalee.app/tours/aswan-to-luxor-to-visit-kom-ombo-and-edfu-temples-sharing-tour
+  - label: 예약번호
+    value: 결제 완료, 바우처 받음 (Lokalee 주문 페이지)
+  - label: 운영 업체
+    value: Go To Egypt
+  - label: 업체 연락처
+    value: +20 115 050 3666
+    copy: true
+  - label: 가격
+    value: $40 (₩53,100)
+  - label: 확인할 것
+    value: 치바 08:00 픽업 확정. 점심·간식 불포함(물과 커피·차만 포함). 전날 WhatsApp으로 연락 옴. 출발 24시간 전까지 전액 환불
+- id: transfer-luxor-hurghada
+  group: 차량·투어
+  title: 룩소르 → 후르가다 전용 차량 (덴데라 경유)
+  when: 11월 26일 10:00 세인트 조셉 호텔 픽업 → 보호 홈스, 16:00쯤 도착
+  fields:
+  - label: 업체
+    value: Lokalee
+    href: https://www.lokalee.app/tours/private-transfer-from-luxor-to-hurghada-or-vice-versa
+  - label: 예약번호
+    value: 결제 완료, 바우처 받음 (Lokalee 주문 페이지)
+  - label: 운영 업체
+    value: Egypt 1 Tours
+  - label: 업체 연락처
+    value: +20 100 769 8417
+    copy: true
+  - label: 가격
+    value: $127 (₩168,500)
+  - label: 확인할 것
+    value: 세인트 조셉 10:00 픽업 확정. 출발 24시간 전까지 전액 환불
+- id: ticket-gem
+  group: 입장권
+  title: 대이집트박물관 (GEM)
+  when: 11월 20일 13:00 입장 (Other Nationality 성인)
+  fields:
+  - label: 예약번호
+    value: 예약 완료 (번호는 확인 메일에)
+  - label: E-ticket
+    value: PDF로 받음
+  - label: 가격
+    value: EGP 1,830 (₩45,800), 결제 완료 · 현장 판매 없음
+  - label: 예매
+    value: tickets.gem.eg
+    href: https://tickets.gem.eg/
+- id: flight-domestic
+  group: 항공
+  title: 카이로 → 아스완
+  when: 11월 21일 22:00 출발(카이로 3터미널), 23:25 도착
+  fields:
+  - label: 항공사
+    value: 이집트항공 국내선
+  - label: 편명
+    value: MS80
+    copy: true
+  - label: 예약번호
+    value: 예약 완료 (번호는 e-ticket에)
+  - label: 가방
+    value: 위탁수하물 23kg 1개 포함
+  - label: 가격
+    value: EGP 4,905 (₩122,700), 결제 완료
+  - label: 이름
+    value: 성과 이름이 뒤바뀌어 발권됨. 11/15 이집트항공 답장 - 국내선이라 문제없음. 체크인 때 여권과 e-ticket 같이 보여 주기
+- id: local-transport
+  group: 차량·투어
+  title: 그 밖의 이동·투어
+  when: 3건
+  fields:
+  - label: 11.21 사카라·다슈르·시타델·공항 이동
+    value: 쉐 라미 기사 딸린 차 08:00–20:00, 4,500 EGP (₩112,500). 바뀐 동선 확인 대기
+    copy: true
+  - label: 11.25 서안 반나절 대절 (숙소에 부탁)
+    value: ''
+    copy: true
+  - label: 11.28 기프툰섬 투어
+    value: ''
+    copy: true
+- id: stay-athens
+  group: 숙소
+  title: 아테네 · 템피 호텔
+  when: 11월 18–19일, 1박. 체크인 12:00 이후
+  fields:
+  - label: 객실
+    value: 버짓 싱글룸 (6㎡, 욕실 공용)
+  - label: 예약번호
+    value: 예약 완료 (트립닷컴 앱 → My 예약)
+  - label: 주소
+    value: Aiolou 29, 10551 Athens (모나스티라키역 300m)
+    copy: true
+  - label: 전화
+    value: +30-21-03213175
+    copy: true
+  - label: 결제
+    value: ₩40,069 결제 완료 + 현장 도시세 €0.50 (₩735)
+  - label: 취소
+    value: 환불 불가
+  - label: 메모
+    value: 15:00쯤 도착, 11/19 07:30 체크아웃 후 16:00까지 짐 보관 요청함 (11/16 메일로 다시 전달)
+- id: stay-giza
+  group: 숙소
+  title: 기자 · 쉐 라미 (Chez L'ami)
+  when: 11월 19–21일, 2박. 첫날 밤 11시 넘어 도착, 24시간 프런트
+  fields:
+  - label: 객실
+    value: 디럭스 룸 (랜드마크 뷰, 발코니, 40㎡), 조식 포함
+  - label: 예약번호
+    value: 예약 완료 (트립닷컴 앱 → My 예약)
+  - label: 주소
+    value: 57 Abu Elhool St, Al Haram, Giza
+    copy: true
+  - label: 전화
+    value: +20-1068903381
+    copy: true
+  - label: WhatsApp
+    value: +20 10 3282 6181
+    copy: true
+  - label: 결제
+    value: ₩68,980 결제 완료. 체크인 때 현금 보증금 $20 (₩26,500), 체크아웃 때 환불
+  - label: 무료 취소
+    value: 11/18 23:59 전 (이집트 시간)
+  - label: 메모
+    value: 늦은 도착 전달, 공항 픽업 예약(1,200 EGP, ₩30,000), 숙박 11/19–21 확인
+- id: stay-aswan
+  group: 숙소
+  title: 아스완 · 치바 호텔
+  when: 11월 21–24일, 3박. 첫날 00:30쯤 체크인
+  fields:
+  - label: 객실
+    value: 시티 뷰 싱글룸 (조식 별도 ₩6,842, 객실 와이파이 없음)
+  - label: 예약번호
+    value: 예약 완료 (트립닷컴 앱 → My 예약)
+  - label: 주소
+    value: 1242874 Abdel Shakour Abdel Qader Al Asmar St, Atlas Area, Aswan
+    copy: true
+  - label: 전화
+    value: +20-1066682528
+    copy: true
+  - label: 결제
+    value: USD 89.97 (₩120,273), 체크인 때 호텔에서 결제
+  - label: 무료 취소
+    value: 11/18 18:00 전
+  - label: 메모
+    value: 00:30쯤 늦게 도착한다고 전달, 11/15 방 잡아 두겠다고 확인. 공항 픽업 $25 (₩33,200) 확정(11/16)
+- id: stay-luxor
+  group: 숙소
+  title: 룩소르 · 세인트 조셉 호텔 (동안)
+  when: 11월 24–26일, 2박. 체크아웃 12:00
+  fields:
+  - label: 객실
+    value: 클래식 리버 뷰룸, 킹 침대
+  - label: 예약번호
+    value: 예약 완료 (트립닷컴 앱 → My 예약)
+  - label: 주소
+    value: Khaled Ibn Al Walid St, Gazirat Al Awameyah, Luxor
+    copy: true
+  - label: 결제
+    value: ₩71,200 결제 완료
+  - label: 무료 취소
+    value: 11/22 18:00 전
+  - label: 메모
+    value: 11/16 숙소 확정번호 받음 (트립닷컴 메일)
+- id: stay-hurghada
+  group: 숙소
+  title: 후르가다 · 보호 홈스
+  when: 11월 26–28일, 2박. 체크인 15:00 이후
+  fields:
+  - label: 객실
+    value: 스탠다드 스튜디오 (무료 와이파이)
+  - label: 예약번호
+    value: 예약 완료 (트립닷컴 앱 → My 예약)
+  - label: 주소
+    value: Touristic Villages, Hurghada (공항 4.4km)
+    copy: true
+  - label: 결제
+    value: ₩83,872 결제 완료
+  - label: 무료 취소
+    value: 11/25 18:00 전
+  - label: 메모
+    value: 조용한 방·11/28 늦은 체크아웃 요청 → '당일 최대한 조율' 답변
+- id: seminar
+  group: 발표
+  title: 세미나 발표
+  when: 11월 27일 이집트 10:00 (영국 08:00, 한국 17:00)
+  fields:
+  - label: 접속 링크
+    value: ''
+    copy: true
+  - label: 주최 측 연락처
+    value: ''
+    copy: true
+  - label: 백업 연결
+    value: 이심 핫스팟
+- id: flight-inbound
+  group: 항공
+  title: 후르가다 → 런던 루턴
+  when: 11월 28일 21:05 출발(이집트 시간), 29일 01:05 도착(영국 시간)
+  fields:
+  - label: 항공사
+    value: 위즈에어 직항
+  - label: 상태
+    value: '보류: 이 비행기로 올지, 이집트에 더 있다가 늦어도 11/30까지 런던에 올지 고민 중'
+  - label: 편명
+    value: ''
+    copy: true
+  - label: 예약번호
+    value: ''
+    copy: true
+  - label: 가방
+    value: 좌석 밑 작은 가방 40×30×20cm
+  - label: 가격
+    value: ₩158,186 (11/13 조회)
+- id: flight-korea
+  group: 항공
+  title: 런던 개트윅 → 상하이 → 부산
+  when: 12월 1일 10:30 출발(개트윅 북쪽 터미널), 12월 2일 11:35 부산 도착
+  fields:
+  - label: 항공사
+    value: 중국동방항공
+  - label: 편명
+    value: MU202 개트윅 10:30 → 상하이 12/2 06:05 · MU5043 상하이 08:50 → 부산 11:35
+  - label: 예약번호
+    value: 예약 완료 (번호는 e-ticket에)
+  - label: 가격
+    value: 왕복 ₩1,533,000 (8/7 발권)
+
+# 지도 장소. kind가 airport끼리면 비행 곡선, station끼리면 철길로 그립니다.
+stops:
+- id: gloucester-green
+  name: Gloucester Green 버스 정류장
+  lat: 51.7536
+  lng: -1.263
+  days: [1]
+  hub: uk
+  note: 03:40 the airline 버스 · Bay 5/6
+  query: Gloucester Green Bus Station, Oxford
+- id: oxford
+  name: 옥스퍼드
+  lat: 51.752
+  lng: -1.2577
+  days: [12]
+  hub: uk
+  note: 귀환
+  query: Oxford, UK
+- id: gatwick
+  name: 런던 개트윅공항 북쪽 터미널
+  lat: 51.1614
+  lng: -0.1764
+  days: [1]
+  hub: uk
+  kind: airport
+  note: easyJet EZY8181 08:05 출발
+  query: Gatwick Airport North Terminal
+- id: luton
+  name: 런던 루턴공항
+  lat: 51.8763
+  lng: -0.3717
+  days: [11, 12]
+  hub: uk
+  kind: airport
+  note: 11/29 01:05 도착
+  query: London Luton Airport
+- id: athens-airport
+  name: 아테네 국제공항
+  lat: 37.9364
+  lng: 23.9445
+  days: [1, 2]
+  hub: athens
+  kind: airport
+  note: 공항
+  query: Athens International Airport Eleftherios Venizelos
+- id: plaka-anafiotika
+  name: 플라카·아나피오티카
+  lat: 37.9727
+  lng: 23.7299
+  days: [1]
+  hub: athens
+  note: 골목 산책
+  query: Anafiotika, Athens
+- id: areopagus
+  name: 아레오파고스 언덕
+  lat: 37.9723
+  lng: 23.7236
+  days: [1]
+  hub: athens
+  note: 일몰 포인트
+  query: Areopagus Hill, Athens
+- id: philopappou
+  name: 필로파푸 언덕
+  lat: 37.9673
+  lng: 23.719
+  days: [1]
+  hub: athens
+  note: 일몰 포인트 (대안)
+  query: Philopappos Hill, Athens
+  optional: true
+- id: monastiraki
+  name: 모나스티라키 광장
+  lat: 37.9761
+  lng: 23.7256
+  days: [1]
+  hub: athens
+  note: 저녁·야경
+  query: Monastiraki Square, Athens
+- id: acropolis
+  name: 아크로폴리스
+  lat: 37.9715
+  lng: 23.7267
+  days: [2]
+  hub: athens
+  note: 08:00 입장
+  query: Acropolis of Athens
+- id: acropolis-museum
+  name: 아크로폴리스 박물관
+  lat: 37.9684
+  lng: 23.7285
+  days: [2]
+  hub: athens
+  note: 박물관
+  query: Acropolis Museum
+- id: ancient-agora
+  name: 고대 아고라
+  lat: 37.975
+  lng: 23.7219
+  days: [2]
+  hub: athens
+  note: 헤파이스토스 신전
+  query: Ancient Agora of Athens
+- id: syntagma
+  name: 신타그마 광장
+  lat: 37.9755
+  lng: 23.7348
+  days: [2]
+  hub: athens
+  note: 국립정원
+  query: Syntagma Square, Athens
+- id: cairo-airport
+  name: 카이로 국제공항 3터미널
+  lat: 30.1219
+  lng: 31.4056
+  days: [2, 4]
+  hub: cairo
+  kind: airport
+  note: 11/19 21:55 도착 · 11/21 22:00 출발
+  query: Cairo International Airport Terminal 3
+- id: great-pyramid
+  name: 쿠푸 대피라미드
+  lat: 29.9792
+  lng: 31.1342
+  days: [3]
+  hub: cairo
+  note: 기자 고원
+  query: Great Pyramid of Giza
+- id: panorama-point
+  name: 파노라마 포인트
+  lat: 29.9712
+  lng: 31.128
+  days: [3]
+  hub: cairo
+  note: 전망대
+  query: Giza Pyramids Panoramic View Point
+- id: khafre-pyramid
+  name: 카프라 피라미드
+  lat: 29.9761
+  lng: 31.1308
+  days: [3]
+  hub: cairo
+  note: 기자 고원
+  query: Pyramid of Khafre
+- id: sphinx
+  name: 스핑크스
+  lat: 29.9753
+  lng: 31.1376
+  days: [3]
+  hub: cairo
+  note: 계곡 신전
+  query: Great Sphinx of Giza
+- id: gem
+  name: 대이집트박물관 (GEM)
+  lat: 29.9941
+  lng: 31.1196
+  days: [3]
+  hub: cairo
+  note: 13:00–15:00 입장
+  query: Grand Egyptian Museum
+- id: saqqara
+  name: 사카라
+  lat: 29.8713
+  lng: 31.2164
+  days: [4]
+  hub: cairo
+  note: 조세르 계단식 피라미드
+  query: Pyramid of Djoser, Saqqara
+- id: bent-pyramid
+  name: 굴절 피라미드
+  lat: 29.7903
+  lng: 31.2093
+  days: [4]
+  hub: cairo
+  note: 다슈르
+  query: Bent Pyramid, Dahshur
+- id: red-pyramid
+  name: 붉은 피라미드
+  lat: 29.8086
+  lng: 31.2061
+  days: [4]
+  hub: cairo
+  note: 다슈르 · 내부 입장 가능
+  query: Red Pyramid, Dahshur
+- id: citadel
+  name: 시타델
+  lat: 30.0286
+  lng: 31.2597
+  days: [4]
+  hub: cairo
+  note: 무함마드 알리 모스크
+  query: Mosque of Muhammad Ali, Cairo Citadel
+- id: sultan-hassan
+  name: 술탄 하산 모스크
+  lat: 30.0319
+  lng: 31.2567
+  days: [4]
+  hub: cairo
+  note: 알 리파이 모스크와 마주 봄
+  query: Mosque-Madrasa of Sultan Hassan, Cairo
+- id: al-azhar-park
+  name: 알아즈하르 공원
+  lat: 30.0411
+  lng: 31.2641
+  days: [4]
+  hub: cairo
+  note: 일몰 · 저녁
+  query: Al-Azhar Park, Cairo
+- id: aswan-airport
+  name: 아스완 국제공항
+  lat: 23.9642
+  lng: 32.82
+  days: [4]
+  hub: aswan
+  kind: airport
+  note: 11/21 23:25 도착
+  query: Aswan International Airport
+- id: unfinished-obelisk
+  name: 미완성 오벨리스크
+  lat: 24.0766
+  lng: 32.8963
+  days: [5]
+  hub: aswan
+  note: 고대 채석장
+  query: Unfinished Obelisk, Aswan
+- id: high-dam
+  name: 아스완 하이댐
+  lat: 23.9706
+  lng: 32.8778
+  days: [5]
+  hub: aswan
+  note: 잠깐
+  query: Aswan High Dam
+- id: philae
+  name: 필레 신전
+  lat: 24.0255
+  lng: 32.8844
+  days: [5]
+  hub: aswan
+  note: 보트로 입장
+  query: Philae Temple
+- id: elephantine
+  name: 엘레판티네섬
+  lat: 24.0868
+  lng: 32.888
+  days: [5]
+  hub: aswan
+  note: 펠루카 일몰
+  query: Elephantine Island, Aswan
+- id: gharb-soheil
+  name: 가르브 소헤일 (누비아 마을)
+  lat: 24.0612
+  lng: 32.8645
+  days: [5]
+  hub: aswan
+  note: 마을 구경·저녁
+  query: Gharb Soheil Nubian Village
+- id: abu-simbel
+  name: 아부심벨 신전
+  lat: 22.3372
+  lng: 31.6258
+  days: [6]
+  hub: abu-simbel
+  note: 대신전·네페르타리 신전
+  query: Abu Simbel Temples
+- id: nubian-museum
+  name: 누비아 박물관
+  lat: 24.08
+  lng: 32.8885
+  days: [6]
+  hub: aswan
+  note: 운영시간 현지 확인
+  query: Nubian Museum, Aswan
+- id: aswan-souq
+  name: 아스완 시장
+  lat: 24.0915
+  lng: 32.9013
+  days: [6]
+  hub: aswan
+  note: 시장·저녁
+  query: Aswan Souq
+- id: kom-ombo-temple
+  name: 콤옴보 신전
+  lat: 24.4521
+  lng: 32.9284
+  days: [7]
+  hub: kom-ombo
+  note: 악어 미라 박물관
+  query: Temple of Kom Ombo
+- id: edfu-temple
+  name: 에드푸 신전
+  lat: 24.9779
+  lng: 32.8735
+  days: [7]
+  hub: edfu
+  note: 호루스 신전
+  query: Temple of Edfu
+- id: luxor-temple
+  name: 룩소르 신전
+  lat: 25.6995
+  lng: 32.6391
+  days: [7]
+  hub: luxor
+  note: 야경·스핑크스 대로
+  query: Luxor Temple
+- id: valley-of-the-kings
+  name: 왕가의 계곡
+  lat: 25.7402
+  lng: 32.6014
+  days: [8]
+  hub: luxor
+  note: 서안
+  query: Valley of the Kings
+- id: hatshepsut
+  name: 하트셉수트 장제전
+  lat: 25.738
+  lng: 32.6065
+  days: [8]
+  hub: luxor
+  note: 서안
+  query: Mortuary Temple of Hatshepsut
+- id: medinet-habu
+  name: 메디나트 하부
+  lat: 25.7195
+  lng: 32.6006
+  days: [8]
+  hub: luxor
+  note: 서안
+  query: Medinet Habu
+- id: colossi-memnon
+  name: 멤논 거상
+  lat: 25.7206
+  lng: 32.6105
+  days: [8]
+  hub: luxor
+  note: 잠깐
+  query: Colossi of Memnon
+- id: karnak
+  name: 카르낙 신전
+  lat: 25.7188
+  lng: 32.6573
+  days: [8]
+  hub: luxor
+  note: 동안
+  query: Karnak Temple
+- id: luxor-museum
+  name: 룩소르 박물관
+  lat: 25.7075
+  lng: 32.6441
+  days: [8]
+  hub: luxor
+  note: 선택 · 운영시간 현지 확인
+  query: Luxor Museum
+  optional: true
+- id: deir-el-medina
+  name: 데이르 엘 메디나
+  lat: 25.7283
+  lng: 32.601
+  days: [8]
+  hub: luxor
+  note: 장인들의 마을
+  query: Deir el-Medina
+- id: dendera
+  name: 덴데라 하토르 신전
+  lat: 26.1418
+  lng: 32.6703
+  days: [9]
+  hub: dendera
+  note: 천장 벽화
+  query: Dendera Temple Complex
+- id: hurghada-marina
+  name: 후르가다 마리나
+  lat: 27.2258
+  lng: 33.8428
+  days: [9, 10]
+  hub: hurghada
+  note: 저녁
+  query: Hurghada Marina
+- id: giftun-island
+  name: 기프툰섬
+  lat: 27.2
+  lng: 33.95
+  days: [11]
+  hub: hurghada
+  note: 보트 스노클링
+  query: Giftun Island
+- id: hurghada-airport
+  name: 후르가다 국제공항
+  lat: 27.1783
+  lng: 33.7994
+  days: [11]
+  hub: hurghada
+  kind: airport
+  note: 21:05 출발
+  query: Hurghada International Airport
+
+# 체크리스트. id를 바꾸면 브라우저에 저장된 체크 상태가 끊깁니다.
+checklist:
+- group: 교통
+  items:
+  - id: book-easyjet
+    title: easyJet 11/18 개트윅 → 아테네
+    description: EZY8181, £53.99 (₩95,600)
+    done: true
+  - id: book-egyptair
+    title: 이집트항공 2편
+    description: 11/19 아테네 → 카이로 MS750, 11/21 카이로 → 아스완 MS80
+    done: true
+  - id: egyptair-name
+    title: 이집트항공 MS80 이름 확인
+    description: 성과 이름이 뒤바뀌어 발권됨. 11/15 답장 - 국내선이라 정정 안 해도 됨
+    done: true
+  - id: book-bus
+    title: 옥스퍼드 → 개트윅 버스
+    description: 11/18 03:40 Gloucester Green → 북쪽 터미널 06:10, £31.50 (₩55,800)
+    done: true
+  - id: book-wizz
+    title: 이집트 → 런던 정하기
+    description: 11/28 위즈에어 후르가다 21:05 → 루턴(약 ₩158,000)으로 갈지, 이집트에 더 있다가 늦어도 11/30까지 런던에 올지. 더 머물면 숙소 추가
+  - id: luton-oxford
+    title: 루턴 → 옥스퍼드
+    description: 위즈에어로 11/29 01:05에 오면 공항 근처 숙소 또는 첫차
+  - id: book-korea
+    title: 12/1 한국행 중국동방항공
+    description: MU202 개트윅 북쪽 터미널 10:30 → 상하이 → 12/2 11:35 부산
+    done: true
+  - id: korea-airport
+    title: 12/1 개트윅 공항 이동
+    description: 08:00 전 북쪽 터미널 도착. 11/18과 같은 the airline 버스 노선
+- group: 입장권
+  items:
+  - id: book-acropolis
+    title: 아크로폴리스 입장권
+    description: 11/19 08:00–09:00 입장, €30 (약 ₩46,800)
+    done: true
+  - id: book-gem
+    title: GEM 입장권
+    description: 11/20 13:00 입장, EGP 1,830 (₩45,800)
+    done: true
+- group: 숙소 (트립닷컴)
+  items:
+  - id: book-stay-athens
+    title: 아테네 템피 호텔 1박
+    description: 11/18. ₩40,069 결제 완료, 짐 보관 요청
+    done: true
+  - id: book-stay-giza
+    title: 기자 쉐 라미 2박
+    description: 11/19–20. ₩68,980 결제 완료(조식 포함), 현금 보증금 $20
+    done: true
+  - id: book-stay-aswan
+    title: 아스완 치바 호텔 3박
+    description: 11/21–23. ₩120,273은 체크인 때 현장 결제
+    done: true
+  - id: book-stay-luxor
+    title: 룩소르 세인트 조셉 호텔 2박
+    description: 11/24–25. ₩71,200 결제 완료
+    done: true
+  - id: book-stay-hurghada
+    title: 후르가다 보호 홈스 2박
+    description: 11/26–27. ₩83,872 결제 완료, 조용한 방·늦은 체크아웃 요청
+    done: true
+- group: 투어·차량
+  items:
+  - id: book-airport-pickup
+    title: 카이로 공항 → 쉐 라미 픽업
+    description: 11/19 밤. 1,200 EGP (₩30,000) 도착 후 현금. 11/16 쉐 라미가 진행 확인, 기사 번호 받기. 안 되면 우버
+    done: true
+  - id: book-saqqara-car
+    title: 사카라·다슈르 이동
+    description: 11/21. 사카라·다슈르, 시타델·알아즈하르 공원, 카이로 공항 3터미널까지. 11/17 쉐 라미가 종일 4,500 EGP (₩112,500)라고 답함 → 수락하면서 바뀐 목적지(시타델·술탄 하산·알아즈하르 공원)를 알리고 같은 가격인지 물어봄 → 답 대기
+    done: true
+  - id: book-aswan-pickup
+    title: 아스완 공항 → 치바 픽업
+    description: 11/21 밤. 치바 호텔 에어컨 개인 차량 $25 (₩33,200), 호텔에서 현금. 11/16 호텔이 확정 메일 보냄, 11/17 차량 담당자 번호 +20 115 162 6401 받음
+    done: true
+  - id: book-abu-simbel
+    title: 아부심벨 합승 버스
+    description: 11/23 04:00 치바 픽업. Lokalee $28.09 (₩37,300)
+    done: true
+  - id: book-aswan-luxor
+    title: 아스완 → 룩소르 합승 투어
+    description: 11/24 08:00 치바 픽업. Lokalee $40 (₩53,100)
+    done: true
+  - id: book-luxor-hurghada
+    title: 룩소르 → 후르가다 전용 차량
+    description: 11/26 10:00 세인트 조셉 픽업, 덴데라 경유. Lokalee $127 (₩168,500)
+    done: true
+  - id: lokalee-check
+    title: 아부심벨 픽업 시간 확인
+    description: 11/16 GuideLouxor(+20 122 712 6523)가 치바 호텔 로비 04:00 픽업 확인, 여권 사진 보냄. 체크인 후 방 번호 보내며 시간 다시 묻기. 11/24·11/26은 바우처로 픽업 확정
+  - id: book-westbank-taxi
+    title: 11/25 서안 반나절 대절 차량
+    description: 05:15 출발, 룩소르 숙소에 전날 부탁 (새벽이라 앱으로는 안 잡힐 수 있음)
+  - id: book-giftun
+    title: 기프툰섬 스노클링 투어
+    description: 11/28
+- group: 발표 준비
+  items:
+  - id: talk-esim
+    title: 이집트 이심
+    description: 호텔 와이파이 백업용, 핫스팟 되는 요금제
+  - id: talk-offline
+    title: 발표 자료 오프라인 저장
+    description: 노트북에 저장해 두기
+  - id: talk-contact
+    title: 주최 측 비상 연락
+    description: 연결이 끊기면 연락할 메신저·전화번호 미리 공유
+  - id: talk-test
+    title: 연결 테스트
+    description: 11/26 저녁 후르가다 숙소에서
+- group: 출발 전에 할 것
+  items:
+  - id: easyjet-checkin
+    title: easyJet 온라인 체크인
+    description: 체크인 완료, 좌석 16C. 탑승권은 지갑에 있음
+    done: true
+  - id: visa
+    title: 이집트 비자
+    description: ‘Visa On Arrival’ 앱으로 디지털 비자(카드 $36, ₩47,800) 또는 공항 키오스크. 안 되면 현금 $30, 비상용 £30
+  - id: insurance
+    title: 여행자 보험
+    description: 해외에서 가입 가능한 곳으로. 스노클링·스쿠버 보장 확인
+  - id: apps
+    title: 우버·inDrive 앱 설치
+    description: 우버는 카이로·후르가다만, 아스완·룩소르는 inDrive
+  - id: advisory
+    title: 외교부 여행경보
+    description: 카이로·나일강 유역·홍해 모두 1단계 여행유의, 다시 확인
+  - id: uk-reentry
+    title: 영국 재입국 서류
+    description: 재입국에 필요한 서류 챙기기
+  - id: cards
+    title: 카드 2장
+    description: 이집트 유적지 입장권은 대부분 카드만 받음
+- group: 챙길 것
+  items:
+  - id: pack-laptop
+    title: 노트북·충전기·이어폰
+    description: 마이크 달린 이어폰
+  - id: pack-adapter
+    title: 유럽형(C/F) 어댑터
+    description: 영국 플러그는 그리스·이집트에서 안 맞음
+  - id: pack-swim
+    title: 수영복·래시가드
+    description: 스노클 장비는 투어에서 대여
+  - id: pack-layer
+    title: 얇은 겉옷
+    description: 아부심벨 가는 새벽과 룩소르 새벽 일정에 쌀쌀함
+  - id: pack-cash
+    title: 팁용 소액 현금
+    description: 이집트 파운드. 아테네는 카드로 충분
+  - id: pack-sun
+    title: 선크림·모자·선글라스
+    description: 홍해와 유적지 한낮 대비
+
+sources:
+- label: 항공편 시간과 가격 · 스카이스캐너 한국 사이트 (11/13 조회)
+- label: 편명·터미널·예약 상태 · 각 예약 확인 메일과 e-ticket (11/15 확인)
+- label: 숙소 5곳 요금·조건 · 트립닷컴 예약 확인 (11/14·11/16 예약)
+- label: 아스완 → 룩소르 합승 투어 가격·출발시간 · Lokalee (11/14 조회)
+  url: https://www.lokalee.app/tours/aswan-to-luxor-to-visit-kom-ombo-and-edfu-temples-sharing-tour
+- label: 룩소르 → 후르가다 덴데라 경유 송영 가격·출발시간 · Lokalee (11/14 조회)
+  url: https://www.lokalee.app/tours/private-transfer-from-luxor-to-hurghada-or-vice-versa
+- label: 아스완 → 룩소르 예상 소요시간 · Daytrip (11/14 조회)
+  url: https://daytrip.com/en/transfers/aswan-eg/luxor-eg
+- label: 룩소르 → 후르가다 예상 소요시간 · Daytrip (11/14 조회)
+  url: https://daytrip.com/en/transfers/luxor-eg/hurghada-eg
+- label: 아부심벨 합승 버스 · Lokalee (11/14 예약)
+  url: https://www.lokalee.app/tours/abu-simbel-excursion-day-trip-from-aswan-sharing-bus-without-guide
+- label: 아부심벨 밴 운행 시간대 · Uncharted Lens
+  url: https://unchartedlens.com/routes/egypt/aswan-to-abu-simbel-airport/
+- label: 우버 운영 도시 · nomada.tools
+  url: https://nomada.tools/directory/ride-hailing/egypt
+- label: 왕가의 계곡 운영시간 · Wikivoyage
+  url: https://en.wikivoyage.org/wiki/Valley_of_the_Kings
+- label: 왕가의 계곡 혼잡 시간대 · Departly
+  url: https://departly.pages.dev/to/egypt/valley-of-the-kings/
+- label: 카르낙·하트셉수트·룩소르 박물관 운영시간 · Explore Luxor
+  url: https://exploreluxor.org/luxor-entrance-fees
+- label: 데이르 엘 메디나 매표소(카드만) · Atlas Obscura
+  url: https://atlasobscura.com/places/deir-el-medina
+- label: 네페르타리 무덤 폐쇄(2024년 3월부터) · Valley of the Kings Tours
+  url: https://www.valleyofthekingstours.net/blog/the-tomb-of-nefertari-tickets-and-what-to-expect/
+- label: 유적지 카드 결제 · Pure Nile Tours
+  url: https://pureniletours.com/?p=16582
+- label: 비자 요금 · tripprof
+  url: https://tripprof.com/ko/blog/uk-egypt-visa-fee-increase/
+- label: 여행경보 · 외교부 해외안전여행
+  url: https://0404.go.kr/ntnSafetyInfo/178/detail
+- label: 사카라 구역별 주차장과 차량 이동 · Sailing Stone Travel (11/17 조회)
+  url: https://sailingstonetravel.com/saqqara-the-ultimate-guide/
+- label: 원화 환산 · Wise (1 EGP ≈ ₩25, $1 ≈ ₩1,327, £1 ≈ ₩1,770, €1 ≈ ₩1,559)
+  url: https://wise.com/gb/currency-converter/egp-to-krw-rate/history

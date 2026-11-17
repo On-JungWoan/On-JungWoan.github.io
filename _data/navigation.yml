@@ -16,6 +16,8 @@ main:
 
   - title: "Travel"
     sublinks:
+      - title: "2026 Athens · Egypt"
+        url: /projects/egypt_trip/
       - title: "2026 Japan · Kyushu"
         url: /projects/japan_trip/
 

@@ -13,6 +13,7 @@
 | GitHub Pages와 같은 production 빌드 | `make build` |
 | 글 frontmatter·데이터·에셋 경로 정적 점검 + `git diff --check` | `make check` |
 | JS 번들 재생성 (`assets/js/_main.js` 등을 바꾼 경우만) | `npm run build:js` |
+| 여행 지갑 원본 `_wallet/` 암호화 → `projects/egypt_trip/wallet/vault.bin` | `make wallet` |
 
 - `make check`는 Jekyll 없이 Ruby 표준 라이브러리만으로 돈다. Jekyll을 설치할 수 없는 환경(rubygems.org가 막힌 샌드박스 등)에서는 최소한 이것을 실행하고, 빌드를 못 돌렸다는 사실을 결과에 적는다.
 - 현재 기준선: `make check` 오류 0건, 경고 4건(파일명·date 불일치 3건, 날짜 없는 파일명 1건).
@@ -38,4 +39,5 @@ skill을 추가할 때: 원본을 `.agents/skills/<name>/SKILL.md`에 쓰고, �
 ## 문서
 
 - `_docs/blog-taxonomy.md`: 카테고리·시리즈·태그 규칙. 글을 분류할 때 먼저 읽는다.
+- `_docs/wallet.md`: 이집트 여행 페이지 잠금과 그 아래 지갑(`/projects/egypt_trip/wallet/`, 탑승권·QR) 구조, 항목 추가 방법. `_wallet/` 원본과 비밀번호는 커밋하지 않는다.
 - `_docs/refactoring-backlog.md`: 구조 진단 결과와 리팩터링 우선순위. 항목을 처리하면 상태를 갱신한다.

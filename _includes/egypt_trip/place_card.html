@@ -1,0 +1,46 @@
+{% comment %}
+  장소 카드 하나. include 인자: place, event, day_id, ratings, first(그 일정 항목의 첫 카드인지), go_url, go_label
+{% endcomment %}
+{% assign place = include.place %}
+{% assign event = include.event %}
+{% assign rating = include.ratings | where: "id", place.rating | first %}
+<article class="card" id="p-{{ place.id }}" data-rating="{{ place.rating }}" data-event="{{ event.id }}" aria-labelledby="p-{{ place.id }}-name">
+  <div class="media {% if place.photos.size > 1 %}two{% else %}one{% endif %}">
+    {% for photo in place.photos %}
+      <figure class="ph"><img src="{{ photo.src }}" alt="{{ place.name }}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg')"><figcaption>사진 <a href="{{ photo.page }}" target="_blank" rel="noopener">{{ photo.author }}</a> · {{ photo.license }}</figcaption></figure>
+    {% endfor %}
+  </div>
+  <div class="body">
+    <div class="top">
+      <span class="chip {{ place.rating }}">{{ rating.label }}</span>
+      <span class="when"><time datetime="{{ event.start }}">{{ event.time }}</time>{% if event.until %}–{{ event.until }}{% endif %}{% if place.whenNote %} · {{ place.whenNote }}{% endif %}</span>
+    </div>
+    <h3 id="p-{{ place.id }}-name">{{ place.name }} <span class="en">{{ place.en }}</span></h3>
+    <p class="one">{{ place.lead }}</p>
+    <p class="desc">{{ place.desc }}</p>
+    <dl class="facts">
+      {% for fact in place.facts %}
+        <div><dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div>
+      {% endfor %}
+    </dl>
+    {% if place.tips.size > 0 %}
+      <h4>알아둘 점</h4>
+      <ul class="tips">
+        {% for tip in place.tips %}
+          <li{% if tip.flag %} class="warn"{% endif %}>{% if tip.flag %}<span class="flag">{{ tip.flag }}</span>{% endif %}{{ tip.text }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% if include.first %}
+      {% if event.text or event.tags %}
+        <p class="memo"><span class="memo-label">일정 메모</span>{% if event.text %}<span>{{ event.text }}</span>{% endif %}{% for tag in event.tags %}<span>{{ tag }}</span>{% endfor %}</p>
+      {% endif %}
+      {% if event.stops or include.go_url != "" %}
+        <p class="actions">
+          {% if event.stops %}<button type="button" class="show-on-map" data-day="{{ include.day_id }}" data-stops="{{ event.stops | join: ' ' }}">지도에서 보기</button>{% endif %}
+          {% if include.go_url != "" %}<a class="go" href="{{ include.go_url }}" target="_blank" rel="noreferrer">{{ include.go_label }}</a>{% endif %}
+        </p>
+      {% endif %}
+    {% endif %}
+  </div>
+</article>
