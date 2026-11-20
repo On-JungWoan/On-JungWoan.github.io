@@ -17,18 +17,18 @@ fees:
   - label: 꼭 가기만
     athens: €50
     athensKrw: ₩78,000
-    egypt: EGP 7,130
-    egyptKrw: ₩178,300
+    egypt: EGP 7,480
+    egyptKrw: ₩187,000
   - label: 꼭 가기 + 추천
     athens: €70
     athensKrw: ₩109,100
-    egypt: EGP 9,870
-    egyptKrw: ₩246,800
+    egypt: EGP 10,220
+    egyptKrw: ₩255,500
   - label: 일정표 전부
     athens: €82
     athensKrw: ₩127,800
-    egypt: EGP 10,830
-    egyptKrw: ₩270,800
+    egypt: EGP 11,180
+    egyptKrw: ₩279,500
   note: 위 별도 티켓, 필레 배, 투어비는 빠진 금액이에요. 원화는 Wise 환율(1 EGP ≈ ₩25, €1 ≈ ₩1,559)로 계산했어요. 이집트 유적은 학생 요금이 대부분 성인의 절반이고, ISIC 국제학생증 실물을 요구하는 곳이 많아요.
 ratings:
 - id: must
@@ -332,14 +332,14 @@ places:
   desc: 기원전 27세기 건축가 임호테프가 설계한 6단 계단식 피라미드예요. 사카라는 고대 수도 멤피스의 공동묘지라, 주변에 귀족들의 무덤이 흩어져 있어요. 무덤 벽에는 농사, 사냥, 시장 같은 4,000여 년 전 일상이 정교하게 새겨져 있어요. 기자보다 사람이 훨씬 적어요.
   facts:
   - label: 입장료
-    value: 사카라 지역 EGP 600 (₩15,000) · 조세르 내부 +280 (₩7,000) · 메레루카 무덤 +200 (₩5,000) · 귀족·신왕국 무덤 +400 (₩10,000)
+    value: 통합권 EGP 1,400 (₩35,000) · 따로 사면 사카라 지역 600 (₩15,000), 조세르 내부 +280 (₩7,000), 세라페움 +340 (₩8,500), 메레루카 +200 (₩5,000), 귀족·신왕국 무덤 +400 (₩10,000)
   - label: 운영시간
     value: 08:00–16:00
   - label: 시간
     value: 2–3시간
   tips:
-  - text: 무덤마다 티켓이 따로예요. 기사나 가이드와 어디에 들어갈지 미리 정하면 돈과 시간을 아껴요.
-  - text: 통합권(EGP 1,400, ₩35,000)도 있지만 세라페움은 포함되지 않아요.
+  - text: 표는 입구 매표소나 카드 무인 발권기에서만 팔고, 카드만 받아요. 각 유적 앞에서는 못 사니 처음에 한 번에 사요.
+  - text: 통합권에 세라페움과 조세르 내부까지 들어간다는 후기가 있지만, 공식 설명에는 빠져 있어요. 살 때 확인하고, 안 되면 세라페움 표만 더 사요.
   - text: 중앙(조세르)·북서(세라페움)·북동(메레루카) 구역마다 주차장이 있어요. 구역 사이는 차로 옮기고, 구역 안에서만 걸어요.
   photos:
   - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Sakkara_01.jpg/960px-Sakkara_01.jpg
@@ -349,21 +349,21 @@ places:
 - id: serapeum
   name: 세라페움
   en: Serapeum of Saqqara
-  rating: opt
-  event: d4-saqqara
-  whenNote: 사카라 안
+  rating: rec
+  event: d4-serapeum
+  whenNote: 사카라 북서 구역
   lead: 신성한 황소(아피스)를 묻은 지하 회랑과 거대한 화강암 석관들이에요.
   desc: 바위를 파서 만든 긴 지하 통로 양옆 방마다, 한 덩어리 화강암으로 만든 석관이 하나씩 들어 있어요(24개). 석관 하나가 수십 톤이라 어떻게 옮겼는지가 지금도 화제가 돼요.
   facts:
   - label: 입장료
-    value: EGP 340 (₩8,500 · 사카라 지역권과 별도)
+    value: 통합권에 포함(매표소에서 확인) · 따로 사면 EGP 340 (₩8,500)
   - label: 운영시간
     value: 사카라와 같음
   - label: 시간
     value: 30–45분
   tips:
   - text: 지하라 조금 답답할 수 있지만 길은 평탄해요.
-  - text: 사카라만으로도 볼 게 많아서, 시간이 빠듯하면 가장 먼저 뺄 수 있는 곳이에요.
+  - text: 사카라에서 가장 독특한 곳이라, 시간이 빠듯하면 세라페움보다 메후 무덤이나 북동 구역을 먼저 줄여요.
   photos:
   - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Serapeum_corridor.jpg/960px-Serapeum_corridor.jpg
     page: https://commons.wikimedia.org/wiki/File:Serapeum_corridor.jpg
@@ -486,28 +486,6 @@ places:
     page: https://commons.wikimedia.org/wiki/File:Obelisco_inacabado,_Asu%C3%A1n,_Egipto,_2022-04-01,_DD_153.jpg
     author: Diego Delso
     license: CC BY-SA 4.0
-- id: highdam
-  name: 아스완 하이댐
-  en: Aswan High Dam
-  rating: skip
-  event: d5-dam
-  lead: 1960년대에 나일강을 막아 만든 거대한 댐과 나세르 호수예요.
-  desc: 매년 범람하던 나일강을 다스리고 전기를 만들려고 지었어요. 댐 위에서 한쪽은 거대한 인공호수인 나세르 호수, 반대쪽은 나일강이 보여요. 이 댐 때문에 물에 잠길 뻔한 아부심벨과 필레 신전을 유네스코가 다른 곳으로 옮겼어요.
-  facts:
-  - label: 입장료
-    value: 소액 (현장 확인)
-  - label: 운영시간
-    value: 현지 확인
-  - label: 시간
-    value: 15–30분
-  tips:
-  - text: 경치 말고는 볼거리가 많지 않아요. 피곤하면 가장 먼저 빼도 되는 곳이에요.
-  - text: 필레 가는 길에 있어서 차로 잠깐 들르는 정도면 충분해요.
-  photos:
-  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/View_of_Lake_Nasser_from_Aswan_High_Dam%2C_Aswan%2C_AG%2C_EGY_%2848027083016%29.jpg/960px-View_of_Lake_Nasser_from_Aswan_High_Dam%2C_Aswan%2C_AG%2C_EGY_%2848027083016%29.jpg
-    page: https://commons.wikimedia.org/wiki/File:View_of_Lake_Nasser_from_Aswan_High_Dam,_Aswan,_AG,_EGY_(48027083016).jpg
-    author: Warren LeMay
-    license: CC0
 - id: philae
   name: 필레 신전
   en: Philae — Temple of Isis
@@ -530,51 +508,84 @@ places:
     page: https://commons.wikimedia.org/wiki/File:1977_bis_1980_wurde_die_Tempel_auf_der_Insel_Philae_auf_die_h%C3%B6her_gelegene_Insel_Agilka_versetzt._01.jpg
     author: Holger Uwe Schmitt
     license: CC BY-SA 4.0
-- id: felucca
-  name: 펠루카 · 엘레판티네섬
-  en: Felucca around Elephantine Island
-  rating: rec
-  event: d5-felucca
-  lead: 돛 하나로 가는 나일강 전통 범선을 타고 섬 사이를 도는 일몰 뱃놀이예요.
-  desc: 아스완의 나일강은 검은 화강암 바위섬과 사막 언덕 사이로 흘러서 풍경이 특히 좋아요. 엘레판티네섬에는 고대 유적과 누비아 마을이 있고, 서쪽 언덕 위로는 귀족 무덤과 아가 칸 영묘가 보여요.
+- id: nobles
+  name: 귀족 무덤 · 쿠베트 엘 하와
+  en: Tombs of the Nobles — Qubbet el-Hawa
+  rating: must
+  event: d5-nobles
+  lead: 나일강 서안 절벽에 판 옛 아스완 총독들의 무덤과, 그 위 능선에서 내려다보는 나일강이에요.
+  desc: 고왕국과 중왕국 때 엘레판티네섬을 다스리던 총독과 관리들이 서안의 사암 절벽을 파서 만든 무덤이에요. 열려 있는 무덤은 몇 곳뿐인데, 사렌푸트 2세(31번)가 가장 볼 만하고 하르크후프(34번)에는 아프리카 내륙으로 다녀온 교역 원정 기록이 새겨져 있어요. 꼭대기의 작은 돔(쿠베트 엘 하와, '바람의 돔')까지 오르면 엘레판티네섬과 나일강, 아스완 시내가 한눈에 보여요.
   facts:
   - label: 입장료
-    value: 배 한 척 · 시간당 흥정
+    value: 약 EGP 200 (₩5,000 · 현장 확인)
   - label: 운영시간
-    value: 일몰 전후
+    value: 08:00–17:00 (겨울엔 16:00까지라는 곳도 있음)
   - label: 시간
-    value: 1–1.5시간
+    value: 1–1.5시간 (능선 포함)
   tips:
-  - text: 11월 말 아스완은 17시 전후에 해가 져요.
-  - text: 가격은 '한 척 · 몇 시간 · 총액'으로 정하고, 내릴 때 내요.
+  - text: 코니시에서 아스완–가르브 공공 페리를 타고 내려 계단으로 올라가요.
+  - text: 무덤 문은 관리인이 열어 줘요. 팁을 주면 좋아해요.
+  - text: 능선 오르막은 가파른 모래·바위길이에요. 운동화를 신으세요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Egypt_%28Aswan%29_Hillside_is_dotted_with_the_Tombs_of_the_Nobles_%2826686168396%29.jpg/960px-Egypt_%28Aswan%29_Hillside_is_dotted_with_the_Tombs_of_the_Nobles_%2826686168396%29.jpg
+    page: https://commons.wikimedia.org/wiki/File:Egypt_(Aswan)_Hillside_is_dotted_with_the_Tombs_of_the_Nobles_(26686168396).jpg
+    author: Güldem Üstün
+    license: CC BY 2.0
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/%D9%82%D8%A8%D8%A9_%D8%A7%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D8%A7_-%D8%A7%D8%B3%D9%88%D8%A7%D9%86.jpg/960px-%D9%82%D8%A8%D8%A9_%D8%A7%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D8%A7_-%D8%A7%D8%B3%D9%88%D8%A7%D9%86.jpg
+    page: https://commons.wikimedia.org/wiki/File:%D9%82%D8%A8%D8%A9_%D8%A7%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D8%A7_-%D8%A7%D8%B3%D9%88%D8%A7%D9%86.jpg
+    author: Hananelmahmoudy123
+    license: CC BY-SA 4.0
+- id: simeon
+  name: 성 시메온 수도원
+  en: Monastery of St. Simeon (Deir Anba Hadra)
+  rating: must
+  event: d5-simeon
+  lead: 서안 사막 언덕 위에 요새처럼 남은 7세기 콥트 수도원이에요. 귀족 무덤에서 모래 언덕을 넘어 걸어가요.
+  desc: 아스완의 주교였던 현지 성인 안바 하드라의 이름을 딴 수도원으로, 7세기에 세워 10세기에 다시 지었어요. 문이 두 개 난 높은 담장 안에 수도사들이 살던 방과 부엌, 벽화가 지워진 성당이 남아 있어요. 돌과 흙벽돌로 지은 처음 구조가 이만큼 남은 옛 수도원은 이집트에서도 드물어요. 주변에 아무것도 없는 사막 한가운데라 오가는 길 자체가 볼거리예요.
+  facts:
+  - label: 입장료
+    value: EGP 150 (₩3,750)
+  - label: 운영시간
+    value: 07:00–17:00
+  - label: 시간
+    value: 1시간 (오가는 길 별도)
+  tips:
+  - text: 귀족 무덤에서 약 3km, 깊은 모래를 40분쯤 걸어요. 정해진 길이 없으니 오프라인 지도에 두 곳을 저장해 두세요.
+  - text: 가는 길에 물을 살 곳이 없어요. 물 1.5L와 모자를 챙기세요.
+  - text: 걷기 힘들면 귀족 무덤 위아래에서 낙타를 탈 수 있어요. 가격은 흥정해요.
+  - text: 해 질 녘엔 흙벽돌 벽이 붉게 물들어요. 일몰(약 16:55)은 수도원 앞 언덕에서 봐요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Assuan_Simeonskloster_04.jpg/960px-Assuan_Simeonskloster_04.jpg
+    page: https://commons.wikimedia.org/wiki/File:Assuan_Simeonskloster_04.jpg
+    author: Olaf Tausch
+    license: CC BY 3.0
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/The_Monastery_of_St._Simeon%2C_Walls%2C_Aswan%2C_Egypt.jpg/960px-The_Monastery_of_St._Simeon%2C_Walls%2C_Aswan%2C_Egypt.jpg
+    page: https://commons.wikimedia.org/wiki/File:The_Monastery_of_St._Simeon,_Walls,_Aswan,_Egypt.jpg
+    author: Vyacheslav Argenberg
+    license: CC BY 4.0
+- id: felucca
+  name: 펠루카 · 서안에서 엘레판티네섬으로
+  en: Boat from the West Bank to Elephantine Island
+  rating: rec
+  event: d5-boat
+  lead: 수도원에서 내려와 해 질 녘 나일강을 작은 배로 건너 엘레판티네섬으로 가요.
+  desc: 아스완의 나일강은 검은 화강암 바위섬과 사막 언덕 사이로 흘러서 풍경이 특히 좋아요. 아가 칸 영묘 아래 강가에는 엘레판티네섬으로 가는 작은 배와 식당이 있어요. 엘레판티네섬 북쪽에는 시우와 코티라는 누비아 마을이 있고, 남쪽 끝에는 고대 도시 아부의 유적이 있어요.
+  facts:
+  - label: 요금
+    value: 배 한 척 단위 흥정
+  - label: 운영시간
+    value: 해 질 녘
+  - label: 시간
+    value: 건너는 데 15–20분
+  tips:
+  - text: 펠루카(돛단배)든 모터보트든 그 자리에 있는 배를 타요. 가격은 '한 척 · 총액'으로 정하고 내릴 때 내요.
+  - text: 해가 완전히 지기 전에 강가로 내려가야 배를 잡기 쉬워요.
+  - text: 엘레판티네섬에서 동안(코니시)으로는 공공 페리로 돌아와요.
   photos:
   - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Felucca_R02.jpg/960px-Felucca_R02.jpg
     page: https://commons.wikimedia.org/wiki/File:Felucca_R02.jpg
     author: Marc Ryckaert (MJJR)
     license: CC BY 3.0
-- id: nubian
-  name: 누비아 마을 (가르브 소헤일)
-  en: Nubian Village — Gharb Soheil
-  rating: opt
-  event: d5-nubian
-  lead: 파랑, 노랑 벽에 그림을 그린 집들이 모인 누비아 사람들의 마을이에요.
-  desc: 아스완 남쪽 나일강 서안에 있어요. 하이댐 때문에 고향을 잃은 누비아 사람들의 문화와 집 장식을 볼 수 있고, 지금은 게스트하우스, 식당, 기념품 가게가 많은 관광 마을이에요.
-  facts:
-  - label: 입장료
-    value: 마을은 무료 (배 별도)
-  - label: 운영시간
-    value: 저녁까지
-  - label: 시간
-    value: 2–3시간 (저녁 포함)
-  tips:
-  - text: 관광객 대상 가게가 많아서 상업적인 분위기가 있어요.
-  - text: 새끼 악어를 데리고 사진을 찍게 하는 집이 있어요. 동물 복지가 마음에 걸리면 피하세요.
-  - text: 다음 날 03:45에 일어나야 해서 저녁은 일찍 끝내는 게 좋아요.
-  photos:
-  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Art_on_Nubian_house%2C_Nagaa_Suhayl_Gharb%2C_Egypt.jpg/960px-Art_on_Nubian_house%2C_Nagaa_Suhayl_Gharb%2C_Egypt.jpg
-    page: https://commons.wikimedia.org/wiki/File:Art_on_Nubian_house,_Nagaa_Suhayl_Gharb,_Egypt.jpg
-    author: Petar Milošević
-    license: CC BY-SA 4.0
 - id: abusimbel
   name: 아부심벨 대신전 · 네페르타리 신전
   en: Abu Simbel Temples
@@ -1005,3 +1016,11 @@ sources:
   url: https://pureniletours.com/?p=18319
 - label: ISIC 실물 카드 · Egypt Tours Plus
   url: https://www.egypttoursplus.com/how-much-to-visit-pyramids-in-egypt/
+- label: 성 시메온 수도원 입장료·운영시간 · 이집트 관광유물부 (2026-11-20 확인)
+  url: https://egymonuments.gov.eg/en/monuments/monastery-of-st-simeon
+- label: 귀족 무덤 운영시간, 수도원까지 거리 · Wikivoyage
+  url: https://en.wikivoyage.org/wiki/Aswan
+- label: 귀족 무덤 입장료(2025-05 기준) · Wanderlog
+  url: https://wanderlog.com/place/details/1032386/tombs-of-the-nobles-in-aswan
+- label: 아스완 서안 걷기 코스, 아가 칸 영묘 아래 배 · Lonely Planet (2026-03)
+  url: https://www.lonelyplanet.com/articles/top-things-to-do-in-aswan-egypt

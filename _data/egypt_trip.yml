@@ -553,6 +553,14 @@ days:
   - al-azhar-park
   - cairo-airport
   - aswan-airport
+  note:
+    title: 입장권은 현장에서 카드로
+    items:
+    - 사카라 표는 입구 매표소나 카드 무인 발권기에서만 팔아요. 처음에 통합권(EGP 1,400, ₩35,000)과 차량(EGP 25, ₩625)을 한 번에 사요.
+    - 통합권에 세라페움과 조세르 내부가 들어가는지 매표소에서 확인하고, 안 되면 그 자리에서 세라페움 표(EGP 340, ₩8,500)만 더 사요.
+    - 다슈르, 시타델, 술탄 하산, 알아즈하르 공원은 각 입구에서 사요. 이날 입장료와 주차비는 모두 약 EGP 2,485 (₩62,100)예요.
+    - 표가 하나 더 필요하다고 우기는 사람이 있으면 통합권만 보여 주고 지나가요.
+    - 시간이 빠듯하면 메후 무덤이나 북동 구역(메레루카)부터 줄여요.
   events:
   - id: d4-checkout
     start: '2026-11-21T08:00:00+02:00'
@@ -563,22 +571,64 @@ days:
     place: 사카라
     kind: move
     minor: true
-    text: 기사 딸린 차량(쉐 라미 하루 대절 08:00–20:00, 4,500 EGP (₩112,500), 바뀐 동선 확인 중)에 짐 싣고 출발
-  - id: d4-saqqara
+    text: 쉐 라미 하루 대절 차량(08:00–20:00, 결제 완료)에 짐 싣고 출발. 체크아웃 때 보증금 $20 (₩26,500) 돌려받기. 사카라까지 약 40분
+  - id: d4-saqqara-ticket
     start: '2026-11-21T08:45:00+02:00'
-    end: '2026-11-21T11:30:00+02:00'
+    end: '2026-11-21T09:00:00+02:00'
     time: '08:45'
-    until: '11:30'
-    title: 사카라
+    title: 사카라 입구 매표소
+    place: 사카라
+    kind: move
+    minor: true
+    stops:
+    - saqqara
+    text: 통합권(All-inclusive) EGP 1,400 (₩35,000) + 차량 EGP 25 (₩625), 카드로. 세라페움과 조세르 내부가 포함되는지 물어보기
+  - id: d4-saqqara
+    start: '2026-11-21T09:00:00+02:00'
+    end: '2026-11-21T10:00:00+02:00'
+    time: '09:00'
+    until: '10:00'
+    title: 사카라 중앙 구역
     place: 사카라
     kind: visit
     stops:
     - saqqara
     tags:
-    - 조세르 계단식 피라미드
+    - 조세르 계단식 피라미드 (외부 → 내부)
+    - 우나스 피라미드
+    - 시간 남으면 메후 무덤
+    text: 우나스 피라미드와 조세르 내부는 정오쯤 닫을 수 있어서 중앙 구역부터 봐요
+  - id: d4-serapeum
+    start: '2026-11-21T10:05:00+02:00'
+    end: '2026-11-21T10:50:00+02:00'
+    departAt: '2026-11-21T10:00:00+02:00'
+    time: '10:05'
+    until: '10:50'
+    title: 사카라 북서 구역
+    place: 세라페움
+    kind: visit
+    stops:
+    - saqqara
+    tags:
     - 세라페움
-    - 귀족 무덤
-    text: 구역마다 주차장이 있어서 차로 옮겨 다니고, 구역 안에서만 걸어요
+    - 티 마스타바
+    text: 차로 북서 구역 주차장까지 옮겨요. 세라페움을 보고 바로 옆 티 마스타바(지역권 포함)까지
+  - id: d4-saqqara-ne
+    start: '2026-11-21T10:55:00+02:00'
+    end: '2026-11-21T11:30:00+02:00'
+    departAt: '2026-11-21T10:50:00+02:00'
+    time: '10:55'
+    until: '11:30'
+    title: 사카라 북동 구역
+    place: 사카라
+    kind: visit
+    stops:
+    - saqqara
+    tags:
+    - 테티 피라미드
+    - 메레루카
+    - 카겜니
+    text: 차로 북동 구역 주차장까지 옮겨요. 시간이 빠듯하면 여기를 줄여요
   - id: d4-dahshur
     start: '2026-11-21T11:50:00+02:00'
     end: '2026-11-21T13:00:00+02:00'
@@ -598,7 +648,7 @@ days:
     tags:
     - 굴절 피라미드
     - 붉은 피라미드
-    text: 붉은 피라미드는 내부 입장 가능
+    text: 현장 매표소에서 EGP 200 (₩5,000) + 차량 EGP 25 (₩625), 두 피라미드 내부 포함. 굴절 → 붉은 피라미드
   - id: d4-to-citadel
     start: '2026-11-21T13:00:00+02:00'
     end: '2026-11-21T14:15:00+02:00'
@@ -706,101 +756,144 @@ days:
   date: '2026-11-22'
   weekday: 일
   city: 아스완
-  title: 아스완, 나일강 위의 하루
-  summary: 전날 밤 도착했으니 늦게 시작해서 필레 신전과 펠루카, 누비아 마을을 봐요.
+  title: 아스완, 나일강 서안을 걸어서
+  summary: 오전엔 미완성 오벨리스크와 필레 신전을 보고, 오후엔 페리로 서안에 건너가 귀족 무덤에서 모래 언덕을 넘어 성 시메온 수도원까지 걸어요. 일몰은 수도원 앞에서 봐요.
   stay: 치바 호텔 (아스완)
   stops:
   - unfinished-obelisk
-  - high-dam
   - philae
+  - nobles-tombs
+  - st-simeon
+  - aga-khan-landing
   - elephantine
-  - gharb-soheil
   note:
-    title: 아스완 시내 이동
+    title: 아스완 시내 이동과 서안 걷기
     items:
     - 아스완은 우버가 안 돼서 inDrive나 택시를 써요.
+    - 서안 걷기는 모두 4~5km, 그중 깊은 모래가 약 3km예요. 물 1.5L, 모자, 운동화를 챙기세요.
+    - 사막 구간에는 정해진 길이 없어요. 구글 지도 오프라인 지도를 받아 두고 귀족 무덤, 성 시메온 수도원, 아가 칸 영묘를 저장해 두세요.
+    - 전날 00:30에 체크인하니 피곤하면 출발을 09:00으로 미루고 필레를 조금 줄이세요. 오후 일정은 그대로 가요.
     - 11/23 아부심벨 버스와 11/24 합승 투어는 업체가 치바 호텔로 데리러 와요.
   events:
-  - id: d5-breakfast
-    start: '2026-11-22T09:00:00+02:00'
-    end: '2026-11-22T10:00:00+02:00'
-    time: '09:00'
-    title: 늦은 아침
-    place: 아스완 숙소
-    kind: meal
-    minor: true
-    text: 전날 자정쯤 도착했으니 여유 있게
   - id: d5-obelisk
-    start: '2026-11-22T10:30:00+02:00'
-    end: '2026-11-22T11:30:00+02:00'
-    departAt: '2026-11-22T10:15:00+02:00'
-    time: '10:30'
-    until: '11:30'
+    start: '2026-11-22T08:45:00+02:00'
+    end: '2026-11-22T09:30:00+02:00'
+    departAt: '2026-11-22T08:30:00+02:00'
+    time: '08:45'
+    until: '09:30'
     title: 미완성 오벨리스크
     place: 미완성 오벨리스크
     kind: visit
     stops:
     - unfinished-obelisk
-  - id: d5-dam
-    start: '2026-11-22T11:45:00+02:00'
-    end: '2026-11-22T12:15:00+02:00'
-    departAt: '2026-11-22T11:30:00+02:00'
-    time: '11:45'
-    until: '12:15'
-    title: 아스완 하이댐
-    place: 아스완 하이댐
-    kind: visit
-    stops:
-    - high-dam
-    directions:
-      origin: unfinished-obelisk
-      destination: high-dam
-      mode: driving
-    text: 잠깐 들르기
+    text: 시내 남쪽이라 필레 가는 길에 먼저 들러요. inDrive로 이동
   - id: d5-philae
-    start: '2026-11-22T12:30:00+02:00'
-    end: '2026-11-22T14:30:00+02:00'
-    departAt: '2026-11-22T12:15:00+02:00'
-    time: '12:30'
-    until: '14:30'
+    start: '2026-11-22T09:45:00+02:00'
+    end: '2026-11-22T12:00:00+02:00'
+    departAt: '2026-11-22T09:30:00+02:00'
+    time: '09:45'
+    until: '12:00'
     title: 필레 신전
     place: 필레 신전
     kind: visit
     stops:
     - philae
-    text: 보트를 타고 섬으로 들어감
+    directions:
+      origin: unfinished-obelisk
+      destination: philae
+      mode: driving
+    text: 선착장 매표소에서 입장권을 먼저 사고 보트를 흥정해서 섬으로 들어가요
   - id: d5-lunch
-    start: '2026-11-22T14:30:00+02:00'
-    end: '2026-11-22T15:30:00+02:00'
-    time: '14:30'
-    until: '15:30'
-    title: 점심
+    start: '2026-11-22T12:20:00+02:00'
+    end: '2026-11-22T13:15:00+02:00'
+    time: '12:20'
+    until: '13:15'
+    title: 코니시로 돌아와 점심
     place: 점심
     kind: meal
     minor: true
-  - id: d5-felucca
+    text: 서안에서 마실 물 1.5L도 여기서 사 두기
+  - id: d5-ferry
+    start: '2026-11-22T13:15:00+02:00'
+    end: '2026-11-22T13:30:00+02:00'
+    time: '13:15'
+    title: 공공 페리로 서안
+    place: 귀족 무덤 선착장
+    kind: move
+    minor: true
+    stops:
+    - nobles-tombs
+    text: 코니시에서 아스완–가르브 공공 페리를 타고 건너가 선착장 계단으로 올라가요
+  - id: d5-nobles
+    start: '2026-11-22T13:30:00+02:00'
+    end: '2026-11-22T14:45:00+02:00'
+    time: '13:30'
+    until: '14:45'
+    title: 귀족 무덤 · 쿠베트 엘 하와 능선
+    place: 귀족 무덤
+    kind: visit
+    stops:
+    - nobles-tombs
+    text: 사렌푸트 2세(31번)와 하르크후프(34번) 무덤을 보고, 능선 꼭대기에서 나일강과 엘레판티네섬 전망
+  - id: d5-desert
+    start: '2026-11-22T14:45:00+02:00'
+    end: '2026-11-22T15:30:00+02:00'
+    departAt: '2026-11-22T14:45:00+02:00'
+    time: '14:45'
+    until: '15:30'
+    title: 모래 언덕을 넘어 성 시메온 수도원으로
+    place: 성 시메온 수도원
+    kind: move
+    stops:
+    - nobles-tombs
+    - st-simeon
+    directions:
+      origin: nobles-tombs
+      destination: st-simeon
+      mode: walking
+    tags:
+    - 약 3km · 깊은 모래 40분
+    - 가는 길에 물 없음
+    text: 정해진 길이 없으니 오프라인 지도를 보며 가요. 걷기 힘들면 귀족 무덤 위아래에 있는 낙타를 흥정해서 타요
+  - id: d5-simeon
     start: '2026-11-22T15:30:00+02:00'
     end: '2026-11-22T17:00:00+02:00'
     time: '15:30'
     until: '17:00'
-    title: 펠루카를 타고 엘레판티네섬 주변
-    place: 엘레판티네섬
+    title: 성 시메온 수도원과 일몰
+    place: 성 시메온 수도원
     kind: visit
     stops:
-    - elephantine
-    text: 배 위에서 일몰 (약 16:55)
-  - id: d5-nubian
+    - st-simeon
+    text: 16:30쯤 나와 수도원 앞 언덕에서 일몰(약 16:55). 해 질 녘엔 흙벽돌 벽이 붉게 물들어요
+  - id: d5-boat
     start: '2026-11-22T17:00:00+02:00'
-    end: '2026-11-22T20:30:00+02:00'
+    end: '2026-11-22T17:30:00+02:00'
     departAt: '2026-11-22T17:00:00+02:00'
     time: '17:00'
-    until: '20:30'
-    title: 누비아 마을 (가르브 소헤일)
-    place: 가르브 소헤일
-    kind: visit
+    until: '17:30'
+    title: 강가로 내려가 배로 엘레판티네섬
+    place: 아가 칸 영묘 아래 강가
+    kind: move
     stops:
-    - gharb-soheil
-    text: 보트로 이동해 마을 구경, 저녁
+    - aga-khan-landing
+    - elephantine
+    directions:
+      origin: st-simeon
+      destination: aga-khan-landing
+      mode: walking
+    text: 수도원에서 약 500m 내려가면 아가 칸 영묘 아래 강가에 엘레판티네섬으로 가는 작은 배가 있어요
+  - id: d5-dinner
+    start: '2026-11-22T17:30:00+02:00'
+    end: '2026-11-22T19:30:00+02:00'
+    time: '17:30'
+    until: '19:30'
+    title: 엘레판티네섬 누비아 마을과 저녁
+    place: 엘레판티네섬
+    kind: meal
+    stops:
+    - elephantine
+    text: 섬 북쪽의 시우·코티 마을을 걷고 섬에서 저녁. 공공 페리로 동안에 돌아와요. 피곤하면 바로 숙소로
   - id: d5-sleep
     start: '2026-11-22T21:00:00+02:00'
     end: '2026-11-22T21:30:00+02:00'
@@ -1678,7 +1771,7 @@ bookings:
   when: 3건
   fields:
   - label: 11.21 사카라·다슈르·시타델·공항 이동
-    value: 쉐 라미 기사 딸린 차 08:00–20:00, 4,500 EGP (₩112,500). 바뀐 동선 확인 대기
+    value: 쉐 라미 기사 딸린 차 08:00–20:00, 11/17 견적 4,500 EGP (₩112,500). 결제 완료
     copy: true
   - label: 11.25 서안 반나절 대절 (숙소에 부탁)
     value: ''
@@ -2058,14 +2151,6 @@ stops:
   hub: aswan
   note: 고대 채석장
   query: Unfinished Obelisk, Aswan
-- id: high-dam
-  name: 아스완 하이댐
-  lat: 23.9706
-  lng: 32.8778
-  days: [5]
-  hub: aswan
-  note: 잠깐
-  query: Aswan High Dam
 - id: philae
   name: 필레 신전
   lat: 24.0255
@@ -2080,16 +2165,32 @@ stops:
   lng: 32.888
   days: [5]
   hub: aswan
-  note: 펠루카 일몰
+  note: 누비아 마을 · 저녁
   query: Elephantine Island, Aswan
-- id: gharb-soheil
-  name: 가르브 소헤일 (누비아 마을)
-  lat: 24.0612
-  lng: 32.8645
+- id: nobles-tombs
+  name: 귀족 무덤 · 쿠베트 엘 하와
+  lat: 24.1022
+  lng: 32.8889
   days: [5]
   hub: aswan
-  note: 마을 구경·저녁
-  query: Gharb Soheil Nubian Village
+  note: 공공 페리로 건너가 계단으로
+  query: Tombs of the Nobles, Aswan
+- id: st-simeon
+  name: 성 시메온 수도원
+  lat: 24.0943
+  lng: 32.8761
+  days: [5]
+  hub: aswan
+  note: 모래 언덕 3km · 일몰
+  query: Monastery of St. Simeon, Aswan
+- id: aga-khan-landing
+  name: 아가 칸 영묘 아래 강가
+  lat: 24.0866
+  lng: 32.8800
+  days: [5]
+  hub: aswan
+  note: 엘레판티네섬 가는 배
+  query: Mausoleum of Aga Khan, Aswan
 - id: abu-simbel
   name: 아부심벨 신전
   lat: 22.3372
@@ -2302,7 +2403,7 @@ checklist:
     done: true
   - id: book-saqqara-car
     title: 사카라·다슈르 이동
-    description: 11/21. 사카라·다슈르, 시타델·알아즈하르 공원, 카이로 공항 3터미널까지. 11/17 쉐 라미가 종일 4,500 EGP (₩112,500)라고 답함 → 수락하면서 바뀐 목적지(시타델·술탄 하산·알아즈하르 공원)를 알리고 같은 가격인지 물어봄 → 답 대기
+    description: 11/21. 사카라·다슈르, 시타델·알아즈하르 공원, 카이로 공항 3터미널까지. 11/17 쉐 라미가 종일 4,500 EGP (₩112,500)라고 답함 → 수락하면서 바뀐 목적지(시타델·술탄 하산·알아즈하르 공원)를 알리고 같은 가격인지 물어봄 → 결제 완료
     done: true
   - id: book-aswan-pickup
     title: 아스완 공항 → 치바 픽업
