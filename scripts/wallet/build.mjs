@@ -75,6 +75,11 @@ async function main() {
       page.src = await dataUrl(source, page.file);
       delete page.file;
     }
+    for (const doc of item.files || []) {
+      doc.src = await dataUrl(source, doc.file);
+      if (!doc.name) doc.name = path.basename(doc.file);
+      delete doc.file;
+    }
   }
   manifest.updated = new Date().toISOString();
 

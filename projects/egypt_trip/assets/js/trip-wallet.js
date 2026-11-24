@@ -29,7 +29,7 @@
     frame = document.createElement("iframe");
     frame.className = "wallet-frame";
     frame.title = "지갑";
-    frame.setAttribute("allow", "screen-wake-lock; clipboard-write");
+    frame.setAttribute("allow", "screen-wake-lock; clipboard-write; web-share");
     drawer.appendChild(frame);
 
     body.appendChild(scrim);

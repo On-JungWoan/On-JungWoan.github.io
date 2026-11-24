@@ -609,6 +609,12 @@ sitemap: false
       (item.pages || []).forEach(function (page) {
         acts.push(el("button", { type: "button", class: "btn", text: page.label, onclick: function () { openDoc(item.title, page.label, page.src); } }));
       });
+      (item.files || []).forEach(function (doc) {
+        if (canShareFiles()) {
+          acts.push(el("button", { type: "button", class: "btn", text: doc.label + " 보내기", onclick: function () { shareDoc(doc, item.title); } }));
+        }
+        acts.push(el("button", { type: "button", class: "btn", text: doc.label + " 받기", onclick: function () { downloadDoc(doc); } }));
+      });
       (item.links || []).forEach(function (link) {
         acts.push(el("a", { class: "btn", href: link.url, target: "_blank", rel: "noopener noreferrer", text: link.label + " ↗" }));
       });
@@ -762,6 +768,35 @@ sitemap: false
         window.open(url, "_blank", "noopener");
         setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
       });
+    }
+
+    function docFile(doc) {
+      var mime = doc.src.slice(5, doc.src.indexOf(";"));
+      return new File([fromB64(doc.src.slice(doc.src.indexOf(",") + 1))], doc.name, { type: mime });
+    }
+
+    function canShareFiles() {
+      try {
+        return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File([""], "x.pdf", { type: "application/pdf" })] }));
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function shareDoc(doc, title) {
+      var file = docFile(doc);
+      navigator.share({ files: [file], title: title }).catch(function (error) {
+        if (error && error.name !== "AbortError") downloadDoc(doc);
+      });
+    }
+
+    function downloadDoc(doc) {
+      var url = URL.createObjectURL(docFile(doc));
+      var link = el("a", { href: url, download: doc.name, hidden: true });
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
     }
 
     function closeViewer() {

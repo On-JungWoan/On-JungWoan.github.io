@@ -9,7 +9,7 @@
 | 경로 | 내용 | 커밋 |
 | --- | --- | --- |
 | `_wallet/wallet.json` | 항목·예약번호 원본 | 안 함 (`.gitignore`, Jekyll도 `_` 폴더라 무시) |
-| `_wallet/files/` | 바코드 PNG, 원본 페이지 이미지 | 안 함 |
+| `_wallet/files/` | 바코드 PNG, 원본 페이지 이미지, 내려받기용 원본 PDF | 안 함 |
 | `projects/egypt_trip/wallet/vault.bin` | `make wallet`이 만든 암호문 (PBKDF2-SHA256 60만 회 → AES-256-GCM) | 함 |
 | `projects/egypt_trip/wallet/index.html` | 잠금 화면, 카드 목록, 전체 화면 바코드, 이 기기에만 저장하는 ‘추가’ | 함 |
 | `projects/egypt_trip/assets/js/trip-wallet.js` | 여행 페이지에서 지갑을 오른쪽 서랍으로 띄움 (`wallet/?embed`를 iframe으로, `#wallet`이면 바로 열림) | 함 |
@@ -19,7 +19,7 @@
 ## 항목 추가·수정
 
 1. 원본(PDF, 앱 탑승권 캡처, 항공사 모바일 탑승권 페이지)에서 바코드를 잘라 흑백 PNG로 `_wallet/files/`에 둔다. 바코드는 다시 만들지 말고 원본을 자른다. 탑승권은 종이용 PDF417보다 항공사 모바일 탑승권의 정사각형 코드(보통 Aztec)를 쓴다. 원본 페이지는 폭 1,000px 안팎 PNG(16색)나 JPEG로 둔다.
-2. `_wallet/wallet.json`의 `items`에 항목을 넣는다. 필드: `id`, `kind`(`flight`·`bus`·`ticket`), `label`, `title`, `sub`, `when`(표시용 현지 시각), `start`·`end`(시간대가 붙은 ISO, 지난 항목 판정), `chip`, `pending`(탑승권이 아직 없을 때), `fields`(`[이름, 값]`), `note`, `code`(`file`, `format`: `QR`·`AZTEC`·`PDF417`), `pages`(`label`, `file`), `links`(`label`, `url`). 숙소·투어 번호는 `refs`에 둔다.
+2. `_wallet/wallet.json`의 `items`에 항목을 넣는다. 필드: `id`, `kind`(`flight`·`bus`·`ticket`), `label`, `title`, `sub`, `when`(표시용 현지 시각), `start`·`end`(시간대가 붙은 ISO, 지난 항목 판정), `chip`, `pending`(탑승권이 아직 없을 때), `fields`(`[이름, 값]`), `note`, `code`(`file`, `format`: `QR`·`AZTEC`·`PDF417`), `pages`(`label`, `file`), `files`(`label`, `file`, `name`: 원본 PDF를 그대로 넣어 ‘보내기’(공유 시트)·‘받기’(내려받기) 버튼으로 꺼낼 때), `links`(`label`, `url`). 숙소·투어 번호는 `refs`에 둔다.
 3. `make wallet`으로 다시 암호화한다. 비밀번호는 입력받거나 `WALLET_PASSWORD` 환경 변수로 넘긴다. 비밀번호는 저장소·문서·커밋 메시지에 적지 않는다.
 4. `projects/egypt_trip/wallet/vault.bin`만 커밋한다.
 
