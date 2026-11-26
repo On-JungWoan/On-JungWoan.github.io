@@ -900,47 +900,24 @@ places:
     page: https://commons.wikimedia.org/wiki/File:Temple_of_Hathor,_Ceiling,_Dendera,_Egypt.jpg
     author: Vyacheslav Argenberg
     license: CC BY 4.0
-- id: reef
-  name: 후르가다 해변 · 하우스리프
-  en: Hurghada beach & house reef
-  rating: rec
-  event: d10-swim
-  lead: 발표가 끝나고 숙소 앞바다에서 바로 하는 수영과 스노클링이에요.
-  desc: 홍해는 산호초가 해안 가까이 붙어 있어서, 리조트 앞 '하우스리프'에 걸어 들어가 스노클만 써도 산호와 열대어를 볼 수 있어요. 11월 말에도 바닷물은 수영할 만한 편이에요.
-  facts:
-  - label: 입장료
-    value: 숙소에 따라 다름
-  - label: 운영시간
-    value: 낮 동안
-  - label: 시간
-    value: 반나절
-  tips:
-  - text: 하우스리프가 있는지는 숙소마다 달라요. 숙소를 고를 때 '하우스리프'나 스노클링용 부두가 있는지 확인하세요.
-  - text: 산호는 만지거나 밟으면 안 되고, 날카로워서 베일 수 있어요. 아쿠아슈즈가 있으면 편해요.
-  - text: 체험 스쿠버를 하면 다음 날 비행까지 18–24시간을 띄워야 해요. 일정표대로면 괜찮아요.
-  photos:
-  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Coral_reefs_in_Hurghada.JPG/960px-Coral_reefs_in_Hurghada.JPG
-    page: https://commons.wikimedia.org/wiki/File:Coral_reefs_in_Hurghada.JPG
-    author: Aymangabalawy
-    license: CC BY-SA 3.0
 - id: giftun
-  name: 기프툰섬 스노클링 투어
-  en: Giftun Islands National Park
+  name: 다이빙 보트 스노클링
+  en: White Dolphin Diving Center · Red Sea reefs
   rating: rec
-  event: d11-giftun
-  lead: 후르가다 앞바다의 해양 국립공원이에요. 보트로 산호 포인트 2–3곳과 섬 해변에 가요.
-  desc: 후르가다 해안에서 약 8km 떨어진 큰 기프툰, 작은 기프툰 두 섬과 주변 산호초가 국립공원이에요. 마리나에서 보트로 45분쯤 나가 포인트마다 스노클링을 하고, 하얀 모래 해변에서 쉬는 하루짜리 투어가 보통이에요.
+  event: d10-tour
+  lead: 다이빙 센터 보트를 타고 나가 산호초 두 곳에서 1시간 반씩 스노클링하는 하루예요.
+  desc: White Dolphin은 후르가다 투어리스틱 마리나에 있는 PADI 다이빙 센터예요. 다이버들과 같은 배를 타고 나가서, 다이버들이 물속에 있는 동안 스노클링을 해요. 포인트는 그날 바람과 시야를 보고 고르는데, 후기에는 오렌지베이(기프툰섬) 근처의 큰 산호초와 수심 10m 안팎의 리프가 나와요.
   facts:
   - label: 입장료
-    value: 투어비 + 국립공원 입장료 약 $5 (₩6,600 · 투어에 빠진 경우가 많음)
+    value: 투어비 ₩39,836에 국립공원 입장료 포함
   - label: 운영시간
-    value: 보통 08:00 출발
+    value: 07:50쯤 픽업, 겨울엔 15:00–16:00쯤 귀환
   - label: 시간
-    value: 하루 (약 8시간)
+    value: 하루 (물속 약 3시간)
   tips:
-  - text: 국립공원 입장료가 투어에 포함인지 예약할 때 확인하고, 소액 현금을 챙기세요.
-  - text: 오후에는 바람이 세지는 편이라 아침 출발이 나아요.
-  - text: 이날 밤 21:05 비행기라 16:00 전에 돌아오는 투어로 고르세요.
+  - text: 수중 사진·영상은 1인 €20 (사진 40장쯤, 영상 2개)이고 현금으로 내요. 강요는 안 한다는 후기가 많아요. 고프로도 따로 빌릴 수 있어요.
+  - text: 다이버 위주의 배라 스노클러는 2–5명 정도로 적었다는 후기가 많아요. 혼자 자유롭게 다니게 해 줬다는 후기도, 가이드가 곁에 붙어 있었다는 후기도 있어요.
+  - text: 두 포인트가 같은 산호 지대의 양쪽인 날도 있고, 첫 포인트에 배가 몰리는 날도 있다고 해요.
   photos:
   - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Giftun_Soraya01.JPG/960px-Giftun_Soraya01.JPG
     page: https://commons.wikimedia.org/wiki/File:Giftun_Soraya01.JPG

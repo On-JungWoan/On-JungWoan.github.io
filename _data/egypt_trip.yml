@@ -4,7 +4,7 @@
 trip:
   title: 아테네·이집트 여행
   start: '2026-11-18'
-  end: '2026-11-29'
+  end: '2026-12-01'
   timezone: Africa/Cairo
   overviewBounds: [[21.9, 23.2], [38.4, 34.3]]
   regions:
@@ -19,7 +19,10 @@ trip:
     to: 8
   - name: 홍해
     from: 9
-    to: 11
+    to: 13
+  - name: 개트윅
+    from: 14
+    to: 14
   clocks:
   - label: 이집트
     zone: Africa/Cairo
@@ -67,17 +70,17 @@ journey:
   detail: 10:00 픽업, 덴데라 경유해 16:00쯤 도착
 - place: 후르가다
   hub: hurghada
-  days: [9, 11]
-  when: 11/26–28
-  stay: 2박
-  extra: 11/27 세미나 발표
+  days: [9, 13]
+  when: 11/26–30
+  stay: 4박
+  extra: 11/27 다이빙 보트 스노클링
 - leg: 비행기
-  detail: 21:05 출발, 런던 루턴 01:05 도착 (영국 시간)
-- place: 런던 루턴
+  detail: 11/30 20:10 출발, 개트윅 00:10 도착 (영국 시간)
+- place: 런던 개트윅
   hub: uk
-  days: [12, 12]
-  when: 11/29 새벽 도착
-  extra: 12/1 개트윅에서 한국행
+  days: [14, 14]
+  when: 12/1 자정 도착
+  extra: 10:30 한국행 MU202
 
 # 지도를 넓게 볼 때 보이는 도시 표시. via: true는 경유지(작은 점), labelSide는 이름표를 붙일 쪽입니다.
 hubs:
@@ -85,8 +88,8 @@ hubs:
   name: 옥스퍼드·런던
   lat: 51.62
   lng: -0.72
-  days: [1, 12]
-  note: 출발과 귀환
+  days: [1, 13, 14]
+  note: 출발, 그리고 한국행
   labelSide: right
 - id: athens
   name: 아테네
@@ -148,8 +151,8 @@ hubs:
   name: 후르가다
   lat: 27.2579
   lng: 33.8116
-  days: [9, 10, 11]
-  note: 홍해·기프툰섬
+  days: [9, 10, 11, 12, 13]
+  note: 홍해 스노클링
   labelSide: right
 
 # 지도 선을 중간 지점을 거쳐 그릴 구간. 키는 "출발 장소 ID>도착 장소 ID"입니다.
@@ -1288,7 +1291,7 @@ days:
   weekday: 목
   city: 덴데라
   title: 덴데라, 그리고 홍해
-  summary: 아침은 여유 있게 보내고, 10시 전용 차량으로 덴데라를 들러 후르가다로 가요. 저녁엔 발표 리허설.
+  summary: 아침은 여유 있게 보내고, 10시 전용 차량으로 덴데라를 들러 후르가다로 가요.
   stay: 보호 홈스 (후르가다) 2박
   stops:
   - dendera
@@ -1361,16 +1364,6 @@ days:
     place: 후르가다 해변
     kind: visit
     minor: true
-  - id: d9-rehearsal
-    start: '2026-11-26T18:00:00+02:00'
-    end: '2026-11-26T18:30:00+02:00'
-    time: '18:00'
-    until: '18:30'
-    title: 발표 리허설·연결 테스트
-    place: 후르가다 숙소
-    kind: seminar
-    highlight: true
-    text: 숙소 와이파이와 이심 핫스팟으로 화상회의 연결 테스트
   - id: d9-dinner
     start: '2026-11-26T19:00:00+02:00'
     end: '2026-11-26T20:30:00+02:00'
@@ -1386,75 +1379,55 @@ days:
   date: '2026-11-27'
   weekday: 금
   city: 후르가다
-  title: 오전엔 발표, 오후엔 홍해
-  summary: 오전 10시(영국 8시)에 숙소에서 발표하고, 오후엔 홍해에서 수영해요.
+  title: 다이빙 보트 타고 홍해 산호초로
+  summary: 아침에 숙소 앞에서 픽업돼 다이빙 센터 보트를 타고 나가, 산호초 두 곳에서 1시간 반씩 스노클링해요. 세미나는 취소됐어요.
   stay: 보호 홈스 (후르가다)
   stops:
+  - white-dolphin
+  - giftun-island
   - hurghada-marina
+  path:
+  - white-dolphin
+  - giftun-island
+  - white-dolphin
   note:
-    title: 체험 스쿠버는 오늘 오후만
+    title: 투어 전에 알아둘 것
     items:
-    - 다이빙 후 비행기까지 18~24시간을 띄워야 해요.
-    - 16:30쯤 끝나면 다음 날 21:05 비행기까지 28시간 남아요.
+    - 픽업 시간은 전날 밤 WhatsApp이나 메일로 와요. 후르가다 픽업은 07:50쯤부터 돌아요.
+    - 리셉션이 아니라 숙소 정문 앞 큰길에서 기다려요.
+    - 수중 사진·영상(€20)과 팁은 현금으로 내요. 배에서는 카드가 안 될 가능성이 높아요.
+    - 포인트는 그날 바람과 시야를 보고 정해요. 겨울엔 15:00–16:00쯤 돌아와요.
+    - 티켓 QR은 지갑에 있어요.
   events:
-  - id: d10-breakfast
-    start: '2026-11-27T07:30:00+02:00'
-    end: '2026-11-27T08:30:00+02:00'
-    time: '07:30'
-    title: 아침
-    place: 후르가다 숙소
-    kind: meal
-    minor: true
-  - id: d10-prep
-    start: '2026-11-27T09:00:00+02:00'
-    end: '2026-11-27T09:50:00+02:00'
-    time: '09:00'
-    until: '09:50'
-    title: 발표 준비, 연결 다시 확인
-    place: 후르가다 숙소
-    kind: seminar
-    minor: true
-    text: 와이파이가 불안하면 바로 이심 핫스팟으로
-  - id: d10-seminar
-    start: '2026-11-27T10:00:00+02:00'
-    end: '2026-11-27T11:00:00+02:00'
-    departAt: '2026-11-27T10:00:00+02:00'
-    time: '10:00'
-    until: '11:00'
-    title: 세미나 발표
-    place: 화상회의
-    kind: seminar
-    highlight: true
+  - id: d10-pickup
+    start: '2026-11-27T07:50:00+02:00'
+    end: '2026-11-27T09:00:00+02:00'
+    departAt: '2026-11-27T07:50:00+02:00'
+    time: '07:50'
+    title: 숙소 정문 앞에서 픽업
+    place: 보호 홈스
+    kind: move
+    stops:
+    - white-dolphin
     tags:
-    - 영국 08:00
-    - 한국 17:00
-    text: 후르가다 숙소에서 화상으로 발표
-  - id: d10-lunch
-    start: '2026-11-27T11:30:00+02:00'
-    end: '2026-11-27T12:30:00+02:00'
-    time: '11:30'
-    until: '12:30'
-    title: 점심
-    place: 점심
-    kind: meal
-    minor: true
-  - id: d10-swim
-    start: '2026-11-27T13:00:00+02:00'
-    end: '2026-11-27T16:30:00+02:00'
-    time: '13:00'
-    until: '16:30'
-    title: 해변 수영·스노클링
-    place: 숙소 앞 해변
+    - 정확한 시간은 전날 WhatsApp
+    - 밴으로 다이빙 센터까지
+    text: 수영복·수건·여권 사본·현금 챙기기
+  - id: d10-tour
+    start: '2026-11-27T09:00:00+02:00'
+    end: '2026-11-27T16:00:00+02:00'
+    time: '09:00'
+    until: '16:00'
+    title: 다이빙 보트 스노클링
+    place: 홍해 산호초
     kind: visit
-    text: 숙소 앞 해변이나 하우스리프. 또는 체험 스쿠버 반나절
-  - id: d10-sunset
-    start: '2026-11-27T16:45:00+02:00'
-    end: '2026-11-27T17:30:00+02:00'
-    time: '16:45'
-    title: 바닷가에서 일몰
-    place: 후르가다 해변
-    kind: visit
-    minor: true
+    stops:
+    - white-dolphin
+    - giftun-island
+    tags:
+    - GetYourGuide · White Dolphin
+    - ₩39,836 결제 완료 · 취소 불가
+    text: 안전 브리핑 → 보트로 50분 → 스노클링 1.5시간 → 점심 → 스노클링 1.5시간 → 돌아와 사진 고르기
   - id: d10-dinner
     start: '2026-11-27T19:00:00+02:00'
     end: '2026-11-27T20:30:00+02:00'
@@ -1468,104 +1441,151 @@ days:
 - id: 11
   date: '2026-11-28'
   weekday: 토
-  city: 기프툰섬
-  title: 기프툰섬 스노클링, 그리고 런던으로
-  summary: 기프툰섬에서 스노클링하고 밤 비행기로 런던에 돌아가요.
-  stay: 기내 · 11/29 01:05 도착
-  stops:
-  - giftun-island
-  - hurghada-airport
-  - luton
-  path:
-  - hurghada
-  - giftun-island
-  - hurghada
-  - hurghada-airport
-  - luton
+  city: 후르가다
+  title: 아직 비어 있는 날
+  summary: 정한 일정이 아직 없어요. 보호 홈스는 오늘 체크아웃이라 11/28–30 숙소를 먼저 잡아야 해요.
+  stay: 숙소 미정 (후르가다)
+  stops: []
   events:
-  - id: d11-giftun
-    start: '2026-11-28T08:00:00+02:00'
-    end: '2026-11-28T16:00:00+02:00'
-    time: '08:00'
-    until: '16:00'
-    title: 기프툰섬 보트 스노클링
-    place: 기프툰섬
-    kind: visit
-    stops:
-    - giftun-island
+  - id: d11-checkout
+    start: '2026-11-28T10:00:00+02:00'
+    end: '2026-11-28T12:00:00+02:00'
+    time: '오전'
+    title: 보호 홈스 체크아웃
+    place: 보호 홈스
+    kind: stay
+    minor: true
     tags:
-    - 산호초 포인트 2~3곳
-    - 점심 포함인 경우가 많음
-    text: 산호초 포인트와 섬 해변
-  - id: d11-pack
-    start: '2026-11-28T16:30:00+02:00'
-    end: '2026-11-28T18:00:00+02:00'
-    time: '16:30'
-    until: '18:00'
-    title: 숙소에서 샤워, 짐 정리
+    - 늦은 체크아웃 요청함 (당일 조율)
+  - id: d11-free
+    start: '2026-11-28T12:00:00+02:00'
+    end: '2026-11-28T20:00:00+02:00'
+    time: '오후'
+    title: 자유 일정 (미정)
+    place: 후르가다
+    kind: visit
+    minor: true
+    text: 새 숙소 체크인
+- id: 12
+  date: '2026-11-29'
+  weekday: 일
+  city: 후르가다
+  title: 아직 비어 있는 날
+  summary: 정한 일정이 아직 없어요.
+  stay: 숙소 미정 (후르가다)
+  stops: []
+  events:
+  - id: d12-free
+    start: '2026-11-29T09:00:00+02:00'
+    end: '2026-11-29T20:00:00+02:00'
+    time: '종일'
+    title: 자유 일정 (미정)
+    place: 후르가다
+    kind: visit
+    minor: true
+- id: 13
+  date: '2026-11-30'
+  weekday: 월
+  city: 후르가다
+  title: 홍해를 떠나 런던으로
+  summary: 오후까지 후르가다에 있다가 밤 비행기로 개트윅에 가요. 탑승권과 예약 확인서는 꼭 종이로 뽑아 가요.
+  stay: 기내 · 12/1 00:10 개트윅 도착
+  stops:
+  - hurghada-airport
+  - gatwick
+  note:
+    title: 후르가다 공항
+    items:
+    - 휴대폰 탑승권을 받지 않아요. 탑승권과 예약 확인서를 종이로 뽑아 가요. 터미널에 들어갈 때 예약 확인서를 보여 줘요.
+    - 보안검색 전에 easyJet Bag Drop에서 탑승권에 도장을 받아야 해요. 카운터는 17:10–19:10에 열어요.
+    - 게이트는 19:40에 닫혀요.
+  events:
+  - id: d13-checkout
+    start: '2026-11-30T10:00:00+02:00'
+    end: '2026-11-30T12:00:00+02:00'
+    time: '오전'
+    title: 숙소 체크아웃
     place: 후르가다 숙소
     kind: stay
     minor: true
-    text: 늦은 체크아웃 미리 요청
-  - id: d11-airport
-    start: '2026-11-28T18:15:00+02:00'
-    end: '2026-11-28T18:40:00+02:00'
-    departAt: '2026-11-28T18:15:00+02:00'
-    time: '18:15'
+  - id: d13-airport
+    start: '2026-11-30T16:30:00+02:00'
+    end: '2026-11-30T17:00:00+02:00'
+    departAt: '2026-11-30T16:30:00+02:00'
+    time: '16:30'
     title: 후르가다 공항으로 이동
     place: 후르가다 국제공항
     kind: move
     stops:
     - hurghada-airport
     text: 우버로 약 20분
-  - id: d11-flight
-    start: '2026-11-28T21:05:00+02:00'
-    end: '2026-11-29T01:05:00+00:00'
-    departAt: '2026-11-28T21:05:00+02:00'
-    time: '21:05'
-    title: 후르가다 → 런던 루턴
-    place: 런던 루턴공항
+  - id: d13-bagdrop
+    start: '2026-11-30T17:10:00+02:00'
+    end: '2026-11-30T19:10:00+02:00'
+    time: '17:10'
+    until: '19:10'
+    title: easyJet Bag Drop에서 탑승권 도장
+    place: 후르가다 1터미널
+    kind: move
+    tags:
+    - 19:10 마감
+    - 종이 탑승권·예약 확인서
+  - id: d13-flight
+    start: '2026-11-30T20:10:00+02:00'
+    end: '2026-12-01T00:10:00+00:00'
+    departAt: '2026-11-30T20:10:00+02:00'
+    time: '20:10'
+    title: 후르가다 → 런던 개트윅
+    place: 런던 개트윅공항
     kind: flight
     stops:
     - hurghada-airport
-    - luton
+    - gatwick
     tags:
-    - 위즈에어 직항
-    - 11/29 01:05 도착 (영국 시간)
-    - 아직 예약 안 함 (보류 중)
-    text: 가장 싼 요금은 좌석 밑 작은 가방만 포함 (40×30×20cm)
-- id: 12
-  date: '2026-11-29'
-  weekday: 일
-  city: 옥스퍼드
-  title: 루턴 도착, 옥스퍼드로
-  summary: 새벽 1시에 루턴 도착. 옥스퍼드로 가서 한국행 짐을 싸요.
-  stay: 옥스퍼드
+    - easyJet EZY8748
+    - 좌석 25C
+    - 12/1 00:10 도착 (영국 시간)
+    text: 좌석 밑 작은 가방 1개 (45×36×20cm). 게이트는 19:40에 닫힘
+- id: 14
+  date: '2026-12-01'
+  weekday: 화
+  city: 런던 개트윅
+  title: 개트윅에서 한국으로
+  summary: 자정에 개트윅에 내려, 아침 10:30 중국동방항공으로 상하이를 거쳐 부산에 가요.
+  stay: 기내 · 12/2 11:35 부산 도착
   stops:
-  - luton
-  - oxford
+  - gatwick
   note:
-    title: 한국행까지
+    title: 한국행
     items:
-    - 11/29–11/30 옥스퍼드에서 휴식, 한국행 짐 싸기
-    - 12/1 10:30 개트윅 북쪽 터미널에서 중국동방항공 MU202 출발, 상하이 거쳐 12/2 11:35 부산 도착
+    - 00:10 도착부터 10:30 출발까지 밤을 어디서 보낼지 아직 정하지 않았어요(공항 대기 또는 근처 숙소).
+    - MU202 개트윅 북쪽 터미널 10:30 → 상하이 푸둥 12/2 06:05, MU5043 08:50 → 부산 11:35
   events:
-  - id: d12-arrive
-    start: '2026-11-29T01:05:00+00:00'
-    end: '2026-11-29T02:00:00+00:00'
-    time: '01:05'
+  - id: d14-arrive
+    start: '2026-12-01T00:10:00+00:00'
+    end: '2026-12-01T01:00:00+00:00'
+    time: '00:10'
     zone: 영국 시간
-    title: 런던 루턴 도착
-    place: 런던 루턴공항
+    title: 개트윅 북쪽 터미널 도착
+    place: 런던 개트윅공항
     kind: move
     stops:
-    - luton
-    - oxford
-    directions:
-      origin: luton
-      destination: oxford
-      mode: transit
-    text: 새벽엔 옥스퍼드행 교통편이 거의 없으니 공항 근처에서 묵거나 첫차까지 대기
+    - gatwick
+  - id: d14-flight
+    start: '2026-12-01T10:30:00+00:00'
+    end: '2026-12-02T11:35:00+09:00'
+    departAt: '2026-12-01T10:30:00+00:00'
+    time: '10:30'
+    zone: 영국 시간
+    title: 개트윅 → 상하이 → 부산
+    place: 부산
+    kind: flight
+    stops:
+    - gatwick
+    tags:
+    - 중국동방항공 MU202 · MU5043
+    - 12/2 11:35 부산 도착 (한국 시간)
+    text: 위탁 가방 2개
 
 # 예약 정보. value가 비어 있으면 '아직 없음'으로 보입니다. copy: true면 복사 버튼이 생깁니다.
 # 저장소와 사이트가 공개라 여기 적은 값은 누구나 볼 수 있습니다.
@@ -1733,6 +1753,29 @@ bookings:
     value: $127 (₩168,500)
   - label: 확인할 것
     value: 세인트 조셉 10:00 픽업 확정. 출발 24시간 전까지 전액 환불
+- id: tour-snorkel
+  group: 차량·투어
+  title: 다이빙 보트 스노클링 (White Dolphin)
+  when: 11월 27일 09:00 시작, 후르가다 픽업 07:50쯤부터 (전날 WhatsApp으로 확정)
+  fields:
+  - label: 업체
+    value: GetYourGuide
+    href: https://www.getyourguide.com/hurghada-l403/hurghada-beginners-diving-trip-with-lunch-and-transfers-t1196992/
+  - label: 예약번호
+    value: 결제 완료 (번호와 티켓 QR은 지갑에)
+  - label: 옵션
+    value: Boat Cruise with Snorkeling and Lunch (다이빙 없음)
+  - label: 픽업
+    value: 보호 홈스 정문 앞 큰길
+  - label: 포함
+    value: 호텔 픽업·국립공원 입장료·스노클 장비·점심·음료
+  - label: 현장 현금
+    value: 수중 사진·영상 €20, 팁
+  - label: 업체 연락처
+    value: +20 10 1107 3641
+    copy: true
+  - label: 가격
+    value: ₩39,836 결제 완료 · 취소·변경 불가
 - id: ticket-gem
   group: 입장권
   title: 대이집트박물관 (GEM)
@@ -1881,38 +1924,36 @@ bookings:
     value: 11/25 18:00 전
   - label: 메모
     value: 조용한 방·11/28 늦은 체크아웃 요청 → '당일 최대한 조율' 답변
-- id: seminar
-  group: 발표
-  title: 세미나 발표
-  when: 11월 27일 이집트 10:00 (영국 08:00, 한국 17:00)
+- id: stay-hurghada-2
+  group: 숙소
+  title: 후르가다 · 11/28–30 숙소
+  when: 11월 28–30일, 2박
   fields:
-  - label: 접속 링크
+  - label: 숙소
     value: ''
-    copy: true
-  - label: 주최 측 연락처
-    value: ''
-    copy: true
-  - label: 백업 연결
-    value: 이심 핫스팟
-- id: flight-inbound
-  group: 항공
-  title: 후르가다 → 런던 루턴
-  when: 11월 28일 21:05 출발(이집트 시간), 29일 01:05 도착(영국 시간)
-  fields:
-  - label: 항공사
-    value: 위즈에어 직항
-  - label: 상태
-    value: '보류: 이 비행기로 올지, 이집트에 더 있다가 늦어도 11/30까지 런던에 올지 고민 중'
-  - label: 편명
-    value: ''
-    copy: true
   - label: 예약번호
     value: ''
     copy: true
+- id: flight-inbound
+  group: 항공
+  title: 후르가다 → 런던 개트윅
+  when: 11월 30일 20:10 출발(후르가다 1터미널), 12월 1일 00:10 도착(영국 시간, 북쪽 터미널)
+  fields:
+  - label: 항공사
+    value: easyJet 직항
+  - label: 편명
+    value: EZY8748
+    copy: true
+  - label: 예약번호
+    value: 예약 완료 (번호는 지갑에)
+  - label: 좌석
+    value: 25C · 체크인 완료
   - label: 가방
-    value: 좌석 밑 작은 가방 40×30×20cm
+    value: 좌석 밑 작은 가방 45×36×20cm
   - label: 가격
-    value: ₩158,186 (11/13 조회)
+    value: €147.04 (약 ₩229,200)
+  - label: 메모
+    value: 후르가다 공항은 휴대폰 탑승권을 안 받음. 탑승권·예약 확인서를 종이로 출력, Bag Drop 17:10–19:10
 - id: flight-korea
   group: 항공
   title: 런던 개트윅 → 상하이 → 부산
@@ -1937,32 +1978,15 @@ stops:
   hub: uk
   note: 03:40 the airline 버스 · Bay 5/6
   query: Gloucester Green Bus Station, Oxford
-- id: oxford
-  name: 옥스퍼드
-  lat: 51.752
-  lng: -1.2577
-  days: [12]
-  hub: uk
-  note: 귀환
-  query: Oxford, UK
 - id: gatwick
   name: 런던 개트윅공항 북쪽 터미널
   lat: 51.1614
   lng: -0.1764
-  days: [1]
+  days: [1, 13, 14]
   hub: uk
   kind: airport
-  note: easyJet EZY8181 08:05 출발
+  note: 11/18 EZY8181 출발 · 12/1 00:10 도착, 10:30 한국행
   query: Gatwick Airport North Terminal
-- id: luton
-  name: 런던 루턴공항
-  lat: 51.8763
-  lng: -0.3717
-  days: [11, 12]
-  hub: uk
-  kind: airport
-  note: 11/29 01:05 도착
-  query: London Luton Airport
 - id: athens-airport
   name: 아테네 국제공항
   lat: 37.9364
@@ -2312,22 +2336,30 @@ stops:
   hub: hurghada
   note: 저녁
   query: Hurghada Marina
+- id: white-dolphin
+  name: White Dolphin 다이빙 센터
+  lat: 27.2348
+  lng: 33.8486
+  days: [10]
+  hub: hurghada
+  note: 스노클링 보트 출발
+  query: White Dolphin Diving Center Hurghada
 - id: giftun-island
-  name: 기프툰섬
+  name: 기프툰섬 앞 산호초
   lat: 27.2
   lng: 33.95
-  days: [11]
+  days: [10]
   hub: hurghada
-  note: 보트 스노클링
+  note: 스노클링 포인트 (당일 결정)
   query: Giftun Island
 - id: hurghada-airport
   name: 후르가다 국제공항
   lat: 27.1783
   lng: 33.7994
-  days: [11]
+  days: [13]
   hub: hurghada
   kind: airport
-  note: 21:05 출발
+  note: 11/30 20:10 출발
   query: Hurghada International Airport
 
 # 체크리스트. id를 바꾸면 브라우저에 저장된 체크 상태가 끊깁니다.
@@ -2352,17 +2384,22 @@ checklist:
     done: true
   - id: book-wizz
     title: 이집트 → 런던 정하기
-    description: 11/28 위즈에어 후르가다 21:05 → 루턴(약 ₩158,000)으로 갈지, 이집트에 더 있다가 늦어도 11/30까지 런던에 올지. 더 머물면 숙소 추가
-  - id: luton-oxford
-    title: 루턴 → 옥스퍼드
-    description: 위즈에어로 11/29 01:05에 오면 공항 근처 숙소 또는 첫차
+    description: 이집트에 더 있다가 11/30 easyJet EZY8748 후르가다 20:10 → 개트윅 00:10으로 정함. €147.04 (약 ₩229,200)
+    done: true
+  - id: ezy8748-checkin
+    title: easyJet EZY8748 체크인
+    description: 좌석 25C. 탑승권은 지갑에 있음
+    done: true
+  - id: ezy8748-print
+    title: EZY8748 탑승권·예약 확인서 종이로 출력
+    description: 후르가다 공항은 휴대폰 탑승권을 안 받음. 터미널 들어갈 때 예약 확인서도 보여 줌
   - id: book-korea
     title: 12/1 한국행 중국동방항공
     description: MU202 개트윅 북쪽 터미널 10:30 → 상하이 → 12/2 11:35 부산
     done: true
   - id: korea-airport
-    title: 12/1 개트윅 공항 이동
-    description: 08:00 전 북쪽 터미널 도착. 11/18과 같은 the airline 버스 노선
+    title: 12/1 새벽 개트윅에서 보낼 곳
+    description: 00:10 북쪽 터미널 도착 → 10:30 MU202. 공항에서 기다릴지 근처에서 잘지 정하기
 - group: 입장권
   items:
   - id: book-acropolis
@@ -2395,6 +2432,9 @@ checklist:
     title: 후르가다 보호 홈스 2박
     description: 11/26–27. ₩83,872 결제 완료, 조용한 방·늦은 체크아웃 요청
     done: true
+  - id: book-stay-hurghada-2
+    title: 후르가다 숙소 2박 더
+    description: 11/28–29. 보호 홈스 연장 또는 다른 곳
 - group: 투어·차량
   items:
   - id: book-airport-pickup
@@ -2428,22 +2468,9 @@ checklist:
     title: 11/25 서안 반나절 대절 차량
     description: 05:15 출발, 룩소르 숙소에 전날 부탁 (새벽이라 앱으로는 안 잡힐 수 있음)
   - id: book-giftun
-    title: 기프툰섬 스노클링 투어
-    description: 11/28
-- group: 발표 준비
-  items:
-  - id: talk-esim
-    title: 이집트 이심
-    description: 호텔 와이파이 백업용, 핫스팟 되는 요금제
-  - id: talk-offline
-    title: 발표 자료 오프라인 저장
-    description: 노트북에 저장해 두기
-  - id: talk-contact
-    title: 주최 측 비상 연락
-    description: 연결이 끊기면 연락할 메신저·전화번호 미리 공유
-  - id: talk-test
-    title: 연결 테스트
-    description: 11/26 저녁 후르가다 숙소에서
+    title: 11/27 다이빙 보트 스노클링
+    description: GetYourGuide · White Dolphin. ₩39,836 결제 완료 (취소 불가), 티켓 QR은 지갑에
+    done: true
 - group: 출발 전에 할 것
   items:
   - id: easyjet-checkin
@@ -2519,6 +2546,8 @@ sources:
   url: https://www.valleyofthekingstours.net/blog/the-tomb-of-nefertari-tickets-and-what-to-expect/
 - label: 유적지 카드 결제 · Pure Nile Tours
   url: https://pureniletours.com/?p=16582
+- label: 11/27 스노클링 투어 · GetYourGuide 예약 확인 메일 (11/26)
+- label: easyJet EZY8748 · 예약 확인 메일과 탑승권 (11/24 체크인)
 - label: 비자 요금 · tripprof
   url: https://tripprof.com/ko/blog/uk-egypt-visa-fee-increase/
 - label: 여행경보 · 외교부 해외안전여행
