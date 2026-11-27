@@ -1292,7 +1292,7 @@ days:
   city: 덴데라
   title: 덴데라, 그리고 홍해
   summary: 아침은 여유 있게 보내고, 10시 전용 차량으로 덴데라를 들러 후르가다로 가요.
-  stay: 보호 홈스 (후르가다) 2박
+  stay: 보호 홈스 (후르가다) 4박
   stops:
   - dendera
   - hurghada-marina
@@ -1443,36 +1443,25 @@ days:
   weekday: 토
   city: 후르가다
   title: 아직 비어 있는 날
-  summary: 정한 일정이 아직 없어요. 보호 홈스는 오늘 체크아웃이라 11/28–30 숙소를 먼저 잡아야 해요.
-  stay: 숙소 미정 (후르가다)
+  summary: 정한 일정이 아직 없어요. 보호 홈스를 11/30까지 2박 연장해서 숙소는 그대로예요.
+  stay: 보호 홈스 (후르가다)
   stops: []
   events:
-  - id: d11-checkout
-    start: '2026-11-28T10:00:00+02:00'
-    end: '2026-11-28T12:00:00+02:00'
-    time: '오전'
-    title: 보호 홈스 체크아웃
-    place: 보호 홈스
-    kind: stay
-    minor: true
-    tags:
-    - 늦은 체크아웃 요청함 (당일 조율)
   - id: d11-free
-    start: '2026-11-28T12:00:00+02:00'
+    start: '2026-11-28T09:00:00+02:00'
     end: '2026-11-28T20:00:00+02:00'
-    time: '오후'
+    time: '종일'
     title: 자유 일정 (미정)
     place: 후르가다
     kind: visit
     minor: true
-    text: 새 숙소 체크인
 - id: 12
   date: '2026-11-29'
   weekday: 일
   city: 후르가다
   title: 아직 비어 있는 날
   summary: 정한 일정이 아직 없어요.
-  stay: 숙소 미정 (후르가다)
+  stay: 보호 홈스 (후르가다)
   stops: []
   events:
   - id: d12-free
@@ -1504,10 +1493,13 @@ days:
     start: '2026-11-30T10:00:00+02:00'
     end: '2026-11-30T12:00:00+02:00'
     time: '오전'
-    title: 숙소 체크아웃
-    place: 후르가다 숙소
+    title: 보호 홈스 체크아웃
+    place: 보호 홈스
     kind: stay
     minor: true
+    tags:
+    - 체크아웃 08:00–12:00
+    - 짐 보관 요청함
   - id: d13-airport
     start: '2026-11-30T16:30:00+02:00'
     end: '2026-11-30T17:00:00+02:00'
@@ -1923,17 +1915,20 @@ bookings:
   - label: 무료 취소
     value: 11/25 18:00 전
   - label: 메모
-    value: 조용한 방·11/28 늦은 체크아웃 요청 → '당일 최대한 조율' 답변
+    value: 조용한 방 요청 → '당일 최대한 조율' 답변. 11/28부터 2박은 아래 연장 예약
 - id: stay-hurghada-2
   group: 숙소
-  title: 후르가다 · 11/28–30 숙소
-  when: 11월 28–30일, 2박
+  title: 후르가다 · 보호 홈스 (연장)
+  when: 11월 28–30일, 2박. 11/30 체크아웃 08:00–12:00
   fields:
-  - label: 숙소
-    value: ''
+  - label: 객실
+    value: 스탠다드 스튜디오 (지금 쓰는 방 그대로 요청)
   - label: 예약번호
-    value: ''
-    copy: true
+    value: 예약 완료 (트립닷컴 앱 → My 예약)
+  - label: 결제
+    value: ₩82,578 결제 완료 · 환불 불가
+  - label: 메모
+    value: 11/27 연장 예약. 11/30 짐 보관 요청
 - id: flight-inbound
   group: 항공
   title: 후르가다 → 런던 개트윅
@@ -2433,8 +2428,9 @@ checklist:
     description: 11/26–27. ₩83,872 결제 완료, 조용한 방·늦은 체크아웃 요청
     done: true
   - id: book-stay-hurghada-2
-    title: 후르가다 숙소 2박 더
-    description: 11/28–29. 보호 홈스 연장 또는 다른 곳
+    title: 후르가다 보호 홈스 2박 연장
+    description: 11/28–29. ₩82,578 결제 완료 · 환불 불가, 같은 방·짐 보관 요청
+    done: true
 - group: 투어·차량
   items:
   - id: book-airport-pickup
