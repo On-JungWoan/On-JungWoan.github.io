@@ -123,6 +123,56 @@ sitemap: false
     details.past > summary::-webkit-details-marker { display: none; }
     details.past .pass { opacity: .72; }
 
+    /* Trip spending */
+    .spend { margin-top: 28px; }
+    .r-uk { --r: #1f5fbf; --r-bg: #edf3fc; }
+    .r-ath { --r: #6f42c1; --r-bg: #f3eefc; }
+    .r-egy { --r: #b4530b; --r-bg: #fdf1e6; }
+    .spend-box { margin-bottom: 12px; padding: 16px; border-radius: var(--radius); background: var(--card); }
+    .spend-box h3 { margin: 0 0 10px; font-size: 15px; }
+    .spend-label { margin: 0; color: var(--muted); font-size: 13px; font-weight: 650; }
+    .spend-total { margin: 2px 0 0; font-size: 32px; font-weight: 750; line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .spend-split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 0; }
+    .spend-split div { padding: 10px 12px; border-radius: 12px; background: var(--paper); }
+    .spend-split dt { color: var(--muted); font-size: 12.5px; font-weight: 650; }
+    .spend-split dd { margin: 2px 0 0; font-size: 17px; font-weight: 750; font-variant-numeric: tabular-nums; }
+    .spend-cards { margin: 12px 0 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+    .spend-basis { margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .amt { font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    .amt small { margin-left: 6px; color: var(--muted); font-size: 12px; font-weight: 500; }
+    .spend-cats, .spend-bills, .spend-notes { margin: 0; padding: 0; list-style: none; }
+    .spend-cats li { display: grid; grid-template-columns: 5.5em 1fr auto; align-items: center; gap: 10px; padding: 5px 0; font-size: 14px; }
+    .bar { height: 8px; overflow: hidden; border-radius: 999px; background: var(--paper); }
+    .bar i { display: block; height: 100%; border-radius: inherit; background: var(--lapis); }
+    .spend-bills li { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .spend-bills li:last-child { border-bottom: 0; }
+    .spend-bills li.done { opacity: .6; }
+    .bill-date { font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .bill-date .next-badge { margin-left: 6px; vertical-align: 1px; }
+    .bill-card { color: var(--muted); font-size: 14px; }
+    .bill-desc { grid-column: 1 / -1; color: var(--muted); font-size: 13px; line-height: 1.45; }
+    details.spend-list > summary { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; font-weight: 700; list-style: none; cursor: pointer; }
+    details.spend-list > summary::-webkit-details-marker { display: none; }
+    details.spend-list > summary::after { content: "펼치기"; color: var(--muted); font-size: 13px; font-weight: 650; }
+    details.spend-list[open] > summary::after { content: "접기"; }
+    .spend-n { margin-left: 6px; color: var(--muted); font-weight: 500; }
+    .spend-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
+    .chip-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--card); font-size: 13.5px; font-weight: 650; cursor: pointer; }
+    .chip-btn::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--r, var(--ink)); }
+    .chip-btn[aria-pressed="true"] { border-color: var(--r, var(--ink)); background: var(--r-bg, var(--paper)); }
+    .spend-count { margin: 10px 2px 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .spend-day { margin-top: 16px; }
+    .spend-day h4 { display: flex; justify-content: space-between; gap: 10px; margin: 0 2px 6px; font-size: 14px; }
+    .spend-day h4 span { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .spend-rows { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .spend-row { display: grid; grid-template-columns: 3em 1fr auto; gap: 2px 10px; padding: 10px 12px 10px 10px; border-left: 4px solid var(--r); border-radius: 10px; background: var(--r-bg); }
+    .row-time { padding-top: 1px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+    .row-title { font-size: 14.5px; font-weight: 650; line-height: 1.35; }
+    .row-amt { font-size: 14.5px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    .row-meta { grid-column: 2 / -1; color: var(--muted); font-size: 12.5px; line-height: 1.45; overflow-wrap: anywhere; }
+    .spend-notes li { position: relative; padding: 4px 0 4px 12px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .spend-notes li::before { content: "·"; position: absolute; left: 2px; }
+
     /* Reference numbers */
     .refs { margin-top: 28px; }
     .ref-group { margin-bottom: 14px; padding: 4px 16px; border-radius: var(--radius); background: var(--card); }
@@ -175,7 +225,7 @@ sitemap: false
         <a class="back" href="../">← 아테네·이집트 여행</a>
         <p class="eyebrow">아테네·이집트 여행</p>
         <h1 id="lock-title">지갑</h1>
-        <p class="lead">탑승권, 입장권, 버스표와 예약번호를 모아 둔 곳이에요. 여행 일정과 같은 비밀번호예요.</p>
+        <p class="lead">탑승권, 입장권, 버스표, 예약번호와 여행 경비를 모아 둔 곳이에요. 여행 일정과 같은 비밀번호예요.</p>
         <input type="text" name="username" autocomplete="username" value="egypt-trip" hidden>
         <label class="sr-only" for="pw">비밀번호</label>
         <div class="lock-field">
@@ -206,6 +256,10 @@ sitemap: false
         <summary id="past-sum">지난 것</summary>
         <ol class="cards" id="past"></ol>
       </details>
+      <section class="spend" id="spend" aria-labelledby="spend-title" hidden>
+        <h2 class="sec" id="spend-title">여행 경비</h2>
+        <div id="spend-body"></div>
+      </section>
       <section class="refs" id="refs" aria-labelledby="refs-title">
         <h2 class="sec" id="refs-title">예약번호</h2>
         <div id="ref-groups"></div>
@@ -255,7 +309,7 @@ sitemap: false
     var MAGIC = "WLT1";
     var EMBED = document.documentElement.classList.contains("embed");
     var SESSION = "egypt-trip-key";
-    var state = { key: null, password: "", salt: "", iterations: 0, data: null, local: [], open: {}, keyCache: {}, attachTo: "" };
+    var state = { key: null, password: "", salt: "", iterations: 0, data: null, local: [], open: {}, keyCache: {}, attachTo: "", spendFor: null, spendRegion: "" };
     var vaultRequest = null;
     var wakeLock = null;
     var lastFocus = null;
@@ -385,6 +439,10 @@ sitemap: false
       $("list").textContent = "";
       $("past").textContent = "";
       $("ref-groups").textContent = "";
+      $("spend-body").textContent = "";
+      $("spend").hidden = true;
+      state.spendFor = null;
+      state.spendRegion = "";
       $("wallet").hidden = true;
       $("lock").hidden = false;
       $("pw").value = "";
@@ -656,6 +714,12 @@ sitemap: false
       $("past-wrap").hidden = !past.length;
       $("past-sum").textContent = "지난 것 " + past.length + "개";
 
+      // Drawn once per unlock so that re-renders (tab focus, online/offline) keep the open list and filter.
+      if (state.spendFor !== state.data) {
+        state.spendFor = state.data;
+        renderSpend();
+      }
+
       var groups = $("ref-groups");
       groups.textContent = "";
       (state.data.refs || []).forEach(function (group) {
@@ -682,6 +746,149 @@ sitemap: false
       if (updated) parts.push("업데이트 " + updated);
       if (!navigator.onLine) parts.push("오프라인 · 저장된 사본");
       $("meta").textContent = parts.join(" · ");
+    }
+
+    /* ---------- Trip spending (expenses in wallet.json) ---------- */
+
+    var REGION_CLASS = { "영국": "r-uk", "아테네": "r-ath", "이집트": "r-egy" };
+    var WEEKDAY = ["일", "월", "화", "수", "목", "금", "토"];
+
+    function won(value) { return Number(value || 0).toLocaleString("ko-KR") + "원"; }
+
+    function sumOf(rows) { return rows.reduce(function (total, row) { return total + (row.amount || 0); }, 0); }
+
+    // "2026-11-19" -> "11/19 (목)"; the year is shown only when it differs from baseYear.
+    function dayLabel(iso, baseYear) {
+      var p = String(iso).split("-").map(Number);
+      var day = new Date(p[0], p[1] - 1, p[2]);
+      return (baseYear && p[0] !== baseYear ? p[0] + ". " : "") + p[1] + "/" + p[2] + " (" + WEEKDAY[day.getDay()] + ")";
+    }
+
+    function todayIso() {
+      var d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function spendRow(row) {
+      var pay = row.card + " " + row.method;
+      if (row.first !== undefined && row.first !== row.amount) pay += " · 첫 회차 " + won(row.first);
+      var app = row.merchant ? "앱 표기 " + row.merchant + (row.note ? " · " + row.note : "") : row.note;
+      return el("li", { class: "spend-row " + (REGION_CLASS[row.region] || "") }, [
+        el("span", { class: "row-time", text: row.time || "" }),
+        el("span", { class: "row-title", text: row.title }),
+        el("span", { class: "row-amt", text: won(row.amount) }),
+        el("span", { class: "row-meta", text: [row.region, row.category, pay].join(" · ") }),
+        app ? el("span", { class: "row-meta", text: app }) : null
+      ]);
+    }
+
+    function drawSpendDays(data, days, count) {
+      var region = state.spendRegion;
+      var rows = (data.rows || []).filter(function (row) { return !region || row.region === region; });
+      var hint = "";
+      (data.regions || []).forEach(function (r) { if (r.name === region) hint = r.hint || ""; });
+      count.textContent = [region || "전체", hint, rows.length + "건", "합계 " + won(sumOf(rows))].filter(Boolean).join(" · ");
+
+      var groups = [];
+      rows.forEach(function (row) {
+        var last = groups[groups.length - 1];
+        if (!last || last.date !== row.date) groups.push(last = { date: row.date, rows: [] });
+        last.rows.push(row);
+      });
+      days.textContent = "";
+      groups.forEach(function (group) {
+        days.appendChild(el("section", { class: "spend-day" }, [
+          el("h4", null, [dayLabel(group.date), el("span", { text: group.rows.length + "건 · " + won(sumOf(group.rows)) })]),
+          el("ul", { class: "spend-rows" }, group.rows.map(spendRow))
+        ]));
+      });
+    }
+
+    function renderSpend() {
+      var body = $("spend-body"), data = state.data && state.data.expenses;
+      body.textContent = "";
+      $("spend").hidden = !data;
+      if (!data) return;
+      var sum = data.summary || {};
+      var baseYear = Number(String(data.asOf || "").slice(0, 4)) || new Date().getFullYear();
+
+      body.appendChild(el("div", { class: "spend-box" }, [
+        el("p", { class: "spend-label", text: "여행 총액" + (data.asOf ? " · " + dayLabel(data.asOf) + " 기준" : "") }),
+        el("p", { class: "spend-total", text: won(sum.total) }),
+        el("dl", { class: "spend-split" }, [
+          el("div", null, [el("dt", { text: "첫 회차 납부" }), el("dd", { text: won(sum.first) })]),
+          el("div", null, [el("dt", { text: "남은 할부" }), el("dd", { text: won(sum.remaining) })])
+        ]),
+        (sum.cards || []).length ? el("p", { class: "spend-cards", text: sum.cards.map(function (c) { return c.name + " " + won(c.amount); }).join(" · ") }) : null,
+        data.basis ? el("p", { class: "spend-basis", text: data.basis }) : null
+      ]));
+
+      var cats = data.categories || [];
+      if (cats.length) {
+        var max = Math.max.apply(null, cats.map(function (c) { return c.amount; })) || 1;
+        body.appendChild(el("section", { class: "spend-box" }, [
+          el("h3", { text: "분류별" }),
+          el("ul", { class: "spend-cats" }, cats.map(function (c) {
+            var bar = el("span", { class: "bar", "aria-hidden": "true" }, [el("i")]);
+            bar.firstChild.style.width = (c.amount / max * 100).toFixed(1) + "%";
+            var share = sum.total ? Math.round(c.amount / sum.total * 100) : 0;
+            return el("li", null, [el("span", { text: c.name }), bar, el("span", { class: "amt" }, [won(c.amount), el("small", { text: share + "%" })])]);
+          }))
+        ]));
+      }
+
+      var bills = data.billing || [];
+      if (bills.length) {
+        var today = todayIso(), nextShown = false;
+        body.appendChild(el("section", { class: "spend-box" }, [
+          el("h3", { text: "청구 일정 (여행분)" }),
+          el("ul", { class: "spend-bills" }, bills.map(function (bill) {
+            var isNext = !nextShown && bill.date >= today;
+            if (isNext) nextShown = true;
+            return el("li", { class: bill.date < today ? "done" : null }, [
+              el("span", { class: "bill-date" }, [dayLabel(bill.date, baseYear), isNext ? el("span", { class: "next-badge", text: "다음" }) : null]),
+              el("span", { class: "bill-card", text: bill.card }),
+              el("span", { class: "amt", text: won(bill.amount) }),
+              bill.desc ? el("span", { class: "bill-desc", text: bill.desc }) : null
+            ]);
+          }))
+        ]));
+      }
+
+      var rows = data.rows || [];
+      if (rows.length) {
+        var filter = el("div", { class: "spend-filter", role: "group", "aria-label": "결제한 지역으로 거르기" });
+        var count = el("p", { class: "spend-count", "aria-live": "polite" });
+        var days = el("div");
+        [{ name: "" }].concat(data.regions || []).forEach(function (r) {
+          var button = el("button", {
+            type: "button",
+            class: "chip-btn " + (REGION_CLASS[r.name] || ""),
+            "aria-pressed": String(state.spendRegion === r.name),
+            text: r.name || "전체"
+          });
+          button.addEventListener("click", function () {
+            state.spendRegion = r.name;
+            Array.prototype.forEach.call(filter.children, function (other) { other.setAttribute("aria-pressed", String(other === button)); });
+            drawSpendDays(data, days, count);
+          });
+          filter.appendChild(button);
+        });
+        body.appendChild(el("details", { class: "spend-box spend-list" }, [
+          el("summary", null, [el("span", null, ["항목별 내역", el("span", { class: "spend-n", text: rows.length + "건" })])]),
+          filter,
+          count,
+          days
+        ]));
+        drawSpendDays(data, days, count);
+      }
+
+      if ((data.notes || []).length) {
+        body.appendChild(el("section", { class: "spend-box" }, [
+          el("h3", { text: "참고" }),
+          el("ul", { class: "spend-notes" }, data.notes.map(function (note) { return el("li", { text: note }); }))
+        ]));
+      }
     }
 
     function copy(button, text) {

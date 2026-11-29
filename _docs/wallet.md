@@ -26,3 +26,19 @@
 - salt는 빌드 사이에 유지된다. 폰에서 ‘추가’로 넣은 항목은 같은 키로 암호화되기 때문이다.
 - 비밀번호를 바꿀 때는 `make wallet ARGS=--new-salt`. 이전 비밀번호로 폰에 저장한 항목은 열리지 않으니 지우고 다시 넣는다.
 - 바코드가 읽히는지 확인할 때는 바코드 PNG를 zxing 등으로 디코드해 원본 PDF의 값과 비교한다.
+
+## 여행 경비
+
+지갑의 ‘여행 경비’ 구역은 `_wallet/wallet.json`의 `expenses`로 그린다. 카드 사용 내역이라 공개되는 여행 페이지(`_data/egypt_trip*.yml`, `trip-data.js`)에는 넣지 않고 이 vault 안에만 둔다. `expenses`가 없으면 구역이 숨겨진다.
+
+| 키 | 내용 |
+| --- | --- |
+| `asOf`, `basis` | 기준일(`YYYY-MM-DD`)과 출처 설명 한 줄 |
+| `summary` | `total`(이용금액 합계), `first`(첫 회차 납부), `remaining`(남은 할부), `cards`(`name`, `amount`) |
+| `regions` | `name`(`영국`·`아테네`·`이집트`, 색과 거르기 버튼), `hint` |
+| `categories` | `name`, `amount` (분류별 막대) |
+| `billing` | `date`, `card`, `amount`, `desc` (청구 일정, 오늘 이후 첫 줄에 ‘다음’ 표시) |
+| `rows` | `date`·`time`(결제한 곳의 현지 시각, 시간순), `region`, `title`, `category`, `amount`, `first`(할부면 1회차 원금), `card`, `method`, `bill`, `merchant`(카드 앱 표기), `note` |
+| `notes` | 참고 문장 목록 |
+
+원본은 Claude 시트 ‘이집트·아테네 여행 카드 지출’이다. 시트를 고친 뒤에는 `summary`·`categories`·`billing` 합계가 `rows`와 맞는지 확인하고 `make wallet`으로 다시 암호화한다.

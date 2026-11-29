@@ -923,6 +923,30 @@ places:
     page: https://commons.wikimedia.org/wiki/File:Giftun_Soraya01.JPG
     author: vberger
     license: 퍼블릭 도메인
+- id: quad
+  name: 사막 쿼드 · 일몰과 별 보기
+  en: Sea Horse Sahl Hasheesh · Eastern Desert
+  rating: rec
+  event: d11-tour
+  lead: 살하시시 뒤편 사막에서 쿼드를 90분 타고, 일몰과 바비큐, 별 보기로 마무리하는 오후예요.
+  desc: Sea Horse는 후르가다 남쪽 살하시시에 기지를 둔 사파리 업체예요. 안전 브리핑과 짧은 연습 주행 뒤 가이드를 따라 일렬로 모래길과 계곡을 달리고, 중간에 사진 찍는 곳과 해변에 들러요. 돌아오면 낙타를 잠깐 타고, 캠프에서 저녁과 공연을 본 뒤 별을 봐요.
+  facts:
+  - label: 입장료
+    value: 투어비 ₩40,022에 포함 (세금·수수료 포함)
+  - label: 운영시간
+    value: 15:00 시작, 픽업은 최대 90분 전부터, 20:00쯤 끝
+  - label: 시간
+    value: 약 5시간 (쿼드 90분)
+  tips:
+  - text: 오후 3시 타임은 끝날 무렵 해가 져서 좋다는 후기가 많아요. 처음 타는 사람도 속도를 맞춰 챙겨 준대요.
+  - text: 가이드를 따라 일렬로 달리고 드리프트는 못 해요. 느린 사람을 기다리느라 자주 멈춘다는 후기가 있어요.
+  - text: 합승 차가 호텔을 여러 곳 돌아서 가는 데 1시간 반 넘게 걸렸다는 후기가 있어요. 쿼드가 낡아 엔진 열에 다리를 데었다는 후기도 있으니 긴바지를 입어요.
+  - text: 스카프와 고글은 포함이 아니라서 현장에서 사면 비싸요. 미리 챙겨 가요.
+  photos:
+  - src: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Easterndesertegypt.jpg/960px-Easterndesertegypt.jpg
+    page: https://commons.wikimedia.org/wiki/File:Easterndesertegypt.jpg
+    author: CarLaq
+    license: CC BY-SA 4.0
 - id: marina
   name: 후르가다 마리나
   en: Hurghada Marina

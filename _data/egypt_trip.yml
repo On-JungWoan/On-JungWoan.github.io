@@ -19,9 +19,9 @@ trip:
     to: 8
   - name: 홍해
     from: 9
-    to: 13
-  - name: 개트윅
-    from: 14
+    to: 12
+  - name: 영국
+    from: 13
     to: 14
   clocks:
   - label: 이집트
@@ -70,16 +70,24 @@ journey:
   detail: 10:00 픽업, 덴데라 경유해 16:00쯤 도착
 - place: 후르가다
   hub: hurghada
-  days: [9, 13]
-  when: 11/26–30
-  stay: 4박
-  extra: 11/27 다이빙 보트 스노클링
+  days: [9, 12]
+  when: 11/26–29
+  stay: 3박
+  extra: 11/27 스노클링 · 11/28 사막 쿼드
 - leg: 비행기
-  detail: 11/30 20:10 출발, 개트윅 00:10 도착 (영국 시간)
+  detail: 11/29 20:30 출발, 개트윅 00:30 도착 (영국 시간)
+- place: 옥스퍼드
+  hub: uk
+  days: [13, 14]
+  when: 11/30–12/1
+  stay: 1박
+  extra: 새벽 버스로 돌아와 한국행 짐 정리
+- leg: 버스
+  detail: 12/1 04:40 Gloucester Green 출발, 개트윅 07:10 도착
 - place: 런던 개트윅
   hub: uk
   days: [14, 14]
-  when: 12/1 자정 도착
+  when: 12/1
   extra: 10:30 한국행 MU202
 
 # 지도를 넓게 볼 때 보이는 도시 표시. via: true는 경유지(작은 점), labelSide는 이름표를 붙일 쪽입니다.
@@ -89,7 +97,7 @@ hubs:
   lat: 51.62
   lng: -0.72
   days: [1, 13, 14]
-  note: 출발, 그리고 한국행
+  note: 출발, 짐 정리, 그리고 한국행
   labelSide: right
 - id: athens
   name: 아테네
@@ -151,7 +159,7 @@ hubs:
   name: 후르가다
   lat: 27.2579
   lng: 33.8116
-  days: [9, 10, 11, 12, 13]
+  days: [9, 10, 11, 12]
   note: 홍해 스노클링
   labelSide: right
 
@@ -1442,91 +1450,116 @@ days:
   date: '2026-11-28'
   weekday: 토
   city: 후르가다
-  title: 아직 비어 있는 날
-  summary: 정한 일정이 아직 없어요. 보호 홈스를 11/30까지 2박 연장해서 숙소는 그대로예요.
+  title: 사막 쿼드로 일몰과 별 보기
+  summary: 오후 3시에 살하시시 사막으로 가서 쿼드를 90분 타요. 낙타를 잠깐 타고 일몰을 본 뒤, 바비큐 저녁과 공연, 별 보기까지 하고 숙소로 돌아와요. 보호 홈스는 11/30까지 연장해서 숙소는 그대로예요.
   stay: 보호 홈스 (후르가다)
-  stops: []
+  stops:
+  - sea-horse-safari
+  note:
+    title: 투어 전에 알아둘 것
+    items:
+    - 픽업 시간은 당일 오전에 WhatsApp으로 와요. 다른 호텔을 돌며 태우느라 출발 최대 90분 전(13:30쯤)부터 올 수 있어요.
+    - 기사는 Sea Horse 유니폼을 입고 버스로 와요. 끝나면 보호 홈스 앞에 내려 줘요.
+    - 스카프나 마스크, 고글이나 선글라스, 밤에 입을 재킷, 발가락이 덮이는 신발을 챙겨요. 현장에서 사면 비싸요.
+    - 가이드를 따라 일렬로 달려요. 출발 전에 브레이크와 라이트가 되는지 확인해요.
+    - 별 보기는 날씨에 따라 달라요. 보름(11/24) 직후라 달이 밤 8시쯤 떠요.
+    - 티켓 QR은 지갑에 있어요.
   events:
-  - id: d11-free
-    start: '2026-11-28T09:00:00+02:00'
-    end: '2026-11-28T20:00:00+02:00'
-    time: '종일'
-    title: 자유 일정 (미정)
-    place: 후르가다
-    kind: visit
+  - id: d11-room
+    start: '2026-11-28T10:00:00+02:00'
+    end: '2026-11-28T11:00:00+02:00'
+    time: '오전'
+    title: 연장 숙박 방 확인
+    place: 보호 홈스
+    kind: stay
     minor: true
+    tags:
+    - 203호 그대로 요청함
+    text: 방을 옮겨야 하면 픽업 전에 짐 옮기기
+  - id: d11-pickup
+    start: '2026-11-28T13:30:00+02:00'
+    end: '2026-11-28T15:00:00+02:00'
+    departAt: '2026-11-28T13:30:00+02:00'
+    time: '13:30'
+    title: 보호 홈스 앞에서 픽업
+    place: 보호 홈스
+    kind: move
+    stops:
+    - sea-horse-safari
+    tags:
+    - 정확한 시간은 당일 오전 WhatsApp
+    - Sea Horse 유니폼 기사, 버스
+    text: 스카프·고글·재킷·운동화 챙기기
+  - id: d11-tour
+    start: '2026-11-28T15:00:00+02:00'
+    end: '2026-11-28T20:00:00+02:00'
+    time: '15:00'
+    until: '20:00'
+    title: 사막 쿼드 · 일몰과 별 보기
+    place: 살하시시 사막
+    kind: visit
+    stops:
+    - sea-horse-safari
+    tags:
+    - GetYourGuide · Sea Horse
+    - ₩40,022 결제 완료 · 취소 불가
+    text: 안전 브리핑·연습 주행 → 쿼드 90분 → 낙타 5분 → 일몰 → 바비큐 저녁·공연 → 별 보기
 - id: 12
   date: '2026-11-29'
   weekday: 일
   city: 후르가다
-  title: 아직 비어 있는 날
-  summary: 정한 일정이 아직 없어요.
-  stay: 보호 홈스 (후르가다)
-  stops: []
-  events:
-  - id: d12-free
-    start: '2026-11-29T09:00:00+02:00'
-    end: '2026-11-29T20:00:00+02:00'
-    time: '종일'
-    title: 자유 일정 (미정)
-    place: 후르가다
-    kind: visit
-    minor: true
-- id: 13
-  date: '2026-11-30'
-  weekday: 월
-  city: 후르가다
-  title: 홍해를 떠나 런던으로
-  summary: 오후까지 후르가다에 있다가 밤 비행기로 개트윅에 가요. 탑승권과 예약 확인서는 꼭 종이로 뽑아 가요.
-  stay: 기내 · 12/1 00:10 개트윅 도착
+  title: 홍해를 떠나 영국으로
+  summary: 11/30이던 easyJet을 하루 앞당겨 오늘 밤 개트윅으로 가요. 보호 홈스는 11/30 아침까지 결제돼 있어서 공항 갈 때까지 방을 써도 돼요.
+  stay: 기내 · 11/30 00:30 개트윅 도착
   stops:
   - hurghada-airport
   - gatwick
   note:
     title: 후르가다 공항
     items:
-    - 휴대폰 탑승권을 받지 않아요. 탑승권과 예약 확인서를 종이로 뽑아 가요. 터미널에 들어갈 때 예약 확인서를 보여 줘요.
-    - 보안검색 전에 easyJet Bag Drop에서 탑승권에 도장을 받아야 해요. 카운터는 17:10–19:10에 열어요.
-    - 게이트는 19:40에 닫혀요.
+    - 터미널에 들어갈 때 예약 확인서를 보여 줘야 해요. 종이로 뽑아 가면 가장 확실해요.
+    - 휴대폰 탑승권으로는 출국장에 못 들어가요. 보안검색 전에 easyJet Bag Drop에서 탑승권을 받아요. 카운터는 17:30–19:30에 열고, 출발 60분 전에 닫혀요.
+    - 온라인 체크인은 출발 2시간 전(18:30)에 마감돼요.
+    - 원래 11/30 EZY8748 탑승권은 못 써요.
   events:
-  - id: d13-checkout
-    start: '2026-11-30T10:00:00+02:00'
-    end: '2026-11-30T12:00:00+02:00'
-    time: '오전'
-    title: 보호 홈스 체크아웃
+  - id: d12-pack
+    start: '2026-11-29T10:00:00+02:00'
+    end: '2026-11-29T16:30:00+02:00'
+    time: '낮'
+    title: 짐 싸고 숙소에서 쉬기
     place: 보호 홈스
     kind: stay
     minor: true
     tags:
-    - 체크아웃 08:00–12:00
-    - 짐 보관 요청함
-  - id: d13-airport
-    start: '2026-11-30T16:30:00+02:00'
-    end: '2026-11-30T17:00:00+02:00'
-    departAt: '2026-11-30T16:30:00+02:00'
-    time: '16:30'
+    - 11/30 아침까지 결제된 방
+    text: 예약 확인서 출력, 온라인 체크인(18:30 마감)
+  - id: d12-airport
+    start: '2026-11-29T16:50:00+02:00'
+    end: '2026-11-29T17:20:00+02:00'
+    departAt: '2026-11-29T16:50:00+02:00'
+    time: '16:50'
     title: 후르가다 공항으로 이동
     place: 후르가다 국제공항
     kind: move
     stops:
     - hurghada-airport
-    text: 우버로 약 20분
-  - id: d13-bagdrop
-    start: '2026-11-30T17:10:00+02:00'
-    end: '2026-11-30T19:10:00+02:00'
-    time: '17:10'
-    until: '19:10'
-    title: easyJet Bag Drop에서 탑승권 도장
+    text: 우버로 약 20분. 나갈 때 보호 홈스 열쇠 반납
+  - id: d12-bagdrop
+    start: '2026-11-29T17:30:00+02:00'
+    end: '2026-11-29T19:30:00+02:00'
+    time: '17:30'
+    until: '19:30'
+    title: easyJet Bag Drop에서 탑승권 받기
     place: 후르가다 1터미널
     kind: move
     tags:
-    - 19:10 마감
-    - 종이 탑승권·예약 확인서
-  - id: d13-flight
-    start: '2026-11-30T20:10:00+02:00'
-    end: '2026-12-01T00:10:00+00:00'
-    departAt: '2026-11-30T20:10:00+02:00'
-    time: '20:10'
+    - 19:30 마감
+    - 예약 확인서·여권
+  - id: d12-flight
+    start: '2026-11-29T20:30:00+02:00'
+    end: '2026-11-30T00:30:00+00:00'
+    departAt: '2026-11-29T20:30:00+02:00'
+    time: '20:30'
     title: 후르가다 → 런던 개트윅
     place: 런던 개트윅공항
     kind: flight
@@ -1534,35 +1567,108 @@ days:
     - hurghada-airport
     - gatwick
     tags:
-    - easyJet EZY8748
-    - 좌석 25C
-    - 12/1 00:10 도착 (영국 시간)
-    text: 좌석 밑 작은 가방 1개 (45×36×20cm). 게이트는 19:40에 닫힘
-- id: 14
-  date: '2026-12-01'
-  weekday: 화
-  city: 런던 개트윅
-  title: 개트윅에서 한국으로
-  summary: 자정에 개트윅에 내려, 아침 10:30 중국동방항공으로 상하이를 거쳐 부산에 가요.
-  stay: 기내 · 12/2 11:35 부산 도착
+    - easyJet EZY8746
+    - 좌석 7F
+    - 11/30 00:30 도착 (영국 시간)
+    text: 좌석 밑 작은 가방 1개 (45×36×20cm). 게이트는 출발 30분 전(20:00)에 닫힘
+- id: 13
+  date: '2026-11-30'
+  weekday: 월
+  city: 옥스퍼드
+  title: 옥스퍼드로 돌아와 짐 정리
+  summary: 자정 넘어 개트윅에 내려 the airline 밤 버스로 옥스퍼드에 와요. 낮에는 한국행 짐을 싸고 방을 정리해요.
+  stay: 옥스퍼드
   stops:
   - gatwick
+  - gloucester-green
   note:
-    title: 한국행
+    title: 개트윅에서 옥스퍼드로
     items:
-    - 00:10 도착부터 10:30 출발까지 밤을 어디서 보낼지 아직 정하지 않았어요(공항 대기 또는 근처 숙소).
-    - MU202 개트윅 북쪽 터미널 10:30 → 상하이 푸둥 12/2 06:05, MU5043 08:50 → 부산 11:35
+    - the airline 버스는 밤에도 다녀요. 북쪽 터미널 버스 정류장 Stop 4에서 01:03에 출발해 Gloucester Green에 03:25쯤 도착해요.
+    - 비행기가 늦거나 입국 심사가 길어 01:03을 놓치면 다음 차는 03:03(05:25 도착)이에요.
+    - 표는 앱에서 미리 사거나 기사에게 카드로 사요.
+    - 시간표는 11/27 기준이에요. 타기 전에 앱에서 한 번 더 확인해요.
   events:
-  - id: d14-arrive
-    start: '2026-12-01T00:10:00+00:00'
-    end: '2026-12-01T01:00:00+00:00'
-    time: '00:10'
+  - id: d13-arrive
+    start: '2026-11-30T00:30:00+00:00'
+    end: '2026-11-30T01:00:00+00:00'
+    time: '00:30'
     zone: 영국 시간
     title: 개트윅 북쪽 터미널 도착
     place: 런던 개트윅공항
     kind: move
     stops:
     - gatwick
+    text: 맡긴 짐이 없어서 입국 심사만 지나면 바로 나와요
+  - id: d13-bus
+    start: '2026-11-30T01:03:00+00:00'
+    end: '2026-11-30T03:25:00+00:00'
+    departAt: '2026-11-30T01:03:00+00:00'
+    time: '01:03'
+    until: '03:25'
+    zone: 영국 시간
+    title: 개트윅 → 옥스퍼드
+    place: Gloucester Green 버스 정류장
+    kind: move
+    stops:
+    - gatwick
+    - gloucester-green
+    directions:
+      origin: gatwick
+      destination: gloucester-green
+      mode: transit
+    tags:
+    - the airline 밤 버스 · 북쪽 터미널 Stop 4
+    - 놓치면 03:03 → 05:25
+  - id: d13-pack
+    start: '2026-11-30T11:00:00+00:00'
+    end: '2026-11-30T22:00:00+00:00'
+    time: '낮'
+    zone: 영국 시간
+    title: 한국행 짐 싸기·방 정리
+    place: 옥스퍼드
+    kind: stay
+    tags:
+    - 위탁 가방 2개
+    text: 내일 04:40 버스에 맞춰 일찍 자기
+- id: 14
+  date: '2026-12-01'
+  weekday: 화
+  city: 런던 개트윅
+  title: 옥스퍼드에서 한국으로
+  summary: 새벽 버스로 개트윅에 가서, 10:30 중국동방항공으로 상하이를 거쳐 부산에 가요.
+  stay: 기내 · 12/2 11:35 부산 도착
+  stops:
+  - gloucester-green
+  - gatwick
+  note:
+    title: 한국행
+    items:
+    - the airline 버스 Gloucester Green → 개트윅 북쪽 터미널은 03:40(06:10 도착), 04:40(07:10 도착), 05:30(08:15 도착)이 있어요. 08:00 전에 도착하려면 04:40, 더 넉넉하게는 03:40이에요.
+    - 정류장에는 출발 10분 전까지 가요.
+    - MU202 개트윅 북쪽 터미널 10:30 → 상하이 푸둥 12/2 06:05, MU5043 08:50 → 부산 11:35
+  events:
+  - id: d14-bus
+    start: '2026-12-01T04:40:00+00:00'
+    end: '2026-12-01T07:10:00+00:00'
+    departAt: '2026-12-01T04:40:00+00:00'
+    time: '04:40'
+    until: '07:10'
+    zone: 영국 시간
+    title: 옥스퍼드 → 개트윅공항
+    place: 런던 개트윅공항 북쪽 터미널
+    kind: move
+    stops:
+    - gloucester-green
+    - gatwick
+    directions:
+      origin: gloucester-green
+      destination: gatwick
+      mode: transit
+    tags:
+    - the airline · Gloucester Green Bay 5/6
+    - 더 일찍은 03:40 → 06:10
+    text: 위탁 가방 2개 들고 이동
   - id: d14-flight
     start: '2026-12-01T10:30:00+00:00'
     end: '2026-12-02T11:35:00+09:00'
@@ -1612,6 +1718,30 @@ bookings:
     value: 예약 완료 (번호는 확인 메일에)
   - label: 가격
     value: £31.50 (₩55,800), 결제 완료 (수수료 £1.50 포함)
+- id: bus-oxford-return
+  group: 버스
+  title: 개트윅공항 → 옥스퍼드
+  when: 11월 30일 01:03 북쪽 터미널 출발, Gloucester Green 03:25쯤 도착 (놓치면 03:03 → 05:25)
+  fields:
+  - label: 버스
+    value: the airline (24시간 운행)
+    href: https://www.theairline.co.uk
+  - label: 타는 곳
+    value: 개트윅 북쪽 터미널 버스 정류장 Stop 4
+  - label: 예약번호
+    value: ''
+- id: bus-gatwick-korea
+  group: 버스
+  title: 옥스퍼드 → 개트윅공항 (한국행)
+  when: 12월 1일 04:40 출발, 개트윅 북쪽 터미널 07:10 도착 (더 일찍은 03:40 → 06:10)
+  fields:
+  - label: 버스
+    value: the airline
+    href: https://www.theairline.co.uk
+  - label: 타는 곳
+    value: Gloucester Green 버스 정류장 Bay 5/6
+  - label: 예약번호
+    value: ''
 - id: ticket-acropolis
   group: 입장권
   title: 아크로폴리스 입장권
@@ -1768,6 +1898,29 @@ bookings:
     copy: true
   - label: 가격
     value: ₩39,836 결제 완료 · 취소·변경 불가
+- id: tour-quad
+  group: 차량·투어
+  title: 사막 쿼드 · 일몰과 별 보기 (Sea Horse)
+  when: 11월 28일 15:00 시작, 보호 홈스 픽업 (시간은 당일 오전 WhatsApp)
+  fields:
+  - label: 업체
+    value: GetYourGuide
+    href: https://www.getyourguide.com/hurghada-l403/sahl-hasheesh-quad-bike-desert-safari-with-hotel-pickup-t1173299/
+  - label: 예약번호
+    value: 결제 완료 (번호와 티켓 QR은 지갑에)
+  - label: 옵션
+    value: 쿼드 90분 & 낙타, 바비큐, 별 관측
+  - label: 픽업
+    value: 보호 홈스 · 출발 최대 90분 전부터, 끝나면 같은 곳에 내려 줌
+  - label: 포함
+    value: 호텔 픽업·쿼드·헬멧·낙타 5분·바비큐 저녁·공연·별 보기
+  - label: 준비물
+    value: 스카프나 마스크, 고글이나 선글라스, 재킷, 운동화
+  - label: 업체 연락처
+    value: +20 10 4384 9232
+    copy: true
+  - label: 가격
+    value: ₩40,022 결제 완료 · 취소·변경 불가
 - id: ticket-gem
   group: 입장권
   title: 대이집트박물관 (GEM)
@@ -1919,7 +2072,7 @@ bookings:
 - id: stay-hurghada-2
   group: 숙소
   title: 후르가다 · 보호 홈스 (연장)
-  when: 11월 28–30일, 2박. 11/30 체크아웃 08:00–12:00
+  when: 11월 28–30일, 2박. 11/29 저녁 공항 갈 때 나감
   fields:
   - label: 객실
     value: 스탠다드 스튜디오 (지금 쓰는 방 그대로 요청)
@@ -1928,27 +2081,27 @@ bookings:
   - label: 결제
     value: ₩82,578 결제 완료 · 환불 불가
   - label: 메모
-    value: 11/27 연장 예약. 11/30 짐 보관 요청
+    value: 11/27 연장 예약. 비행기를 11/29로 앞당겨 마지막 밤은 안 씀
 - id: flight-inbound
   group: 항공
   title: 후르가다 → 런던 개트윅
-  when: 11월 30일 20:10 출발(후르가다 1터미널), 12월 1일 00:10 도착(영국 시간, 북쪽 터미널)
+  when: 11월 29일 20:30 출발(후르가다 1터미널), 11월 30일 00:30 도착(영국 시간, 북쪽 터미널)
   fields:
   - label: 항공사
     value: easyJet 직항
   - label: 편명
-    value: EZY8748
+    value: EZY8746
     copy: true
   - label: 예약번호
     value: 예약 완료 (번호는 지갑에)
   - label: 좌석
-    value: 25C · 체크인 완료
+    value: 7F
   - label: 가방
     value: 좌석 밑 작은 가방 45×36×20cm
   - label: 가격
-    value: €147.04 (약 ₩229,200)
+    value: €147.04 (₩218,999) + 11/28 항공편 변경 €149.00 (₩222,397)
   - label: 메모
-    value: 후르가다 공항은 휴대폰 탑승권을 안 받음. 탑승권·예약 확인서를 종이로 출력, Bag Drop 17:10–19:10
+    value: 11/30 EZY8748에서 변경. 터미널 입장 때 예약 확인서 필요(종이 권장), 탑승권은 Bag Drop(17:30–19:30)에서 받음. 온라인 체크인 18:30 마감
 - id: flight-korea
   group: 항공
   title: 런던 개트윅 → 상하이 → 부산
@@ -1969,18 +2122,18 @@ stops:
   name: Gloucester Green 버스 정류장
   lat: 51.7536
   lng: -1.263
-  days: [1]
+  days: [1, 13, 14]
   hub: uk
-  note: 03:40 the airline 버스 · Bay 5/6
+  note: the airline 버스 · 11/18 03:40 출발, 11/30 새벽 도착, 12/1 04:40 출발
   query: Gloucester Green Bus Station, Oxford
 - id: gatwick
   name: 런던 개트윅공항 북쪽 터미널
   lat: 51.1614
   lng: -0.1764
-  days: [1, 13, 14]
+  days: [1, 12, 13, 14]
   hub: uk
   kind: airport
-  note: 11/18 EZY8181 출발 · 12/1 00:10 도착, 10:30 한국행
+  note: 11/18 EZY8181 출발 · 11/30 00:30 도착 · 12/1 10:30 한국행
   query: Gatwick Airport North Terminal
 - id: athens-airport
   name: 아테네 국제공항
@@ -2347,14 +2500,22 @@ stops:
   hub: hurghada
   note: 스노클링 포인트 (당일 결정)
   query: Giftun Island
+- id: sea-horse-safari
+  name: Sea Horse 사파리 기지 (살하시시)
+  lat: 27.008
+  lng: 33.8833
+  days: [11]
+  hub: hurghada
+  note: 쿼드 출발·바비큐 캠프
+  query: Sea Horse Sahl Hasheesh Hurghada
 - id: hurghada-airport
   name: 후르가다 국제공항
   lat: 27.1783
   lng: 33.7994
-  days: [13]
+  days: [12]
   hub: hurghada
   kind: airport
-  note: 11/30 20:10 출발
+  note: 11/29 20:30 출발
   query: Hurghada International Airport
 
 # 체크리스트. id를 바꾸면 브라우저에 저장된 체크 상태가 끊깁니다.
@@ -2379,22 +2540,24 @@ checklist:
     done: true
   - id: book-wizz
     title: 이집트 → 런던 정하기
-    description: 이집트에 더 있다가 11/30 easyJet EZY8748 후르가다 20:10 → 개트윅 00:10으로 정함. €147.04 (약 ₩229,200)
+    description: 11/30 EZY8748로 정했다가 11/28에 11/29 EZY8746 후르가다 20:30 → 개트윅 00:30으로 앞당김. 변경비 €149.00 (₩222,397)
     done: true
-  - id: ezy8748-checkin
-    title: easyJet EZY8748 체크인
-    description: 좌석 25C. 탑승권은 지갑에 있음
-    done: true
-  - id: ezy8748-print
-    title: EZY8748 탑승권·예약 확인서 종이로 출력
-    description: 후르가다 공항은 휴대폰 탑승권을 안 받음. 터미널 들어갈 때 예약 확인서도 보여 줌
+  - id: ezy8746-checkin
+    title: easyJet EZY8746 온라인 체크인
+    description: 좌석 7F. 출발 2시간 전(11/29 18:30)에 마감. 탑승권은 후르가다 Bag Drop에서 받음
+  - id: ezy8746-print
+    title: EZY8746 예약 확인서 출력
+    description: 후르가다 공항은 터미널 들어갈 때 예약 확인서를 보여 줌. 원래 EZY8748 탑승권은 못 씀
   - id: book-korea
     title: 12/1 한국행 중국동방항공
     description: MU202 개트윅 북쪽 터미널 10:30 → 상하이 → 12/2 11:35 부산
     done: true
-  - id: korea-airport
-    title: 12/1 새벽 개트윅에서 보낼 곳
-    description: 00:10 북쪽 터미널 도착 → 10:30 MU202. 공항에서 기다릴지 근처에서 잘지 정하기
+  - id: bus-return
+    title: 11/30 개트윅 → 옥스퍼드 버스
+    description: the airline 01:03 북쪽 터미널 Stop 4 → 03:25 Gloucester Green. 놓치면 03:03 → 05:25
+  - id: bus-korea
+    title: 12/1 옥스퍼드 → 개트윅 버스
+    description: the airline 04:40 Gloucester Green → 07:10 북쪽 터미널 (더 일찍은 03:40 → 06:10)
 - group: 입장권
   items:
   - id: book-acropolis
@@ -2467,6 +2630,10 @@ checklist:
     title: 11/27 다이빙 보트 스노클링
     description: GetYourGuide · White Dolphin. ₩39,836 결제 완료 (취소 불가), 티켓 QR은 지갑에
     done: true
+  - id: book-quad
+    title: 11/28 사막 쿼드 · 일몰과 별 보기
+    description: GetYourGuide · Sea Horse. ₩40,022 결제 완료 (취소 불가), 티켓 QR은 지갑에. 픽업 시간은 당일 오전 WhatsApp
+    done: true
 - group: 출발 전에 할 것
   items:
   - id: easyjet-checkin
@@ -2487,7 +2654,8 @@ checklist:
     description: 카이로·나일강 유역·홍해 모두 1단계 여행유의, 다시 확인
   - id: uk-reentry
     title: 영국 재입국 서류
-    description: 재입국에 필요한 서류 챙기기
+    description: ETA 승인돼 있음 (2028년 6월까지 여러 번 입국). 입국 때는 여권만 있으면 되고, 승인 메일은 지갑에
+    done: true
   - id: cards
     title: 카드 2장
     description: 이집트 유적지 입장권은 대부분 카드만 받음
@@ -2543,7 +2711,11 @@ sources:
 - label: 유적지 카드 결제 · Pure Nile Tours
   url: https://pureniletours.com/?p=16582
 - label: 11/27 스노클링 투어 · GetYourGuide 예약 확인 메일 (11/26)
+- label: 11/28 사막 쿼드 · GetYourGuide 예약 확인 메일 (11/27)
 - label: easyJet EZY8748 · 예약 확인 메일과 탑승권 (11/24 체크인)
+- label: easyJet EZY8746 · 항공편 변경 확인 메일 (11/28)
+- label: the airline 개트윅↔옥스퍼드 시간표 · bustimes.org (11/27 데이터)
+  url: https://bustimes.org/services/oxf-heathrow-high-wycombe-oxford
 - label: 비자 요금 · tripprof
   url: https://tripprof.com/ko/blog/uk-egypt-visa-fee-increase/
 - label: 여행경보 · 외교부 해외안전여행
